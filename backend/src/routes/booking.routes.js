@@ -1,7 +1,10 @@
 const express = require("express");
 const crypto = require("crypto");
+const mongoose = require("mongoose");
+
 const Booking = require("../models/Booking");
 const authenticate = require("../middleware/authenticate");
+const requireAdmin = require("../middleware/requireAdmin");
 
 const router = express.Router();
 
@@ -34,6 +37,10 @@ const eventTypes = [
   "Other",
 ];
 
+const bookingStatuses = ["pending", "confirmed", "cancelled", "completed"];
+
+const paymentStatuses = ["unpaid", "pending", "paid", "failed", "refunded"];
+
 function clean(value) {
   return typeof value === "string" ? value.trim() : "";
 }
@@ -42,7 +49,15 @@ function makeReference() {
   return `MH${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
 }
 
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// --------------------------------------------------
+// CUSTOMER: CREATE BOOKING
 // POST /api/bookings
+// --------------------------------------------------
+
 router.post("/", authenticate, async (req, res, next) => {
   try {
     const {
@@ -186,7 +201,9 @@ router.post("/", authenticate, async (req, res, next) => {
     const basePrice = service.price * selectedPackage.factor;
     const extrasPrice = Math.max(0, guestCount - 1) * 250;
     const travelCharge = eventCity.toLowerCase() === "patna" ? 0 : 300;
+
     const totalPrice = Math.round(basePrice + extrasPrice + travelCharge);
+
     const advanceAmount = Math.ceil(totalPrice * 0.3);
 
     const booking = await Booking.create({
@@ -247,7 +264,11 @@ router.post("/", authenticate, async (req, res, next) => {
   }
 });
 
+// --------------------------------------------------
+// CUSTOMER: VIEW OWN BOOKINGS
 // GET /api/bookings/my-bookings
+// --------------------------------------------------
+
 router.get("/my-bookings", authenticate, async (req, res, next) => {
   try {
     const bookings = await Booking.find({ user: req.user._id })
@@ -265,5 +286,226 @@ router.get("/my-bookings", authenticate, async (req, res, next) => {
     next(error);
   }
 });
+
+// --------------------------------------------------
+// ADMIN: VIEW ALL BOOKINGS
+// GET /api/bookings/admin/all
+// Optional query: status, paymentStatus, search, page, limit
+// --------------------------------------------------
+
+router.get("/admin/all", authenticate, requireAdmin, async (req, res, next) => {
+  try {
+    const { status, paymentStatus, search } = req.query;
+
+    const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(
+      100,
+      Math.max(1, Number.parseInt(req.query.limit, 10) || 20),
+    );
+
+    const filter = {};
+
+    if (status) {
+      if (!bookingStatuses.includes(status)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid booking status filter.",
+        });
+      }
+
+      filter.status = status;
+    }
+
+    if (paymentStatus) {
+      if (!paymentStatuses.includes(paymentStatus)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid payment status filter.",
+        });
+      }
+
+      filter.paymentStatus = paymentStatus;
+    }
+
+    if (typeof search === "string" && search.trim()) {
+      const searchRegex = new RegExp(
+        escapeRegex(search.trim().slice(0, 100)),
+        "i",
+      );
+
+      filter.$or = [
+        { reference: searchRegex },
+        { customerName: searchRegex },
+        { phone: searchRegex },
+        { email: searchRegex },
+        { serviceName: searchRegex },
+        { city: searchRegex },
+      ];
+    }
+
+    const [bookings, total] = await Promise.all([
+      Booking.find(filter)
+        .sort({ createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+
+      Booking.countDocuments(filter),
+    ]);
+
+    return res.json({
+      success: true,
+      bookings,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// --------------------------------------------------
+// ADMIN: VIEW ONE BOOKING
+// GET /api/bookings/admin/:id
+// --------------------------------------------------
+
+router.get("/admin/:id", authenticate, requireAdmin, async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid booking ID.",
+      });
+    }
+
+    const booking = await Booking.findById(id).lean();
+
+    if (!booking) {
+      return res.status(404).json({
+        success: false,
+        message: "Booking not found.",
+      });
+    }
+
+    return res.json({
+      success: true,
+      booking,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// --------------------------------------------------
+// ADMIN: UPDATE BOOKING STATUS
+// PATCH /api/bookings/admin/:id/status
+// Body: { "status": "confirmed" }
+// --------------------------------------------------
+
+router.patch(
+  "/admin/:id/status",
+  authenticate,
+  requireAdmin,
+  async (req, res, next) => {
+    try {
+      const { id } = req.params;
+      const status = clean(req.body.status);
+
+      if (!mongoose.isValidObjectId(id)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid booking ID.",
+        });
+      }
+
+      if (!bookingStatuses.includes(status)) {
+        return res.status(400).json({
+          success: false,
+          message: "Choose a valid booking status.",
+        });
+      }
+
+      const booking = await Booking.findByIdAndUpdate(
+        id,
+        { $set: { status } },
+        { new: true, runValidators: true },
+      );
+
+      if (!booking) {
+        return res.status(404).json({
+          success: false,
+          message: "Booking not found.",
+        });
+      }
+
+      return res.json({
+        success: true,
+        message: "Booking status updated successfully.",
+        booking,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
+
+// --------------------------------------------------
+// ADMIN: UPDATE PAYMENT STATUS
+// PATCH /api/bookings/admin/:id/payment
+// Body: { "paymentStatus": "paid" }
+// --------------------------------------------------
+
+router.patch(
+  "/admin/:id/payment",
+  authenticate,
+  requireAdmin,
+  async (req, res, next) => {
+    try {
+      const { id } = req.params;
+      const paymentStatus = clean(req.body.paymentStatus);
+
+      if (!mongoose.isValidObjectId(id)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid booking ID.",
+        });
+      }
+
+      if (!paymentStatuses.includes(paymentStatus)) {
+        return res.status(400).json({
+          success: false,
+          message: "Choose a valid payment status.",
+        });
+      }
+
+      const booking = await Booking.findByIdAndUpdate(
+        id,
+        { $set: { paymentStatus } },
+        { new: true, runValidators: true },
+      );
+
+      if (!booking) {
+        return res.status(404).json({
+          success: false,
+          message: "Booking not found.",
+        });
+      }
+
+      return res.json({
+        success: true,
+        message: "Payment status updated successfully.",
+        booking,
+      });
+    } catch (error) {
+      next(error);
+    }
+  },
+);
 
 module.exports = router;
