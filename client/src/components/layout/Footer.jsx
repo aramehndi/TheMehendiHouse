@@ -87,19 +87,19 @@ export default function Footer() {
             </div>
 
             <a
-              href="tel:+919999999999"
+              href="tel:+917654012993"
               className="flex items-center gap-3 transition hover:text-white"
             >
               <Phone size={17} className="text-[#c49b70]" />
-              +91 99999 99999
+              +91 7654012993
             </a>
 
             <a
-              href="mailto:hello@mehandihouse.com"
+              href="mailto:rajrishabh629@gmail.com"
               className="flex items-center gap-3 transition hover:text-white"
             >
               <Mail size={17} className="text-[#c49b70]" />
-              hello@mehandihouse.com
+              rajrishabh629@gmail.com
             </a>
           </div>
         </div>
