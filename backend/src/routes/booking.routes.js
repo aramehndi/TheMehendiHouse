@@ -6,7 +6,6 @@ const authenticate = require("../middleware/authenticate");
 const router = express.Router();
 
 // These prices must match frontend/src/data/services.js.
-// The backend uses these values to calculate the final estimate.
 const servicePrices = {
   "bridal-mehndi": { name: "Bridal Mehndi", price: 2999 },
   "engagement-mehndi": { name: "Engagement Mehndi", price: 1999 },
@@ -24,16 +23,8 @@ const packages = {
   royal: { name: "Royal", factor: 2.3 },
 };
 
-const artists = {
-  "neha-sharma": "Neha Sharma",
-  "riya-verma": "Riya Verma",
-  "simran-singh": "Simran Singh",
-  "pooja-kumari": "Pooja Kumari",
-  "ankita-rao": "Ankita Rao",
-  "aisha-khan": "Aisha Khan",
-};
-
 const slots = ["09:00 AM", "11:00 AM", "01:00 PM", "03:00 PM", "05:00 PM"];
+
 const eventTypes = [
   "Wedding",
   "Engagement",
@@ -57,7 +48,6 @@ router.post("/", authenticate, async (req, res, next) => {
     const {
       serviceId,
       packageId,
-      artistId,
       date,
       time,
       eventType,
@@ -74,7 +64,6 @@ router.post("/", authenticate, async (req, res, next) => {
 
     const service = servicePrices[clean(serviceId)];
     const selectedPackage = packages[clean(packageId)];
-    const artistName = artists[clean(artistId)];
 
     if (!service) {
       return res.status(400).json({
@@ -90,13 +79,6 @@ router.post("/", authenticate, async (req, res, next) => {
       });
     }
 
-    if (!artistName) {
-      return res.status(400).json({
-        success: false,
-        message: "Please choose a valid artist.",
-      });
-    }
-
     if (!/^\d{4}-\d{2}-\d{2}$/.test(clean(date))) {
       return res.status(400).json({
         success: false,
@@ -105,7 +87,8 @@ router.post("/", authenticate, async (req, res, next) => {
     }
 
     const tomorrow = new Date();
-   tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+
     const minDate = [
       tomorrow.getFullYear(),
       String(tomorrow.getMonth() + 1).padStart(2, "0"),
@@ -209,16 +192,21 @@ router.post("/", authenticate, async (req, res, next) => {
     const booking = await Booking.create({
       reference: makeReference(),
       user: req.user._id,
-      serviceId,
+
+      serviceId: clean(serviceId),
       serviceName: service.name,
-      packageId,
+      packageId: clean(packageId),
       packageName: selectedPackage.name,
-      artistId,
-      artistName,
-      date,
-      time,
-      eventType,
+
+      // Artist selection has been removed.
+      artistId: "",
+      artistName: "",
+
+      date: clean(date),
+      time: clean(time),
+      eventType: clean(eventType),
       people: guestCount,
+
       customerName: customer,
       phone: mobile,
       email: customerEmail,
@@ -226,11 +214,13 @@ router.post("/", authenticate, async (req, res, next) => {
       city: eventCity,
       pin: pincode,
       notes: specialNotes,
+
       basePrice,
       extrasPrice,
       travelCharge,
       totalPrice,
       advanceAmount,
+
       paymentPreference: preference,
       status: "pending",
       paymentStatus: "unpaid",
@@ -243,7 +233,6 @@ router.post("/", authenticate, async (req, res, next) => {
         reference: booking.reference,
         service: booking.serviceName,
         package: booking.packageName,
-        artist: booking.artistName,
         date: booking.date,
         time: booking.time,
         total: booking.totalPrice,
@@ -264,7 +253,7 @@ router.get("/my-bookings", authenticate, async (req, res, next) => {
     const bookings = await Booking.find({ user: req.user._id })
       .sort({ createdAt: -1 })
       .select(
-        "reference serviceName packageName artistName date time totalPrice advanceAmount paymentPreference status paymentStatus createdAt",
+        "reference serviceName packageName date time totalPrice advanceAmount paymentPreference status paymentStatus createdAt",
       )
       .lean();
 

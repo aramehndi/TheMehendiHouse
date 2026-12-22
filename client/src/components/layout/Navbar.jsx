@@ -3,19 +3,18 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import {
   Menu,
   X,
-  Heart,
   UserRound,
   LogOut,
   LayoutDashboard,
+  ChevronDown,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
 const links = [
   { label: "Home", to: "/" },
-  { label: "Services", to: "/services" },
-  { label: "Artists", to: "/artists" },
+  { label: "Our Story", to: "/about" },
+  { label: "Services", to: "/services", dropdown: true },
   { label: "Gallery", to: "/gallery" },
-  { label: "About", to: "/about" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -25,99 +24,126 @@ export default function Navbar() {
   const { user, isAuthenticated, logout } = useAuth();
 
   const navClass = ({ isActive }) =>
-    `text-sm font-medium transition ${
-      isActive ? "text-brand-600" : "text-ink hover:text-brand-600"
+    `text-[13px] font-medium tracking-wide transition-colors ${
+      isActive ? "text-[#8b5140]" : "text-[#55443b] hover:text-[#8b5140]"
     }`;
 
+  const handleLogout = () => {
+    logout();
+    setOpen(false);
+    navigate("/", { replace: true });
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b border-black/5 bg-white/95 backdrop-blur">
-      <div className="container-page flex h-18 items-center justify-between gap-6">
+    <header className="sticky top-0 z-50 border-b border-[#e9dfd4] bg-[#fffdf9]/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+        {/* LOGO */}
         <Link to="/" className="shrink-0" onClick={() => setOpen(false)}>
-          <div className="display-font text-2xl font-bold tracking-tight text-brand-700">
-            MehandiHouse
+          <div className="font-serif text-[27px] font-semibold tracking-tight text-[#60382e]">
+            MehandiHouse<span className="text-[#b18a5f]">.</span>
           </div>
-          <div className="-mt-1 text-[9px] font-semibold uppercase tracking-[0.25em] text-muted">
-            Beautiful moments
+          <div className="mt-[-3px] text-[8px] font-medium uppercase tracking-[0.34em] text-[#9b7b64]">
+            The art of celebration
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex">
+        {/* DESKTOP NAVIGATION */}
+        <nav className="hidden items-center gap-8 lg:flex">
           {links.map((link) => (
-            <NavLink key={link.to} to={link.to} className={navClass}>
-              {link.label}
-            </NavLink>
+            <div key={link.to} className="group relative">
+              <NavLink to={link.to} className={navClass}>
+                <span className="inline-flex items-center gap-1">
+                  {link.label}
+                  {link.dropdown && <ChevronDown size={13} />}
+                </span>
+              </NavLink>
+
+              {link.dropdown && (
+                <div className="invisible absolute left-0 top-full z-50 w-52 translate-y-2 pt-5 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                  <div className="border border-[#eee2d6] bg-[#fffdf9] p-3 shadow-xl">
+                    {[
+                      ["All Services", "/services"],
+                      ["Bridal Mehndi", "/services/bridal-mehndi"],
+                      ["Engagement", "/services/engagement-mehndi"],
+                      ["Arabic Mehndi", "/services/arabic-mehndi"],
+                    ].map(([label, to]) => (
+                      <Link
+                        key={label}
+                        to={to}
+                        className="block px-3 py-3 text-sm text-[#665247] transition hover:bg-[#f8f0e8] hover:text-[#8b5140]"
+                      >
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-2 sm:flex">
-          <button
-            className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-brand-50 hover:text-brand-700"
-            aria-label="Favorites"
-          >
-            <Heart size={18} />
-          </button>
+        {/* DESKTOP ACTIONS */}
+        <div className="hidden items-center gap-5 sm:flex">
           {isAuthenticated ? (
             <>
               <Link
                 to="/dashboard"
-                title={`Account: ${user.name}`}
-                className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-brand-50 hover:text-brand-700"
+                title={`Account: ${user?.name || "Customer"}`}
+                className="text-[#654a3d] transition hover:text-[#a16b4d]"
                 aria-label="Customer dashboard"
               >
-                <LayoutDashboard size={18} />
+                <LayoutDashboard size={20} />
               </Link>
+
               <button
-                onClick={() => {
-                  logout();
-                  setOpen(false);
-                  navigate("/", { replace: true });
-                }}
+                onClick={handleLogout}
                 title="Sign out"
-                className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-brand-50 hover:text-brand-700"
+                className="text-[#654a3d] transition hover:text-[#a16b4d]"
                 aria-label="Sign out"
               >
-                <LogOut size={18} />
+                <LogOut size={20} />
               </button>
             </>
           ) : (
             <Link
               to="/login"
-              className="grid size-10 place-items-center rounded-full text-muted transition hover:bg-brand-50 hover:text-brand-700"
+              className="text-[#654a3d] transition hover:text-[#a16b4d]"
               aria-label="Sign in"
             >
-              <UserRound size={18} />
+              <UserRound size={20} />
             </Link>
           )}
+
           <Link
             to="/booking"
-            className="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+            className="bg-[#743d31] px-7 py-3 text-[12px] font-semibold uppercase tracking-wider text-white transition hover:bg-[#522b23]"
           >
-            Book Now
+            Book Your Date
           </Link>
         </div>
 
+        {/* MOBILE MENU BUTTON */}
         <button
-          className="grid size-10 place-items-center rounded-full border border-black/10 lg:hidden"
+          className="grid size-10 place-items-center text-[#60382e] lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label="Toggle menu"
           aria-expanded={open}
         >
-          {open ? <X size={21} /> : <Menu size={21} />}
+          {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
+      {/* MOBILE NAVIGATION */}
       {open && (
-        <div className="border-t border-black/5 bg-white lg:hidden">
-          <nav className="container-page flex flex-col gap-1 py-4">
+        <div className="border-t border-[#e9dfd4] bg-[#fffdf9] lg:hidden">
+          <nav className="mx-auto flex max-w-[1440px] flex-col px-5 py-4 sm:px-8">
             {links.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
                 className={({ isActive }) =>
-                  `rounded-xl px-4 py-3 text-sm font-medium ${
-                    isActive
-                      ? "bg-brand-50 text-brand-700"
-                      : "text-ink hover:bg-brand-50"
+                  `border-b border-[#eee5dc] px-3 py-4 text-sm font-medium ${
+                    isActive ? "text-[#8b5140]" : "text-[#55443b]"
                   }`
                 }
                 onClick={() => setOpen(false)}
@@ -125,41 +151,40 @@ export default function Navbar() {
                 {link.label}
               </NavLink>
             ))}
+
             {isAuthenticated ? (
               <>
                 <Link
                   to="/dashboard"
                   onClick={() => setOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm font-semibold text-brand-700"
+                  className="border-b border-[#eee5dc] px-3 py-4 text-sm font-medium text-[#654a3d]"
                 >
-                  My dashboard
+                  My Dashboard
                 </Link>
+
                 <button
-                  onClick={() => {
-                    logout();
-                    setOpen(false);
-                    navigate("/", { replace: true });
-                  }}
-                  className="rounded-xl px-4 py-3 text-left text-sm font-semibold text-muted"
+                  onClick={handleLogout}
+                  className="px-3 py-4 text-left text-sm font-medium text-[#654a3d]"
                 >
-                  Sign out
+                  Sign Out
                 </button>
               </>
             ) : (
               <Link
                 to="/login"
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-4 py-3 text-sm font-semibold text-brand-700"
+                className="border-b border-[#eee5dc] px-3 py-4 text-sm font-medium text-[#654a3d]"
               >
-                Sign in / Register
+                Sign In / Register
               </Link>
             )}
+
             <Link
               to="/booking"
               onClick={() => setOpen(false)}
-              className="mt-2 rounded-xl bg-brand-600 px-4 py-3 text-center text-sm font-semibold text-white"
+              className="mt-4 bg-[#743d31] px-5 py-4 text-center text-sm font-semibold text-white"
             >
-              Book Now
+              Book Your Date
             </Link>
           </nav>
         </div>

@@ -1,142 +1,239 @@
-import { useMemo, useState } from "react";
-import { Search, SlidersHorizontal, Sparkles } from "lucide-react";
-import { serviceCategories, services } from "../data/services";
-import ServiceCard from "../components/services/ServiceCard";
+import { ArrowRight, Clock3, Sparkles, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { services } from "../data/services";
+
+const money = new Intl.NumberFormat("en-IN", {
+  style: "currency",
+  currency: "INR",
+  maximumFractionDigits: 0,
+});
+
+const serviceOrder = [
+  "bridal-mehndi",
+  "engagement-mehndi",
+  "arabic-mehndi",
+  "rajasthani-mehndi",
+  "wedding-guest",
+  "minimal-mehndi",
+  "baby-shower",
+  "party-festival",
+];
+
+const serviceContent = {
+  "bridal-mehndi": {
+    eyebrow: "Our signature experience",
+    heading: "Bridal Mehndi",
+    description:
+      "Your wedding deserves something unforgettable. Discover intricate bridal mehndi designs with beautiful detailing, traditional motifs and personalized elements inspired by your story.",
+    imagePosition: "left",
+    button: "Explore Bridal Mehndi",
+  },
+  "engagement-mehndi": {
+    eyebrow: "Celebrate your beginning",
+    heading: "Engagement & Sangeet",
+    description:
+      "Make your pre-wedding celebrations even more special with elegant, camera-ready mehndi designs for engagement ceremonies, sangeet nights and other memorable occasions.",
+    imagePosition: "right",
+    button: "Explore Engagement Mehndi",
+  },
+  "arabic-mehndi": {
+    eyebrow: "Graceful and contemporary",
+    heading: "Arabic Mehndi",
+    description:
+      "Beautiful flowing floral trails, bold patterns and elegant negative spaces create a timeless look for those who love modern mehndi styles.",
+    imagePosition: "left",
+    button: "Explore Arabic Mehndi",
+  },
+  "rajasthani-mehndi": {
+    eyebrow: "A celebration of tradition",
+    heading: "Rajasthani Mehndi",
+    description:
+      "Discover traditional motifs, peacocks, florals and intricate storytelling patterns inspired by the rich heritage of Indian mehndi art.",
+    imagePosition: "right",
+    button: "Explore Rajasthani Mehndi",
+  },
+  "wedding-guest": {
+    eyebrow: "For everyone celebrating",
+    heading: "Guest & Party Mehndi",
+    description:
+      "Bring your celebrations together with beautiful and convenient mehndi designs for friends, family, bridesmaids and wedding guests.",
+    imagePosition: "left",
+    button: "Explore Guest Mehndi",
+  },
+  "minimal-mehndi": {
+    eyebrow: "Less, but beautiful",
+    heading: "Minimal Mehndi",
+    description:
+      "Delicate florals, fine lines and graceful patterns for those who prefer a subtle and elegant mehndi look.",
+    imagePosition: "right",
+    button: "Explore Minimal Mehndi",
+  },
+  "baby-shower": {
+    eyebrow: "A special new beginning",
+    heading: "Baby Shower Mehndi",
+    description:
+      "Celebrate a beautiful new chapter with sweet, thoughtful mehndi designs for baby showers, godh bharai and family gatherings.",
+    imagePosition: "left",
+    button: "Explore Baby Shower Mehndi",
+  },
+  "party-festival": {
+    eyebrow: "Celebrate every occasion",
+    heading: "Festive & Event Mehndi",
+    description:
+      "From festivals and birthdays to college celebrations and special events, make every gathering more colourful with beautiful mehndi.",
+    imagePosition: "right",
+    button: "Explore Event Mehndi",
+  },
+};
 
 export default function Services() {
-  const [category, setCategory] = useState("All");
-  const [search, setSearch] = useState("");
-
-  const filteredServices = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    return services.filter((service) => {
-      const matchesCategory =
-        category === "All" || service.category === category;
-
-      const searchable =
-        `${service.title} ${service.description} ${service.tags.join(" ")}`.toLowerCase();
-
-      return matchesCategory && (!query || searchable.includes(query));
-    });
-  }, [category, search]);
+  const orderedServices = serviceOrder
+    .map((id) => services.find((service) => service.id === id))
+    .filter(Boolean);
 
   return (
-    <>
-      <section className="bg-brand-50">
-        <div className="container-page py-16 sm:py-20">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-600">
-              <Sparkles size={15} /> Our services
-            </div>
-            <h1 className="display-font mt-3 text-5xl font-bold tracking-tight sm:text-6xl">
-              Mehndi for every celebration.
-            </h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-muted sm:text-lg">
-              From intricate bridal stories to simple everyday designs, choose a
-              service that fits your occasion, style and budget.
-            </p>
+    <main className="bg-[#fffdf9]">
+      {/* PAGE INTRO */}
+      <section className="bg-[#f8f0e8] px-6 py-20 text-center sm:py-28">
+        <div className="mx-auto max-w-3xl">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#9b7656]">
+            <Sparkles size={15} />
+            Our Mehndi Services
           </div>
 
-          <div className="mt-10 flex flex-col gap-3 rounded-3xl border border-black/7 bg-white p-3 shadow-sm md:flex-row">
-            <label className="flex flex-1 items-center gap-3 rounded-2xl bg-brand-50 px-4 py-3">
-              <Search size={18} className="text-brand-600" />
-              <input
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search bridal, Arabic, guest..."
-                className="w-full bg-transparent text-sm outline-none placeholder:text-muted"
-              />
-            </label>
+          <h1 className="mt-6 font-serif text-5xl leading-tight text-[#39251e] sm:text-7xl">
+            Mehndi for every
+            <span className="block italic text-[#a16b4d]">
+              moment that matters.
+            </span>
+          </h1>
 
-            <div className="flex items-center gap-2 overflow-x-auto px-1 py-1 md:max-w-[68%]">
-              <SlidersHorizontal
-                size={17}
-                className="ml-1 shrink-0 text-muted"
-              />
-              {serviceCategories.map((item) => (
-                <button
-                  key={item}
-                  onClick={() => setCategory(item)}
-                  className={`whitespace-nowrap rounded-full px-4 py-2 text-xs font-bold transition ${
-                    category === item
-                      ? "bg-brand-600 text-white"
-                      : "bg-brand-50 text-brand-700 hover:bg-brand-100"
-                  }`}
+          <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-[#786a62] sm:text-base">
+            From the bride's hands to every guest at your celebration, we bring
+            the same love, care and attention to every mehndi design. Discover
+            an experience made for your special moments.
+          </p>
+
+          <Link
+            to="/booking"
+            className="mt-9 inline-flex items-center gap-3 bg-[#743d31] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#522b23]"
+          >
+            Book Your Mehndi
+            <ArrowRight size={17} />
+          </Link>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section className="mx-auto max-w-[1280px] px-6 py-16 sm:py-24">
+        <div className="space-y-20 sm:space-y-28">
+          {orderedServices.map((service, index) => {
+            const content = serviceContent[service.id];
+            const imageLeft = index % 2 === 0;
+
+            return (
+              <article
+                key={service.id}
+                className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-16 ${
+                  imageLeft ? "" : "lg:[&>div:first-child]:order-2"
+                }`}
+              >
+                {/* IMAGE */}
+                <Link
+                  to={`/services/${service.id}`}
+                  className="group relative block overflow-hidden"
                 >
-                  {item}
-                </button>
-              ))}
-            </div>
-          </div>
+                  <div className="aspect-[5/4] overflow-hidden bg-[#f3e9df]">
+                    <img
+                      src={service.image}
+                      alt={service.title}
+                      className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                      loading={index === 0 ? "eager" : "lazy"}
+                    />
+                  </div>
+
+                  <div className="absolute bottom-5 left-5 bg-[#fffdf9]/95 px-5 py-3">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#95694d]">
+                      MehandiHouse
+                    </span>
+                  </div>
+                </Link>
+
+                {/* CONTENT */}
+                <div className="py-3 lg:px-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#a17b59]">
+                    {content.eyebrow}
+                  </p>
+
+                  <h2 className="mt-5 font-serif text-4xl leading-tight text-[#39251e] sm:text-5xl">
+                    {content.heading}
+                  </h2>
+
+                  <p className="mt-6 text-sm leading-8 text-[#786a62] sm:text-base">
+                    {content.description}
+                  </p>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 text-xs text-[#806c60]">
+                    <span className="flex items-center gap-2">
+                      <Sparkles size={15} className="text-[#a17b59]" />
+                      {service.category}
+                    </span>
+
+                    <span className="flex items-center gap-2">
+                      <Clock3 size={15} className="text-[#a17b59]" />
+                      {service.duration}
+                    </span>
+                  </div>
+
+                  <div className="mt-8 border-t border-[#e9dfd4] pt-6">
+                    <p className="text-xs text-[#8b7a70]">{service.unit}</p>
+
+                    <p className="mt-1 font-serif text-3xl text-[#60382e]">
+                      {money.format(service.price)}
+                    </p>
+
+                    <Link
+                      to={`/services/${service.id}`}
+                      className="mt-6 inline-flex items-center gap-3 bg-[#743d31] px-6 py-4 text-xs font-semibold uppercase tracking-wider text-white transition hover:bg-[#522b23]"
+                    >
+                      {content.button}
+                      <ArrowRight size={16} />
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
 
-      <section className="container-page py-14 sm:py-18">
-        <div className="mb-7 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-sm text-muted">
-              {filteredServices.length} service
-              {filteredServices.length !== 1 ? "s" : ""} available
-            </p>
-            <h2 className="display-font mt-1 text-3xl font-bold">
-              Choose your experience
-            </h2>
-          </div>
-          {search && (
-            <button
-              onClick={() => setSearch("")}
-              className="text-xs font-bold text-brand-700 hover:underline"
-            >
-              Clear search
-            </button>
-          )}
-        </div>
+      {/* ENQUIRY CTA */}
+      <section className="bg-[#f8f0e8] px-6 py-20 text-center sm:py-24">
+        <div className="mx-auto max-w-2xl">
+          <MessageCircle size={30} className="mx-auto text-[#95694d]" />
 
-        {filteredServices.length ? (
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredServices.map((service) => (
-              <ServiceCard key={service.id} service={service} />
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-3xl border border-dashed border-black/15 px-6 py-16 text-center">
-            <p className="font-bold">No services found</p>
-            <p className="mt-2 text-sm text-muted">
-              Try another search or category.
-            </p>
-          </div>
-        )}
-      </section>
+          <p className="mt-5 text-xs font-semibold uppercase tracking-[0.3em] text-[#a17b59]">
+            Need help choosing?
+          </p>
 
-      <section className="container-page pb-20">
-        <div className="rounded-[2rem] bg-sand px-7 py-10 sm:px-10">
-          <div className="grid gap-8 md:grid-cols-3">
-            <Feature
-              title="Transparent pricing"
-              text="See starting prices before you begin your booking."
-            />
-            <Feature
-              title="Real portfolios"
-              text="Choose from actual artist work and design styles."
-            />
-            <Feature
-              title="Flexible booking"
-              text="Select your date, location and preferred package."
-            />
-          </div>
+          <h2 className="mt-4 font-serif text-4xl leading-tight text-[#39251e] sm:text-5xl">
+            Let's find the perfect mehndi experience.
+          </h2>
+
+          <p className="mt-5 text-sm leading-7 text-[#786a62]">
+            Tell us about your occasion, date and preferences. We'll help you
+            choose a suitable service and package.
+          </p>
+
+          <Link
+            to="/booking"
+            className="mt-8 inline-flex items-center gap-3 bg-[#743d31] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#522b23]"
+          >
+            Enquire & Book
+            <ArrowRight size={17} />
+          </Link>
         </div>
       </section>
-    </>
-  );
-}
-
-function Feature({ title, text }) {
-  return (
-    <div>
-      <div className="mb-3 size-2 rounded-full bg-brand-600" />
-      <h3 className="font-bold">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-muted">{text}</p>
-    </div>
+    </main>
   );
 }

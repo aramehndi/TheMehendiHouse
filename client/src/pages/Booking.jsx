@@ -1,995 +1,1263 @@
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
+  CalendarDays,
   Check,
   CheckCircle2,
-  Minus,
-  Plus,
+  Clock3,
+  MapPin,
+  Phone,
   ShieldCheck,
+  Sparkles,
+  User,
 } from "lucide-react";
+
 import { services } from "../data/services";
-import { artists } from "../data/artists";
 import { apiRequest } from "../lib/api";
+
+const steps = ["Service", "Package", "Schedule", "Event details", "Review"];
 
 const packages = [
   {
     id: "classic",
     name: "Classic",
     factor: 1,
-    desc: "Elegant essentials for a simple look.",
+    description: "Beautiful traditional designs for your special occasion.",
+    features: [
+      "Traditional mehndi designs",
+      "Neat and detailed application",
+      "Personalized design selection",
+    ],
   },
   {
     id: "signature",
     name: "Signature",
     factor: 1.65,
-    desc: "More detail and coverage for your occasion.",
+    description: "More intricate detailing for an elegant finish.",
+    features: [
+      "Detailed artistic patterns",
+      "Customized design selection",
+      "Extended detailing",
+    ],
     popular: true,
   },
   {
     id: "royal",
     name: "Royal",
     factor: 2.3,
-    desc: "Intricate, premium detailing.",
+    description: "An elaborate mehndi experience for grand celebrations.",
+    features: [
+      "Elaborate bridal-style patterns",
+      "Premium design detailing",
+      "Personalized consultation",
+    ],
   },
 ];
 
-const slots = ["09:00 AM", "11:00 AM", "01:00 PM", "03:00 PM", "05:00 PM"];
-const labels = ["Service", "Package", "Schedule", "Location", "Review"];
+const timeSlots = ["09:00 AM", "11:00 AM", "01:00 PM", "03:00 PM", "05:00 PM"];
 
-const money = (n) => `₹${Math.round(n).toLocaleString("en-IN")}`;
+const eventTypes = [
+  "Wedding",
+  "Engagement",
+  "Baby shower",
+  "Festival",
+  "Birthday / party",
+  "Other",
+];
 
-const dateValue = (d) =>
-  new Date(d.getTime() - d.getTimezoneOffset() * 60000)
-    .toISOString()
-    .slice(0, 10);
+function getTomorrowDate() {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
 
-const prettyDate = (v) =>
-  v
-    ? new Date(`${v}T12:00:00`).toLocaleDateString("en-IN", {
-        weekday: "short",
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      })
-    : "Not selected";
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function formatDate(date) {
+  if (!date) return "Not selected";
+
+  return new Date(`${date}T00:00:00`).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+function formatPrice(amount) {
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
+
+function InputField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  type = "text",
+  required = false,
+  maxLength,
+}) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-sm font-medium text-ink">
+        {label}
+        {required && <span className="ml-1 text-red-500">*</span>}
+      </span>
+
+      <input
+        type={type}
+        value={value}
+        onChange={onChange}
+        placeholder={placeholder}
+        required={required}
+        maxLength={maxLength}
+        className="w-full rounded-xl border border-[#e8dfd5] bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+      />
+    </label>
+  );
+}
 
 export default function Booking() {
-  const [params] = useSearchParams();
+  const [searchParams] = useSearchParams();
 
   const [step, setStep] = useState(0);
-
-  const [serviceId, setServiceId] = useState(
-    services.find((s) => s.id === params.get("service"))?.id || "",
-  );
-
-  const [packageId, setPackageId] = useState(
-    packages.find((p) => p.id === params.get("package"))?.id || "signature",
-  );
-
-  const [date, setDate] = useState("");
-  const [time, setTime] = useState("");
-  const [eventType, setEventType] = useState("Wedding");
-  const [people, setPeople] = useState(1);
-  const [artistId, setArtistId] = useState(params.get("artist") || "");
-  const [address, setAddress] = useState("");
-  const [city, setCity] = useState("Patna");
-  const [pin, setPin] = useState("");
-  const [notes, setNotes] = useState("");
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
-  const [payment, setPayment] = useState("advance");
-  const [errors, setErrors] = useState({});
-  const [confirmation, setConfirmation] = useState(null);
-
-  // New state for backend submission
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [confirmation, setConfirmation] = useState(null);
 
-  const service = services.find((s) => s.id === serviceId);
-  const pack = packages.find((p) => p.id === packageId) || packages[1];
-  const artist = artists.find((a) => a.id === artistId);
+  const [form, setForm] = useState({
+    serviceId: searchParams.get("service") || "",
+    packageId: searchParams.get("package") || "classic",
+    date: "",
+    time: "",
+    eventType: "Wedding",
+    people: "1",
+    customerName: "",
+    phone: "",
+    email: "",
+    address: "",
+    city: "",
+    pin: "",
+    notes: "",
+    paymentPreference: "advance",
+  });
 
-  // These values are estimates for display.
-  // The backend independently calculates the saved booking price.
-  const base = service?.price || 0;
-  const packagePrice = base * pack.factor;
-  const extras = Math.max(0, people - 1) * 250;
-  const travel = city.trim().toLowerCase() === "patna" ? 0 : 300;
-  const total = packagePrice + extras + travel;
-  const advance = Math.ceil(total * 0.3);
+  const [errors, setErrors] = useState({});
 
-  const minDate = dateValue(new Date(Date.now() + 86400000));
+  const selectedService = useMemo(
+    () => services.find((service) => service.id === form.serviceId),
+    [form.serviceId],
+  );
 
-  function validate() {
-    const e = {};
+  const selectedPackage = useMemo(
+    () => packages.find((item) => item.id === form.packageId),
+    [form.packageId],
+  );
 
-    if (step === 0 && !serviceId) {
-      e.service = "Choose a service to continue.";
+  const guestCount = Math.max(1, Number(form.people) || 1);
+
+  const basePrice =
+    selectedService && selectedPackage
+      ? Math.round(selectedService.price * selectedPackage.factor)
+      : 0;
+
+  const extrasPrice = Math.max(0, guestCount - 1) * 250;
+
+  const travelCharge = form.city.trim().toLowerCase() === "patna" ? 0 : 300;
+
+  const estimatedTotal = basePrice + extrasPrice + travelCharge;
+  const estimatedAdvance = Math.ceil(estimatedTotal * 0.3);
+
+  useEffect(() => {
+    if (searchParams.get("service") && !selectedService) {
+      setForm((previous) => ({
+        ...previous,
+        serviceId: "",
+      }));
     }
 
-    if (step === 1 && !packageId) {
-      e.package = "Choose a package to continue.";
+    if (
+      searchParams.get("package") &&
+      !packages.some((item) => item.id === searchParams.get("package"))
+    ) {
+      setForm((previous) => ({
+        ...previous,
+        packageId: "classic",
+      }));
+    }
+  }, [searchParams, selectedService]);
+
+  function updateField(name, value) {
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    setErrors((previous) => ({
+      ...previous,
+      [name]: "",
+    }));
+
+    setSubmitError("");
+  }
+
+  function validateStep() {
+    const nextErrors = {};
+
+    if (step === 0 && !form.serviceId) {
+      nextErrors.serviceId = "Please select a mehndi service.";
+    }
+
+    if (step === 1 && !selectedPackage) {
+      nextErrors.packageId = "Please select a package.";
     }
 
     if (step === 2) {
-      if (!date) {
-        e.date = "Choose your event date.";
-      } else if (date < minDate) {
-        e.date = "Choose a date from tomorrow onwards.";
+      if (!form.date) {
+        nextErrors.date = "Please select your event date.";
+      } else if (form.date < getTomorrowDate()) {
+        nextErrors.date = "Please select a date from tomorrow onwards.";
       }
 
-      if (!time) {
-        e.time = "Choose a preferred time.";
+      if (!form.time) {
+        nextErrors.time = "Please select a time slot.";
+      }
+
+      if (!form.eventType) {
+        nextErrors.eventType = "Please select your event type.";
+      }
+
+      if (
+        !Number.isInteger(Number(form.people)) ||
+        Number(form.people) < 1 ||
+        Number(form.people) > 100
+      ) {
+        nextErrors.people = "Enter a guest count between 1 and 100.";
       }
     }
 
     if (step === 3) {
-      if (!artistId) {
-        e.artist = "Choose your preferred artist.";
+      if (!form.customerName.trim()) {
+        nextErrors.customerName = "Please enter your name.";
       }
 
-      if (!address.trim()) {
-        e.address = "Enter the event address.";
+      if (!/^[6-9]\d{9}$/.test(form.phone.trim())) {
+        nextErrors.phone = "Enter a valid 10-digit mobile number.";
       }
 
-      if (!city.trim()) {
-        e.city = "Enter your city.";
+      if (
+        form.email.trim() &&
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())
+      ) {
+        nextErrors.email = "Enter a valid email address.";
       }
 
-      if (!/^\d{6}$/.test(pin)) {
-        e.pin = "Enter a valid 6-digit pincode.";
+      if (!form.address.trim()) {
+        nextErrors.address = "Please enter your event address.";
+      }
+
+      if (!form.city.trim()) {
+        nextErrors.city = "Please enter your city.";
+      }
+
+      if (!/^\d{6}$/.test(form.pin.trim())) {
+        nextErrors.pin = "Enter a valid 6-digit pincode.";
+      }
+
+      if (form.notes.length > 2000) {
+        nextErrors.notes = "Instructions must be under 2000 characters.";
       }
     }
 
-    if (step === 4) {
-      if (!name.trim()) {
-        e.name = "Enter your name.";
-      }
-
-      if (!/^[6-9]\d{9}$/.test(phone)) {
-        e.phone = "Enter a valid 10-digit Indian mobile number.";
-      }
-
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        e.email = "Enter a valid email.";
-      }
-    }
-
-    setErrors(e);
-    return Object.keys(e).length === 0;
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
   }
 
-  function next() {
-    if (!validate()) return;
+  function nextStep() {
+    if (!validateStep()) return;
 
-    setSubmitError("");
-    setStep((s) => Math.min(4, s + 1));
+    setStep((previous) => Math.min(previous + 1, steps.length - 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function back() {
-    setErrors({});
-    setSubmitError("");
-    setStep((s) => Math.max(0, s - 1));
+  function previousStep() {
+    setStep((previous) => Math.max(previous - 1, 0));
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  // Save the booking in MongoDB through the backend API.
-  async function submit() {
-    if (submitting || !validate()) return;
+  async function submitBooking() {
+    if (submitting) return;
 
-    setSubmitting(true);
     setSubmitError("");
+
+    const payload = {
+      serviceId: form.serviceId,
+      packageId: form.packageId,
+      date: form.date,
+      time: form.time,
+      eventType: form.eventType,
+      people: Number(form.people),
+      customerName: form.customerName.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      address: form.address.trim(),
+      city: form.city.trim(),
+      pin: form.pin.trim(),
+      notes: form.notes.trim(),
+      paymentPreference: form.paymentPreference,
+    };
 
     try {
-      const response = await apiRequest("/bookings", {
+      setSubmitting(true);
+
+      const response = await apiRequest("/api/bookings", {
         method: "POST",
-        body: JSON.stringify({
-          serviceId,
-          packageId,
-          artistId,
-          date,
-          time,
-          eventType,
-          people,
-          customerName: name.trim(),
-          phone: phone.trim(),
-          email: email.trim(),
-          address: address.trim(),
-          city: city.trim(),
-          pin,
-          notes: notes.trim(),
-          paymentPreference: payment,
-        }),
+        body: JSON.stringify(payload),
       });
 
-      if (!response?.booking) {
+      if (!response?.success || !response?.booking) {
         throw new Error(
-          response?.message || "The server did not return the saved booking.",
+          response?.message ||
+            "Unable to submit your booking. Please try again.",
         );
       }
 
-      const savedBooking = response.booking;
-
-      const confirmationData = {
-        reference: savedBooking.reference,
-        name: name.trim(),
-        phone: phone.trim(),
-        email: email.trim(),
-        service: savedBooking.service,
-        package: savedBooking.package,
-        artist: savedBooking.artist,
-        date: savedBooking.date,
-        time: savedBooking.time,
-        eventType,
-        people,
-        address: address.trim(),
-        city: city.trim(),
-        pin,
-        notes: notes.trim(),
-        total: savedBooking.total,
-        advance: savedBooking.advance,
-        paymentPreference: savedBooking.paymentPreference,
-        status: savedBooking.status,
-        createdAt: savedBooking.createdAt,
-      };
-
-      // This is only a browser copy of the server-saved booking.
-      sessionStorage.setItem(
-        "mehandihouse_booking_draft",
-        JSON.stringify(confirmationData),
-      );
-
-      setConfirmation(confirmationData);
+      setConfirmation(response.booking);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       setSubmitError(
-        error.message || "Could not save your booking. Please try again.",
+        error.message || "Something went wrong. Please try again.",
       );
     } finally {
       setSubmitting(false);
     }
   }
 
-  // Booking confirmation screen
   if (confirmation) {
     return (
-      <section className="min-h-[70vh] bg-sand px-4 py-16">
-        <div className="mx-auto max-w-2xl rounded-[2rem] border border-brand-100 bg-white p-8 text-center shadow-sm sm:p-12">
-          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
+      <main className="min-h-screen bg-sand px-4 py-16">
+        <div className="mx-auto max-w-2xl rounded-3xl border border-[#eee4da] bg-white p-7 text-center shadow-sm sm:p-12">
+          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-50 text-green-600">
             <CheckCircle2 size={42} />
           </div>
 
-          <p className="mt-6 text-sm font-bold uppercase tracking-[.2em] text-brand-600">
-            Booking request submitted
+          <p className="mt-6 text-xs font-semibold uppercase tracking-[0.25em] text-brand-600">
+            Booking request received
           </p>
 
-          <h1 className="mt-3 font-display text-4xl text-ink">
-            Thank you, {confirmation.name}!
+          <h1 className="mt-3 font-serif text-3xl text-ink sm:text-4xl">
+            Thank you for choosing MehandiHouse!
           </h1>
 
-          <p className="mt-4 leading-7 text-muted">
-            Your booking request has been saved successfully. The request is
-            pending confirmation by the MehandiHouse team. No payment has been
-            taken.
+          <p className="mt-4 text-sm leading-7 text-muted">
+            Your booking request has been saved successfully. Our team will
+            contact you to discuss and confirm your appointment.
           </p>
 
-          <div className="mt-7 space-y-3 rounded-2xl bg-brand-50 p-5 text-left">
-            <Row label="Reference" value={confirmation.reference} />
+          <div className="mt-8 rounded-2xl bg-[#faf7f3] p-6 text-left">
+            <div className="flex items-center justify-between gap-3 border-b border-[#e9dfd5] pb-4">
+              <span className="text-sm text-muted">Booking reference</span>
+              <span className="font-semibold text-ink">
+                {confirmation.reference}
+              </span>
+            </div>
 
-            <Row
-              label="Service"
-              value={`${confirmation.service} · ${confirmation.package}`}
-            />
+            <div className="space-y-4 pt-4 text-sm">
+              <div className="flex justify-between gap-4">
+                <span className="text-muted">Service</span>
+                <span className="text-right font-medium text-ink">
+                  {confirmation.service}
+                </span>
+              </div>
 
-            <Row label="Artist" value={confirmation.artist} />
+              <div className="flex justify-between gap-4">
+                <span className="text-muted">Package</span>
+                <span className="font-medium text-ink">
+                  {confirmation.package}
+                </span>
+              </div>
 
-            <Row
-              label="Date & time"
-              value={`${prettyDate(confirmation.date)} · ${confirmation.time}`}
-            />
+              <div className="flex justify-between gap-4">
+                <span className="text-muted">Date</span>
+                <span className="font-medium text-ink">
+                  {formatDate(confirmation.date)}
+                </span>
+              </div>
 
-            <Row
-              label="Booking status"
-              value={confirmation.status || "pending"}
-            />
+              <div className="flex justify-between gap-4">
+                <span className="text-muted">Time</span>
+                <span className="font-medium text-ink">
+                  {confirmation.time}
+                </span>
+              </div>
 
-            <div className="border-t border-brand-100 pt-3">
-              <Row label="Estimated total" value={money(confirmation.total)} />
+              <div className="flex justify-between gap-4">
+                <span className="text-muted">Total estimate</span>
+                <span className="font-semibold text-ink">
+                  {formatPrice(confirmation.total)}
+                </span>
+              </div>
 
-              <Row
-                label="Payment preference"
-                value={
-                  confirmation.paymentPreference === "advance"
-                    ? `30% advance (${money(confirmation.advance)})`
-                    : "Full payment"
-                }
-              />
+              <div className="flex justify-between gap-4">
+                <span className="text-muted">Advance amount</span>
+                <span className="font-semibold text-brand-700">
+                  {formatPrice(confirmation.advance)}
+                </span>
+              </div>
+
+              <div className="flex justify-between gap-4">
+                <span className="text-muted">Booking status</span>
+                <span className="font-semibold capitalize text-amber-600">
+                  {confirmation.status}
+                </span>
+              </div>
             </div>
           </div>
 
-          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          <p className="mt-5 text-xs leading-6 text-muted">
+            No payment has been collected through this booking request. Your
+            booking is pending confirmation.
+          </p>
+
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
-              to="/artists"
-              className="rounded-full border border-brand-200 px-5 py-3 text-sm font-semibold text-ink"
+              to="/dashboard/bookings"
+              className="rounded-full bg-brand-700 px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
             >
-              Browse artists
+              View my bookings
             </Link>
 
             <Link
               to="/"
-              className="rounded-full bg-ink px-5 py-3 text-sm font-semibold text-white"
+              className="rounded-full border border-[#e8dfd5] px-7 py-3 text-sm font-semibold text-ink transition hover:bg-[#faf7f3]"
             >
               Back to home
             </Link>
           </div>
         </div>
-      </section>
+      </main>
     );
   }
 
   return (
-    <div className="bg-sand">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-brand-700"
-        >
-          <ArrowLeft size={17} /> Back to home
-        </Link>
+    <main className="min-h-screen bg-sand pb-20">
+      <section className="bg-[#34231f] px-4 py-14 text-center text-white sm:py-20">
+        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e6bd9b]">
+          Your special occasion starts here
+        </p>
 
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_350px]">
-          <main>
-            <p className="text-sm font-bold uppercase tracking-[.2em] text-brand-600">
-              Book your mehndi
-            </p>
+        <h1 className="mt-4 font-serif text-4xl sm:text-5xl">
+          Book Your Mehndi Experience
+        </h1>
 
-            <h1 className="mt-2 font-display text-4xl text-ink sm:text-5xl">
-              Let’s make it special.
-            </h1>
+        <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/70">
+          Tell us about your celebration. We’ll help you create a beautiful
+          mehndi experience to remember.
+        </p>
+      </section>
 
-            <p className="mt-3 text-muted">
-              Share a few details to prepare your booking request.
-            </p>
-
-            {/* Progress indicator */}
-            <div className="my-7 rounded-3xl border border-brand-100 bg-white p-4 sm:p-6">
-              <div className="flex items-center justify-between gap-2">
-                {labels.map((label, i) => (
-                  <div
-                    key={label}
-                    className="flex flex-1 flex-col items-center gap-2"
-                  >
-                    <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold ${
-                        i < step
-                          ? "bg-emerald-600 text-white"
-                          : i === step
-                            ? "bg-brand-600 text-white"
-                            : "bg-brand-50 text-muted"
-                      }`}
-                    >
-                      {i < step ? <Check size={16} /> : i + 1}
-                    </div>
-
-                    <span
-                      className={`hidden text-xs font-semibold sm:block ${
-                        i === step ? "text-brand-700" : "text-muted"
-                      }`}
-                    >
-                      {label}
-                    </span>
-                  </div>
-                ))}
+      <section className="mx-auto max-w-6xl px-4 pt-10">
+        <div className="mb-10 flex items-center justify-between gap-3">
+          {steps.map((item, index) => (
+            <div
+              key={item}
+              className="flex min-w-0 flex-1 flex-col items-center gap-2"
+            >
+              <div
+                className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold ${
+                  index < step
+                    ? "bg-brand-700 text-white"
+                    : index === step
+                      ? "bg-[#34231f] text-white"
+                      : "bg-[#e9dfd5] text-muted"
+                }`}
+              >
+                {index < step ? <Check size={17} /> : index + 1}
               </div>
 
-              <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-brand-50">
-                <div
-                  className="h-full rounded-full bg-brand-600 transition-all"
-                  style={{ width: `${(step + 1) * 20}%` }}
-                />
-              </div>
+              <span
+                className={`hidden text-center text-xs sm:block ${
+                  index === step ? "font-semibold text-ink" : "text-muted"
+                }`}
+              >
+                {item}
+              </span>
             </div>
+          ))}
+        </div>
 
-            <div className="rounded-[2rem] border border-brand-100 bg-white p-5 shadow-sm sm:p-8">
-              {/* STEP 1: SERVICE */}
-              {step === 0 && (
-                <>
-                  <Heading
-                    n="1"
-                    title="What kind of mehndi do you need?"
-                    desc="Choose the service that fits your occasion."
-                  />
+        <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
+          <div className="rounded-3xl border border-[#eee4da] bg-white p-5 shadow-sm sm:p-8">
+            {step === 0 && (
+              <div>
+                <div className="mb-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
+                    Step 01
+                  </p>
+                  <h2 className="mt-2 font-serif text-3xl text-ink">
+                    Choose your mehndi service
+                  </h2>
+                  <p className="mt-2 text-sm text-muted">
+                    Select the design experience you would like to book.
+                  </p>
+                </div>
 
-                  {errors.service && <Error>{errors.service}</Error>}
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {services.map((service) => (
+                    <button
+                      type="button"
+                      key={service.id}
+                      onClick={() => updateField("serviceId", service.id)}
+                      className={`overflow-hidden rounded-2xl border text-left transition ${
+                        form.serviceId === service.id
+                          ? "border-brand-700 bg-[#faf5f0] ring-2 ring-brand-100"
+                          : "border-[#eee4da] hover:border-brand-300"
+                      }`}
+                    >
+                      <div className="relative h-44 overflow-hidden bg-[#f3ece5]">
+                        <img
+                          src={service.image}
+                          alt={service.title}
+                          className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                        />
 
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    {services.map((s) => (
+                        {form.serviceId === service.id && (
+                          <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 text-white">
+                            <Check size={17} />
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="p-4">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-600">
+                          {service.category}
+                        </p>
+
+                        <h3 className="mt-1 font-serif text-xl text-ink">
+                          {service.title}
+                        </h3>
+
+                        <div className="mt-3 flex items-center justify-between gap-2">
+                          <span className="text-xs text-muted">
+                            {service.duration}
+                          </span>
+                          <span className="text-sm font-semibold text-ink">
+                            From {formatPrice(service.price)}
+                          </span>
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                {errors.serviceId && (
+                  <p className="mt-4 text-sm text-red-600">
+                    {errors.serviceId}
+                  </p>
+                )}
+              </div>
+            )}
+
+            {step === 1 && (
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
+                  Step 02
+                </p>
+
+                <h2 className="mt-2 font-serif text-3xl text-ink">
+                  Select your package
+                </h2>
+
+                <p className="mt-2 text-sm text-muted">
+                  Choose the level of detailing that suits your celebration.
+                </p>
+
+                <div className="mt-8 space-y-4">
+                  {packages.map((item) => {
+                    const price = selectedService
+                      ? Math.round(selectedService.price * item.factor)
+                      : 0;
+
+                    return (
                       <button
                         type="button"
-                        key={s.id}
-                        onClick={() => {
-                          setServiceId(s.id);
-                          setErrors({});
-                        }}
-                        className={`overflow-hidden rounded-2xl border text-left ${
-                          serviceId === s.id
-                            ? "border-brand-600 ring-2 ring-brand-100"
-                            : "border-brand-100 hover:border-brand-300"
+                        key={item.id}
+                        onClick={() => updateField("packageId", item.id)}
+                        className={`relative w-full rounded-2xl border p-5 text-left transition ${
+                          form.packageId === item.id
+                            ? "border-brand-700 bg-[#faf5f0] ring-2 ring-brand-100"
+                            : "border-[#eee4da] hover:border-brand-300"
                         }`}
                       >
-                        <div className="relative h-36">
-                          <img
-                            src={s.image}
-                            alt={s.title}
-                            className="h-full w-full object-cover"
-                          />
-
-                          {serviceId === s.id && (
-                            <span className="absolute right-3 top-3 rounded-full bg-brand-600 p-1.5 text-white">
-                              <Check size={15} />
-                            </span>
-                          )}
-                        </div>
-
-                        <div className="p-4">
-                          <div className="flex justify-between gap-3">
-                            <h3 className="font-semibold text-ink">
-                              {s.title}
-                            </h3>
-
-                            <span className="whitespace-nowrap text-sm font-bold text-brand-700">
-                              From {money(s.price)}
-                            </span>
-                          </div>
-
-                          <p className="mt-2 text-sm leading-6 text-muted">
-                            {s.description}
-                          </p>
-                        </div>
-                      </button>
-                    ))}
-                  </div>
-                </>
-              )}
-
-              {/* STEP 2: PACKAGE */}
-              {step === 1 && (
-                <>
-                  <Heading
-                    n="2"
-                    title="Choose your package"
-                    desc="Select a coverage and detail level for your occasion."
-                  />
-
-                  {errors.package && <Error>{errors.package}</Error>}
-
-                  <div className="mt-7 space-y-4">
-                    {packages.map((p) => (
-                      <button
-                        type="button"
-                        key={p.id}
-                        onClick={() => {
-                          setPackageId(p.id);
-                          setErrors({});
-                        }}
-                        className={`relative flex w-full flex-col gap-4 rounded-2xl border p-5 text-left sm:flex-row sm:items-center sm:justify-between ${
-                          packageId === p.id
-                            ? "border-brand-600 bg-brand-50 ring-2 ring-brand-100"
-                            : "border-brand-100 hover:border-brand-300"
-                        }`}
-                      >
-                        {p.popular && (
-                          <span className="absolute -top-3 left-5 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white">
-                            Most popular
+                        {item.popular && (
+                          <span className="absolute right-4 top-4 rounded-full bg-brand-700 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+                            Popular
                           </span>
                         )}
 
-                        <div>
-                          <h3 className="font-semibold text-ink">{p.name}</h3>
-                          <p className="mt-1 text-sm text-muted">{p.desc}</p>
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <h3 className="font-serif text-2xl text-ink">
+                              {item.name}
+                            </h3>
+                            <p className="mt-2 max-w-md text-sm leading-6 text-muted">
+                              {item.description}
+                            </p>
+                          </div>
+
+                          <div className="text-right">
+                            <p className="text-lg font-semibold text-ink">
+                              {formatPrice(price)}
+                            </p>
+                            {form.packageId === item.id && (
+                              <span className="mt-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-700 text-white">
+                                <Check size={15} />
+                              </span>
+                            )}
+                          </div>
                         </div>
 
-                        <span className="text-xl font-bold text-ink">
-                          {money(base * p.factor)}
-                        </span>
+                        <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                          {item.features.map((feature) => (
+                            <li
+                              key={feature}
+                              className="flex items-center gap-2 text-xs text-muted"
+                            >
+                              <Check size={14} className="text-brand-700" />
+                              {feature}
+                            </li>
+                          ))}
+                        </ul>
                       </button>
-                    ))}
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {step === 2 && (
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
+                  Step 03
+                </p>
+
+                <h2 className="mt-2 font-serif text-3xl text-ink">
+                  Plan your event
+                </h2>
+
+                <p className="mt-2 text-sm text-muted">
+                  Choose your preferred date, time and event type.
+                </p>
+
+                <div className="mt-8 space-y-7">
+                  <div>
+                    <label className="mb-2 flex items-center gap-2 text-sm font-medium text-ink">
+                      <CalendarDays size={17} />
+                      Event date
+                    </label>
+
+                    <input
+                      type="date"
+                      min={getTomorrowDate()}
+                      value={form.date}
+                      onChange={(event) =>
+                        updateField("date", event.target.value)
+                      }
+                      className="w-full rounded-xl border border-[#e8dfd5] bg-white px-4 py-3 text-sm outline-none focus:border-brand-500"
+                    />
+
+                    {errors.date && (
+                      <p className="mt-2 text-xs text-red-600">{errors.date}</p>
+                    )}
                   </div>
 
-                  <p className="mt-4 text-xs text-muted">
-                    Prices are estimates. The backend calculates the price when
-                    you submit your booking request.
-                  </p>
-                </>
-              )}
+                  <div>
+                    <label className="mb-3 flex items-center gap-2 text-sm font-medium text-ink">
+                      <Clock3 size={17} />
+                      Preferred time
+                    </label>
 
-              {/* STEP 3: SCHEDULE */}
-              {step === 2 && (
-                <>
-                  <Heading
-                    n="3"
-                    title="When is your occasion?"
-                    desc="Select an event type, date, time and guest count."
-                  />
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {timeSlots.map((slot) => (
+                        <button
+                          type="button"
+                          key={slot}
+                          onClick={() => updateField("time", slot)}
+                          className={`rounded-xl border px-3 py-3 text-sm font-medium transition ${
+                            form.time === slot
+                              ? "border-brand-700 bg-brand-700 text-white"
+                              : "border-[#e8dfd5] text-ink hover:border-brand-400"
+                          }`}
+                        >
+                          {slot}
+                        </button>
+                      ))}
+                    </div>
 
-                  <label className="mt-6 block text-sm font-semibold text-ink">
-                    Event type
-                  </label>
-
-                  <select
-                    value={eventType}
-                    onChange={(e) => setEventType(e.target.value)}
-                    className="mt-2 w-full rounded-2xl border border-brand-100 px-4 py-3"
-                  >
-                    {[
-                      "Wedding",
-                      "Engagement",
-                      "Baby shower",
-                      "Festival",
-                      "Birthday / party",
-                      "Other",
-                    ].map((x) => (
-                      <option key={x} value={x}>
-                        {x}
-                      </option>
-                    ))}
-                  </select>
-
-                  <label className="mt-5 block text-sm font-semibold text-ink">
-                    Event date
-                  </label>
-
-                  <input
-                    type="date"
-                    min={minDate}
-                    value={date}
-                    onChange={(e) => {
-                      setDate(e.target.value);
-                      setErrors((x) => ({ ...x, date: "" }));
-                    }}
-                    className="mt-2 w-full rounded-2xl border border-brand-100 px-4 py-3"
-                  />
-
-                  {errors.date && <Error>{errors.date}</Error>}
-
-                  <label className="mt-6 block text-sm font-semibold text-ink">
-                    Preferred time
-                  </label>
-
-                  <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    {slots.map((s) => (
-                      <button
-                        type="button"
-                        key={s}
-                        onClick={() => {
-                          setTime(s);
-                          setErrors((x) => ({ ...x, time: "" }));
-                        }}
-                        className={`rounded-xl border px-3 py-3 text-sm font-semibold ${
-                          time === s
-                            ? "border-brand-600 bg-brand-50 text-brand-700"
-                            : "border-brand-100 hover:border-brand-300"
-                        }`}
-                      >
-                        {s}
-                      </button>
-                    ))}
+                    {errors.time && (
+                      <p className="mt-2 text-xs text-red-600">{errors.time}</p>
+                    )}
                   </div>
 
-                  {errors.time && <Error>{errors.time}</Error>}
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <label className="block">
+                      <span className="mb-2 block text-sm font-medium text-ink">
+                        Event type
+                      </span>
 
-                  <div className="mt-6 rounded-2xl bg-brand-50 p-4">
-                    <p className="font-semibold text-ink">Number of people</p>
-
-                    <p className="mt-1 text-sm text-muted">
-                      First person included; additional people estimated at ₹250
-                      each.
-                    </p>
-
-                    <div className="mt-3 flex items-center gap-4">
-                      <button
-                        type="button"
-                        aria-label="Decrease number of people"
-                        onClick={() => setPeople((x) => Math.max(1, x - 1))}
-                        className="rounded-full border border-brand-200 bg-white p-2"
+                      <select
+                        value={form.eventType}
+                        onChange={(event) =>
+                          updateField("eventType", event.target.value)
+                        }
+                        className="w-full rounded-xl border border-[#e8dfd5] bg-white px-4 py-3 text-sm outline-none focus:border-brand-500"
                       >
-                        <Minus size={16} />
-                      </button>
+                        {eventTypes.map((type) => (
+                          <option key={type} value={type}>
+                            {type}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
 
-                      <b className="min-w-6 text-center text-ink">{people}</b>
+                    <div>
+                      <InputField
+                        label="Number of people"
+                        type="number"
+                        min="1"
+                        max="100"
+                        value={form.people}
+                        onChange={(event) =>
+                          updateField("people", event.target.value)
+                        }
+                        required
+                      />
 
-                      <button
-                        type="button"
-                        aria-label="Increase number of people"
-                        onClick={() => setPeople((x) => Math.min(100, x + 1))}
-                        className="rounded-full border border-brand-200 bg-white p-2"
-                      >
-                        <Plus size={16} />
-                      </button>
+                      {errors.people && (
+                        <p className="mt-2 text-xs text-red-600">
+                          {errors.people}
+                        </p>
+                      )}
                     </div>
                   </div>
-                </>
-              )}
+                </div>
+              </div>
+            )}
 
-              {/* STEP 4: LOCATION AND ARTIST */}
-              {step === 3 && (
-                <>
-                  <Heading
-                    n="4"
-                    title="Where should the artist come?"
-                    desc="Choose an artist and enter your event location."
-                  />
+            {step === 3 && (
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
+                  Step 04
+                </p>
 
-                  <label className="mt-6 block text-sm font-semibold text-ink">
-                    Preferred artist
-                  </label>
+                <h2 className="mt-2 font-serif text-3xl text-ink">
+                  Event and contact details
+                </h2>
 
-                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {artists.map((a) => (
-                      <button
-                        type="button"
-                        key={a.id}
-                        onClick={() => {
-                          setArtistId(a.id);
-                          setErrors((x) => ({ ...x, artist: "" }));
-                        }}
-                        className={`flex items-center gap-3 rounded-2xl border p-3 text-left ${
-                          artistId === a.id
-                            ? "border-brand-600 bg-brand-50 ring-2 ring-brand-100"
-                            : "border-brand-100 hover:border-brand-300"
-                        }`}
-                      >
-                        <img
-                          src={a.profileImage}
-                          alt={a.name}
-                          className="h-14 w-14 rounded-xl object-cover"
-                        />
+                <p className="mt-2 text-sm text-muted">
+                  Tell us where your event will take place and how to reach you.
+                </p>
 
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate font-semibold text-ink">
-                            {a.name}
-                          </p>
-
-                          <p className="mt-1 text-xs text-muted">
-                            {a.experience} · ★ {a.rating}
-                          </p>
-
-                          <p className="mt-1 text-sm font-bold text-brand-700">
-                            From {money(a.price)}
-                          </p>
-                        </div>
-
-                        {artistId === a.id && (
-                          <CheckCircle2 size={18} className="text-brand-600" />
-                        )}
-                      </button>
-                    ))}
+                <div className="mt-8 space-y-6">
+                  <div className="flex items-center gap-2 border-b border-[#eee4da] pb-3">
+                    <User size={17} className="text-brand-700" />
+                    <h3 className="font-serif text-xl text-ink">
+                      Your information
+                    </h3>
                   </div>
 
-                  {errors.artist && <Error>{errors.artist}</Error>}
+                  <div className="grid gap-5 sm:grid-cols-2">
+                    <div>
+                      <InputField
+                        label="Full name"
+                        value={form.customerName}
+                        onChange={(event) =>
+                          updateField("customerName", event.target.value)
+                        }
+                        placeholder="Enter your name"
+                        required
+                        maxLength={100}
+                      />
+                      {errors.customerName && (
+                        <p className="mt-2 text-xs text-red-600">
+                          {errors.customerName}
+                        </p>
+                      )}
+                    </div>
 
-                  <label className="mt-6 block text-sm font-semibold text-ink">
-                    Full address
-                  </label>
-
-                  <textarea
-                    rows={3}
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder="House / flat, street, area"
-                    className="mt-2 w-full rounded-2xl border border-brand-100 px-4 py-3"
-                  />
-
-                  {errors.address && <Error>{errors.address}</Error>}
-
-                  <div className="mt-4 grid gap-4 sm:grid-cols-2">
-                    <Field
-                      label="City"
-                      value={city}
-                      onChange={(v) => {
-                        setCity(v);
-                        setErrors((x) => ({ ...x, city: "" }));
-                      }}
-                      error={errors.city}
-                    />
-
-                    <Field
-                      label="Pincode"
-                      value={pin}
-                      onChange={(v) => setPin(v.replace(/\D/g, "").slice(0, 6))}
-                      error={errors.pin}
-                      placeholder="6-digit pincode"
-                    />
-                  </div>
-
-                  <label className="mt-4 block text-sm font-semibold text-ink">
-                    Special instructions (optional)
-                  </label>
-
-                  <textarea
-                    rows={3}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Design references, venue details, etc."
-                    className="mt-2 w-full rounded-2xl border border-brand-100 px-4 py-3"
-                  />
-                </>
-              )}
-
-              {/* STEP 5: REVIEW AND SUBMIT */}
-              {step === 4 && (
-                <>
-                  <Heading
-                    n="5"
-                    title="Review and send your request"
-                    desc="Enter contact details and choose a payment preference."
-                  />
-
-                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <Field
-                      label="Your name"
-                      value={name}
-                      onChange={(v) => {
-                        setName(v);
-                        setErrors((x) => ({ ...x, name: "" }));
-                      }}
-                      error={errors.name}
-                      placeholder="Full name"
-                    />
-
-                    <Field
-                      label="Mobile number"
-                      value={phone}
-                      onChange={(v) =>
-                        setPhone(v.replace(/\D/g, "").slice(0, 10))
-                      }
-                      error={errors.phone}
-                      placeholder="10-digit mobile number"
-                    />
+                    <div>
+                      <InputField
+                        label="Mobile number"
+                        value={form.phone}
+                        onChange={(event) =>
+                          updateField(
+                            "phone",
+                            event.target.value.replace(/\D/g, "").slice(0, 10),
+                          )
+                        }
+                        placeholder="10-digit mobile number"
+                        required
+                        maxLength={10}
+                      />
+                      {errors.phone && (
+                        <p className="mt-2 text-xs text-red-600">
+                          {errors.phone}
+                        </p>
+                      )}
+                    </div>
 
                     <div className="sm:col-span-2">
-                      <Field
-                        label="Email (optional)"
-                        value={email}
-                        onChange={(v) => {
-                          setEmail(v);
-                          setErrors((x) => ({ ...x, email: "" }));
-                        }}
-                        error={errors.email}
-                        placeholder="you@example.com"
+                      <InputField
+                        label="Email address (optional)"
                         type="email"
+                        value={form.email}
+                        onChange={(event) =>
+                          updateField("email", event.target.value)
+                        }
+                        placeholder="you@example.com"
+                        maxLength={254}
                       />
+                      {errors.email && (
+                        <p className="mt-2 text-xs text-red-600">
+                          {errors.email}
+                        </p>
+                      )}
                     </div>
                   </div>
 
-                  <div className="mt-6 rounded-2xl border border-brand-100 p-5">
-                    <h3 className="font-semibold text-ink">
+                  <div className="flex items-center gap-2 border-b border-[#eee4da] pb-3 pt-2">
+                    <MapPin size={17} className="text-brand-700" />
+                    <h3 className="font-serif text-xl text-ink">
+                      Event location
+                    </h3>
+                  </div>
+
+                  <div className="space-y-5">
+                    <div>
+                      <label className="mb-2 block text-sm font-medium text-ink">
+                        Complete address
+                      </label>
+                      <textarea
+                        rows={3}
+                        maxLength={500}
+                        value={form.address}
+                        onChange={(event) =>
+                          updateField("address", event.target.value)
+                        }
+                        placeholder="House number, street, area and landmark"
+                        className="w-full rounded-xl border border-[#e8dfd5] bg-white px-4 py-3 text-sm outline-none focus:border-brand-500"
+                      />
+                      {errors.address && (
+                        <p className="mt-2 text-xs text-red-600">
+                          {errors.address}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <div>
+                        <InputField
+                          label="City"
+                          value={form.city}
+                          onChange={(event) =>
+                            updateField("city", event.target.value)
+                          }
+                          placeholder="e.g. Patna"
+                          required
+                          maxLength={100}
+                        />
+                        {errors.city && (
+                          <p className="mt-2 text-xs text-red-600">
+                            {errors.city}
+                          </p>
+                        )}
+                      </div>
+
+                      <div>
+                        <InputField
+                          label="Pincode"
+                          value={form.pin}
+                          onChange={(event) =>
+                            updateField(
+                              "pin",
+                              event.target.value.replace(/\D/g, "").slice(0, 6),
+                            )
+                          }
+                          placeholder="6-digit pincode"
+                          required
+                          maxLength={6}
+                        />
+                        {errors.pin && (
+                          <p className="mt-2 text-xs text-red-600">
+                            {errors.pin}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-2 block text-sm font-medium text-ink">
+                      Special instructions (optional)
+                    </label>
+
+                    <textarea
+                      rows={4}
+                      maxLength={2000}
+                      value={form.notes}
+                      onChange={(event) =>
+                        updateField("notes", event.target.value)
+                      }
+                      placeholder="Tell us about your design preferences or any special requirements..."
+                      className="w-full rounded-xl border border-[#e8dfd5] bg-white px-4 py-3 text-sm outline-none focus:border-brand-500"
+                    />
+
+                    <p className="mt-1 text-right text-xs text-muted">
+                      {form.notes.length}/2000
+                    </p>
+
+                    {errors.notes && (
+                      <p className="mt-2 text-xs text-red-600">
+                        {errors.notes}
+                      </p>
+                    )}
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {step === 4 && (
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-600">
+                  Step 05
+                </p>
+
+                <h2 className="mt-2 font-serif text-3xl text-ink">
+                  Review your booking
+                </h2>
+
+                <p className="mt-2 text-sm text-muted">
+                  Please check your details before submitting your request.
+                </p>
+
+                <div className="mt-8 space-y-6">
+                  <div className="rounded-2xl bg-[#faf7f3] p-5">
+                    <h3 className="font-serif text-xl text-ink">
+                      Service details
+                    </h3>
+
+                    <div className="mt-4 space-y-3 text-sm">
+                      <div className="flex justify-between gap-3">
+                        <span className="text-muted">Service</span>
+                        <span className="text-right font-medium text-ink">
+                          {selectedService?.title}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between gap-3">
+                        <span className="text-muted">Package</span>
+                        <span className="font-medium text-ink">
+                          {selectedPackage?.name}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between gap-3">
+                        <span className="text-muted">Event</span>
+                        <span className="font-medium text-ink">
+                          {form.eventType}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between gap-3">
+                        <span className="text-muted">People</span>
+                        <span className="font-medium text-ink">
+                          {form.people}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between gap-3">
+                        <span className="text-muted">Date</span>
+                        <span className="text-right font-medium text-ink">
+                          {formatDate(form.date)}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between gap-3">
+                        <span className="text-muted">Time</span>
+                        <span className="font-medium text-ink">
+                          {form.time}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl bg-[#faf7f3] p-5">
+                    <h3 className="font-serif text-xl text-ink">
+                      Contact and location
+                    </h3>
+
+                    <div className="mt-4 space-y-3 text-sm">
+                      <div className="flex justify-between gap-3">
+                        <span className="text-muted">Name</span>
+                        <span className="text-right font-medium text-ink">
+                          {form.customerName}
+                        </span>
+                      </div>
+
+                      <div className="flex justify-between gap-3">
+                        <span className="text-muted">Phone</span>
+                        <span className="font-medium text-ink">
+                          {form.phone}
+                        </span>
+                      </div>
+
+                      {form.email && (
+                        <div className="flex justify-between gap-3">
+                          <span className="text-muted">Email</span>
+                          <span className="max-w-[65%] break-all text-right font-medium text-ink">
+                            {form.email}
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="flex justify-between gap-3">
+                        <span className="text-muted">Address</span>
+                        <span className="max-w-[65%] text-right font-medium text-ink">
+                          {form.address}, {form.city} - {form.pin}
+                        </span>
+                      </div>
+
+                      {form.notes && (
+                        <div className="border-t border-[#e9dfd5] pt-3">
+                          <p className="text-muted">Special instructions</p>
+                          <p className="mt-1 text-ink">{form.notes}</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 className="mb-3 font-serif text-xl text-ink">
                       Payment preference
                     </h3>
 
-                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <div className="grid gap-3 sm:grid-cols-2">
                       <button
                         type="button"
-                        onClick={() => setPayment("advance")}
-                        className={`rounded-2xl border p-4 text-left ${
-                          payment === "advance"
-                            ? "border-brand-600 bg-brand-50"
-                            : "border-brand-100"
+                        onClick={() =>
+                          updateField("paymentPreference", "advance")
+                        }
+                        className={`rounded-xl border p-4 text-left ${
+                          form.paymentPreference === "advance"
+                            ? "border-brand-700 bg-[#faf5f0]"
+                            : "border-[#eee4da]"
                         }`}
                       >
-                        <b className="text-ink">Pay 30% advance</b>
-
-                        <p className="mt-2 text-sm text-muted">
-                          {money(advance)} planned now, {money(total - advance)}{" "}
-                          later
+                        <p className="font-semibold text-ink">
+                          Pay 30% advance
+                        </p>
+                        <p className="mt-1 text-sm text-muted">
+                          {formatPrice(estimatedAdvance)} advance estimate
                         </p>
                       </button>
 
                       <button
                         type="button"
-                        onClick={() => setPayment("full")}
-                        className={`rounded-2xl border p-4 text-left ${
-                          payment === "full"
-                            ? "border-brand-600 bg-brand-50"
-                            : "border-brand-100"
+                        onClick={() => updateField("paymentPreference", "full")}
+                        className={`rounded-xl border p-4 text-left ${
+                          form.paymentPreference === "full"
+                            ? "border-brand-700 bg-[#faf5f0]"
+                            : "border-[#eee4da]"
                         }`}
                       >
-                        <b className="text-ink">Pay full amount</b>
-
-                        <p className="mt-2 text-sm text-muted">
-                          {money(total)} planned payment
+                        <p className="font-semibold text-ink">
+                          Pay full amount
+                        </p>
+                        <p className="mt-1 text-sm text-muted">
+                          {formatPrice(estimatedTotal)} total estimate
                         </p>
                       </button>
                     </div>
+                  </div>
 
-                    <p className="mt-3 text-xs text-muted">
-                      No payment gateway is connected. Selecting a preference
-                      does not charge you.
+                  <div className="rounded-2xl border border-brand-200 bg-[#faf5f0] p-5">
+                    <div className="flex items-center gap-2 text-brand-800">
+                      <ShieldCheck size={18} />
+                      <span className="text-sm font-semibold">
+                        Booking confirmation
+                      </span>
+                    </div>
+
+                    <p className="mt-2 text-sm leading-6 text-muted">
+                      Submitting this form saves your booking request. It does
+                      not collect payment or automatically confirm your
+                      appointment. Our team will contact you.
                     </p>
                   </div>
 
                   {submitError && (
-                    <p
-                      role="alert"
-                      className="mt-4 rounded-2xl bg-red-50 p-4 text-sm leading-6 text-red-700"
-                    >
+                    <p className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
                       {submitError}
                     </p>
                   )}
+                </div>
+              </div>
+            )}
 
-                  <p className="mt-5 rounded-2xl bg-brand-50 p-4 text-sm leading-6 text-muted">
-                    <ShieldCheck
-                      size={18}
-                      className="mr-2 inline text-brand-600"
-                    />
-                    Your request will be saved to the server. It remains pending
-                    until the MehandiHouse team confirms availability. No
-                    payment will be taken.
-                  </p>
-                </>
-              )}
-
-              {/* Navigation and submit buttons */}
-              <div className="mt-8 flex justify-between gap-3 border-t border-brand-100 pt-6">
+            <div className="mt-10 flex items-center justify-between gap-3 border-t border-[#eee4da] pt-6">
+              {step > 0 ? (
                 <button
                   type="button"
-                  onClick={back}
-                  disabled={step === 0 || submitting}
-                  className="inline-flex items-center gap-2 rounded-full border border-brand-200 px-5 py-3 text-sm font-semibold text-ink disabled:opacity-40"
+                  onClick={previousStep}
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#e8dfd5] px-5 py-3 text-sm font-semibold text-ink transition hover:bg-[#faf7f3] disabled:opacity-50"
                 >
-                  <ArrowLeft size={17} /> Back
+                  <ArrowLeft size={16} />
+                  Back
                 </button>
-
-                {step < 4 ? (
-                  <button
-                    type="button"
-                    onClick={next}
-                    className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-700"
-                  >
-                    Continue <ArrowRight size={17} />
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={submit}
-                    disabled={submitting}
-                    className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {submitting
-                      ? "Saving booking..."
-                      : "Submit booking request"}
-                    {!submitting && <Check size={17} />}
-                  </button>
-                )}
-              </div>
-            </div>
-          </main>
-
-          {/* Booking summary */}
-          <aside className="lg:sticky lg:top-6 lg:self-start">
-            <div className="rounded-[2rem] border border-brand-100 bg-white p-6 shadow-sm">
-              <p className="text-sm font-bold text-brand-700">
-                BOOKING SUMMARY
-              </p>
-
-              <h2 className="mt-3 font-display text-2xl text-ink">
-                {service?.title || "Choose a service"}
-              </h2>
-
-              <p className="mt-1 text-sm text-muted">{pack.name} package</p>
-
-              {service && (
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="mt-5 h-36 w-full rounded-2xl object-cover"
-                />
+              ) : (
+                <Link
+                  to="/services"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-ink"
+                >
+                  <ArrowLeft size={16} />
+                  Browse services
+                </Link>
               )}
 
-              <div className="mt-5 space-y-3 border-b border-brand-100 pb-5 text-sm">
-                <Row label="Package" value={money(packagePrice)} />
+              {step < steps.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={nextStep}
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
+                >
+                  Continue
+                  <ArrowRight size={16} />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={submitBooking}
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {submitting ? "Submitting..." : "Confirm booking request"}
+                  {!submitting && <Check size={17} />}
+                </button>
+              )}
+            </div>
+          </div>
 
-                {extras > 0 && (
-                  <Row
-                    label={`Additional people (${people - 1})`}
-                    value={money(extras)}
+          <aside className="h-fit rounded-3xl border border-[#eee4da] bg-white p-6 shadow-sm lg:sticky lg:top-24">
+            <div className="flex items-center gap-2">
+              <Sparkles size={18} className="text-brand-700" />
+              <h3 className="font-serif text-xl text-ink">Booking summary</h3>
+            </div>
+
+            {selectedService ? (
+              <>
+                <div className="mt-5 overflow-hidden rounded-2xl">
+                  <img
+                    src={selectedService.image}
+                    alt={selectedService.title}
+                    className="h-40 w-full object-cover"
                   />
-                )}
-
-                {travel > 0 && (
-                  <Row label="Travel estimate" value={money(travel)} />
-                )}
-              </div>
-
-              <div className="mt-5 flex items-end justify-between">
-                <div>
-                  <p className="text-sm text-muted">Estimated total</p>
-
-                  <p className="mt-1 text-3xl font-bold text-ink">
-                    {money(total)}
-                  </p>
                 </div>
 
-                <span className="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
-                  Estimate
-                </span>
+                <h4 className="mt-4 font-serif text-xl text-ink">
+                  {selectedService.title}
+                </h4>
+
+                <p className="mt-1 text-xs text-muted">
+                  {selectedService.duration}
+                </p>
+
+                <div className="mt-5 space-y-3 border-t border-[#eee4da] pt-5 text-sm">
+                  <div className="flex justify-between gap-3">
+                    <span className="text-muted">Package</span>
+                    <span className="font-medium text-ink">
+                      {selectedPackage?.name || "Not selected"}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between gap-3">
+                    <span className="text-muted">Service estimate</span>
+                    <span className="font-medium text-ink">
+                      {formatPrice(basePrice)}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between gap-3">
+                    <span className="text-muted">Additional people</span>
+                    <span className="font-medium text-ink">
+                      {formatPrice(extrasPrice)}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between gap-3">
+                    <span className="text-muted">Travel estimate</span>
+                    <span className="font-medium text-ink">
+                      {formatPrice(travelCharge)}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between gap-3 border-t border-[#eee4da] pt-4">
+                    <span className="font-semibold text-ink">
+                      Estimated total
+                    </span>
+                    <span className="text-lg font-semibold text-brand-700">
+                      {formatPrice(estimatedTotal)}
+                    </span>
+                  </div>
+
+                  <div className="flex justify-between gap-3">
+                    <span className="text-muted">30% advance</span>
+                    <span className="font-medium text-ink">
+                      {formatPrice(estimatedAdvance)}
+                    </span>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="mt-5 rounded-2xl bg-[#faf7f3] p-5 text-center">
+                <Sparkles size={25} className="mx-auto text-brand-700" />
+                <p className="mt-3 text-sm font-medium text-ink">
+                  Your selection will appear here.
+                </p>
+                <p className="mt-1 text-xs text-muted">
+                  Start by choosing a mehndi service.
+                </p>
               </div>
+            )}
 
-              <p className="mt-3 text-xs leading-5 text-muted">
-                The backend independently calculates the saved booking price.
-                The final price and availability require confirmation.
-              </p>
-
-              <div className="mt-6 space-y-3 border-t border-brand-100 pt-5 text-sm">
-                <Row label="Date" value={prettyDate(date)} />
-                <Row label="Time" value={time || "Not selected"} />
-                <Row label="Artist" value={artist?.name || "Choose artist"} />
-                <Row label="City" value={city || "Not entered"} />
-              </div>
-
-              <div className="mt-6 rounded-2xl bg-brand-50 p-4 text-xs leading-5 text-muted">
-                <ShieldCheck size={17} className="mr-2 inline text-brand-600" />
-                Booking requests are saved in the database. Payments and
-                real-time availability are not connected yet.
+            <div className="mt-6 flex items-start gap-3 rounded-xl bg-[#faf7f3] p-4">
+              <Phone size={17} className="mt-0.5 shrink-0 text-brand-700" />
+              <div>
+                <p className="text-xs font-semibold text-ink">
+                  Need help with your booking?
+                </p>
+                <p className="mt-1 text-xs leading-5 text-muted">
+                  Our team will contact you after receiving your booking
+                  request.
+                </p>
               </div>
             </div>
+
+            <p className="mt-4 text-center text-[11px] leading-5 text-muted">
+              Prices are estimates. Final charges may be discussed with our team
+              before confirmation.
+            </p>
           </aside>
         </div>
-      </div>
-    </div>
-  );
-}
-
-function Heading({ n, title, desc }) {
-  return (
-    <div>
-      <p className="text-xs font-bold uppercase tracking-[.2em] text-brand-600">
-        Step {n} of 5
-      </p>
-
-      <h2 className="mt-2 font-display text-3xl text-ink sm:text-4xl">
-        {title}
-      </h2>
-
-      <p className="mt-3 leading-7 text-muted">{desc}</p>
-    </div>
-  );
-}
-
-function Error({ children }) {
-  return <p className="mt-2 text-sm text-red-600">{children}</p>;
-}
-
-function Row({ label, value }) {
-  return (
-    <div className="flex items-start justify-between gap-4 py-1">
-      <span className="text-muted">{label}</span>
-
-      <span className="max-w-[60%] break-words text-right font-semibold text-ink">
-        {value}
-      </span>
-    </div>
-  );
-}
-
-function Field({ label, value, onChange, error, placeholder, type = "text" }) {
-  return (
-    <div>
-      <label className="block text-sm font-semibold text-ink">{label}</label>
-
-      <input
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        type={type}
-        placeholder={placeholder}
-        className="mt-2 w-full rounded-2xl border border-brand-100 px-4 py-3 outline-none focus:border-brand-400"
-      />
-
-      {error && <Error>{error}</Error>}
-    </div>
+      </section>
+    </main>
   );
 }
