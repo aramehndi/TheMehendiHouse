@@ -42,7 +42,7 @@ export default function Footer() {
             </a>
 
             <a
-              href="#"
+              href="https://www.instagram.com/the_mehendihouse01?knvt=MXJ0eHZnZGZiZWx1cQ=="
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook"
