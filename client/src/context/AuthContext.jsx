@@ -24,7 +24,7 @@ export function AuthProvider({ children }) {
       }
 
       try {
-        const data = await apiRequest("/auth/me");
+        const data = await apiRequest("/api/auth/me");
 
         if (active) {
           setUser(data.user);
@@ -50,7 +50,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const register = useCallback(async (formData) => {
-    const data = await apiRequest("/auth/register", {
+    const data = await apiRequest("/api/auth/register", {
       method: "POST",
       body: JSON.stringify(formData),
     });
@@ -62,7 +62,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = useCallback(async (formData) => {
-    const data = await apiRequest("/auth/login", {
+    const data = await apiRequest("/api/auth/login", {
       method: "POST",
       body: JSON.stringify(formData),
     });
@@ -79,7 +79,7 @@ export function AuthProvider({ children }) {
   }, []);
 
   const updateProfile = useCallback(async (updates) => {
-    const data = await apiRequest("/auth/me", {
+    const data = await apiRequest("/api/auth/me", {
       method: "PATCH",
       body: JSON.stringify(updates),
     });
