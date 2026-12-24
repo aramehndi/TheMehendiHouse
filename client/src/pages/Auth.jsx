@@ -5,8 +5,9 @@ import { useAuth } from "../context/AuthContext";
 export default function Auth({ mode = "login" }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, register } = useAuth();
+  const { login, register, logout } = useAuth();
 
+  const [accountType, setAccountType] = useState("customer");
   const [isRegister, setIsRegister] = useState(mode === "register");
   const [form, setForm] = useState({
     name: "",
@@ -17,8 +18,17 @@ export default function Auth({ mode = "login" }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  function changeAccountType(type) {
+    setAccountType(type);
+    setIsRegister(false);
+    setError("");
+  }
+
   function updateField(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    setForm((previous) => ({
+      ...previous,
+      [e.target.name]: e.target.value,
+    }));
   }
 
   async function handleSubmit(e) {
@@ -27,12 +37,23 @@ export default function Auth({ mode = "login" }) {
     setLoading(true);
 
     try {
+      if (accountType === "admin" && isRegister) {
+        setIsRegister(false);
+        return;
+      }
+
       const data = isRegister
         ? await register(form)
         : await login({
             email: form.email,
             password: form.password,
           });
+
+      if (accountType === "admin" && data.user?.role !== "admin") {
+        logout();
+        setError("This account does not have administrator access.");
+        return;
+      }
 
       if (data.user?.role === "admin") {
         navigate("/admin", { replace: true });
@@ -42,113 +63,94 @@ export default function Auth({ mode = "login" }) {
         });
       }
     } catch (err) {
-      setError(err.message || "Something went wrong. Please try again.");
+      setError(err.message || "Unable to sign in. Please try again.");
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="min-h-screen bg-black/60 px-3 py-4 sm:px-6 sm:py-8">
-      <div className="relative mx-auto min-h-[90vh] w-full max-w-5xl bg-white px-6 py-12 sm:px-10 md:px-16 md:py-14">
-        {/* Close button */}
+    <div className="flex min-h-screen items-center justify-center bg-black/50 px-3 py-6">
+      <div className="relative w-full max-w-xl rounded-sm bg-white px-6 py-8 shadow-xl sm:px-10 sm:py-10">
         <button
           type="button"
           onClick={() => navigate("/")}
-          aria-label="Close sign in"
-          className="absolute right-6 top-6 text-4xl font-light leading-none text-stone-500 transition hover:text-black md:right-10 md:top-10"
+          aria-label="Close"
+          className="absolute right-5 top-4 text-3xl font-light text-gray-500 hover:text-black"
         >
           ×
         </button>
 
-        {/* Heading */}
-        <div className="pr-10">
-          <h1 className="text-5xl font-semibold tracking-tight text-slate-950 sm:text-6xl md:text-7xl">
-            {isRegister ? "Create account" : "Sign in"}
-          </h1>
+        <h1 className="pr-8 text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+          {isRegister ? "Create account" : "Sign in"}
+        </h1>
 
-          <p className="mt-5 text-xl font-light leading-relaxed text-gray-500 sm:text-2xl md:text-3xl">
-            {isRegister
-              ? "Create your account and book your special moments."
-              : "Book beautiful mehndi designs in minutes."}
-          </p>
+        <p className="mt-2 text-base text-gray-500 sm:text-lg">
+          {isRegister
+            ? "Create your MehandiHouse account."
+            : "Book beautiful mehndi designs in minutes."}
+        </p>
+
+        {/* Customer / Admin tabs */}
+        <div className="mt-8 flex border-b border-gray-200">
+          {["customer", "admin"].map((type) => (
+            <button
+              key={type}
+              type="button"
+              onClick={() => changeAccountType(type)}
+              className={`border-b-[3px] px-5 py-3 text-base font-semibold capitalize transition ${
+                accountType === type
+                  ? "border-slate-950 text-slate-950"
+                  : "border-transparent text-gray-400 hover:text-gray-700"
+              }`}
+            >
+              {type}
+            </button>
+          ))}
         </div>
 
-        {/* Tabs */}
-        <div className="mt-12 flex gap-12 border-b-2 border-gray-200">
-          <button
-            type="button"
-            onClick={() => {
-              setIsRegister(false);
-              setError("");
-            }}
-            className={`border-b-4 px-1 pb-5 text-xl font-semibold transition sm:text-2xl ${
-              !isRegister
-                ? "border-slate-950 text-slate-950"
-                : "border-transparent text-gray-400"
-            }`}
-          >
-            Sign in
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setIsRegister(true);
-              setError("");
-            }}
-            className={`border-b-4 px-1 pb-5 text-xl font-semibold transition sm:text-2xl ${
-              isRegister
-                ? "border-slate-950 text-slate-950"
-                : "border-transparent text-gray-400"
-            }`}
-          >
-            Register
-          </button>
-        </div>
-
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="mt-10">
-          {isRegister && (
-            <>
-              <label className="mb-3 block text-xl font-medium text-gray-700">
+        <form onSubmit={handleSubmit} className="mt-7 space-y-4">
+          {isRegister && accountType === "customer" && (
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Full name
               </label>
               <input
-                type="text"
                 name="name"
                 value={form.name}
                 onChange={updateField}
-                placeholder="Enter your full name"
+                placeholder="Your full name"
                 required
                 maxLength={80}
                 autoComplete="name"
-                className="mb-7 w-full bg-gray-100 px-6 py-6 text-lg outline-none transition placeholder:text-gray-400 focus:ring-2 focus:ring-amber-400"
+                className="w-full bg-gray-100 px-4 py-3.5 text-base outline-none focus:ring-2 focus:ring-amber-400"
               />
-            </>
+            </div>
           )}
 
-          <label className="mb-3 block text-xl font-medium text-gray-700">
-            Email address
-          </label>
-          <input
-            type="email"
-            name="email"
-            value={form.email}
-            onChange={updateField}
-            placeholder="Enter your email address"
-            required
-            autoComplete="email"
-            className="mb-7 w-full bg-gray-100 px-6 py-6 text-lg outline-none transition placeholder:text-gray-400 focus:ring-2 focus:ring-amber-400"
-          />
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              Email address
+            </label>
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={updateField}
+              placeholder="Enter your email address"
+              required
+              autoComplete="email"
+              className="w-full bg-gray-100 px-4 py-3.5 text-base outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
 
-          {isRegister && (
-            <>
-              <label className="mb-3 block text-xl font-medium text-gray-700">
+          {isRegister && accountType === "customer" && (
+            <div>
+              <label className="mb-1.5 block text-sm font-medium text-gray-700">
                 Mobile number
               </label>
-              <div className="mb-7 flex items-center bg-gray-100 px-6">
-                <span className="border-r border-gray-300 py-6 pr-5 text-xl font-medium text-slate-800">
+              <div className="flex items-center bg-gray-100 px-4">
+                <span className="border-r border-gray-300 py-3.5 pr-3 font-medium">
                   +91
                 </span>
                 <input
@@ -159,29 +161,31 @@ export default function Auth({ mode = "login" }) {
                   placeholder="10-digit mobile number"
                   maxLength={10}
                   autoComplete="tel-national"
-                  className="min-w-0 flex-1 bg-transparent py-6 pl-5 text-lg outline-none placeholder:text-gray-400"
+                  className="min-w-0 flex-1 bg-transparent py-3.5 pl-3 outline-none"
                 />
               </div>
-            </>
+            </div>
           )}
 
-          <label className="mb-3 block text-xl font-medium text-gray-700">
-            Password
-          </label>
-          <input
-            type="password"
-            name="password"
-            value={form.password}
-            onChange={updateField}
-            placeholder="Enter your password"
-            required
-            minLength={8}
-            autoComplete={isRegister ? "new-password" : "current-password"}
-            className="mb-7 w-full bg-gray-100 px-6 py-6 text-lg outline-none transition placeholder:text-gray-400 focus:ring-2 focus:ring-amber-400"
-          />
+          <div>
+            <label className="mb-1.5 block text-sm font-medium text-gray-700">
+              Password
+            </label>
+            <input
+              type="password"
+              name="password"
+              value={form.password}
+              onChange={updateField}
+              placeholder="Enter your password"
+              required
+              minLength={8}
+              autoComplete={isRegister ? "new-password" : "current-password"}
+              className="w-full bg-gray-100 px-4 py-3.5 text-base outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
 
           {error && (
-            <div className="mb-6 rounded-lg border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700">
+            <div className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
               {error}
             </div>
           )}
@@ -189,19 +193,20 @@ export default function Auth({ mode = "login" }) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-yellow-400 px-6 py-6 text-xl font-semibold text-slate-950 transition hover:bg-yellow-500 disabled:cursor-not-allowed disabled:opacity-60 sm:text-2xl"
+            className="w-full bg-yellow-400 px-5 py-4 text-lg font-semibold text-slate-950 transition hover:bg-yellow-500 disabled:opacity-60"
           >
             {loading
               ? "Please wait..."
               : isRegister
                 ? "Create account"
-                : "Sign in"}
+                : accountType === "admin"
+                  ? "Admin sign in"
+                  : "Sign in"}
           </button>
         </form>
 
-        {/* Footer */}
-        <div className="mt-9 text-center">
-          <p className="text-lg font-light text-gray-500 sm:text-xl">
+        {accountType === "customer" && (
+          <p className="mt-6 text-center text-sm text-gray-500">
             {isRegister ? "Already have an account?" : "New to MehandiHouse?"}{" "}
             <button
               type="button"
@@ -214,10 +219,10 @@ export default function Auth({ mode = "login" }) {
               {isRegister ? "Sign in" : "Create an account"}
             </button>
           </p>
-        </div>
+        )}
 
-        <p className="mt-10 text-center text-sm text-gray-400">
-          By continuing, you agree to MehandiHouse's terms and privacy policy.
+        <p className="mt-7 text-center text-xs text-gray-400">
+          By continuing, you agree to our Terms and Privacy Policy.
         </p>
       </div>
     </div>
