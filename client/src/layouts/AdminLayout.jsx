@@ -4,7 +4,6 @@ import { useAuth } from "../context/AuthContext";
 const menuItems = [
   { name: "Overview", path: "/admin", icon: "▦", end: true },
   { name: "Bookings", path: "/admin/bookings", icon: "▣" },
-  { name: "Customers", path: "/admin/customers", icon: "♙" },
 ];
 
 export default function AdminLayout() {
@@ -72,7 +71,7 @@ export default function AdminLayout() {
       </aside>
 
       {/* Main content */}
-      <main className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1">
         <header className="flex items-center justify-between border-b border-stone-200 bg-white px-5 py-4 md:px-8">
           <div>
             <p className="text-xs font-medium uppercase tracking-widest text-stone-400">
@@ -91,7 +90,7 @@ export default function AdminLayout() {
         <div className="p-5 md:p-8">
           <Outlet />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

@@ -1,120 +1,169 @@
 import { Link } from "react-router-dom";
 import {
-  Instagram,
-  Facebook,
   ArrowUpRight,
+  Flower2,
   Heart,
-  MapPin,
-  Phone,
+  Instagram,
   Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
 } from "lucide-react";
+import { services } from "../../data/services";
+import { businessInfo } from "../../data/business";
+
+const footerLinks = [
+  { label: "Home", to: "/" },
+  { label: "Our Story", to: "/about" },
+  { label: "Our Services", to: "/services" },
+  { label: "Gallery", to: "/gallery" },
+  { label: "Packages", to: "/#packages" },
+  { label: "Contact", to: "/contact" },
+  { label: "Book Your Date", to: "/booking" },
+];
 
 export default function Footer() {
   return (
-    <footer className="mt-0 bg-[#39251f] text-white">
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-6 py-16 sm:px-10 lg:grid-cols-4 lg:px-16">
-        {/* BRAND */}
-        <div className="lg:col-span-2">
-          <Link to="/" className="inline-block">
-            <h2 className="font-serif text-4xl font-semibold">
-              MehendiHouse<span className="text-[#c49b70]">.</span>
-            </h2>
+    <footer className="bg-burgundy-900 text-ivory">
+      <div className="container-wide grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.8fr_1.15fr_1fr] lg:gap-12 lg:py-16">
+        <div>
+          <Link
+            to="/"
+            className="group inline-flex items-center gap-3 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          >
+            <span className="grid size-11 place-items-center rounded-full border border-gold/45 bg-white/5 text-gold-light transition-colors group-hover:bg-white/10">
+              <Flower2 size={23} strokeWidth={1.5} />
+            </span>
+            <span>
+              <span className="block font-serif text-2xl font-semibold tracking-tight">
+                {businessInfo.name}
+              </span>
+              <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.24em] text-gold-light">
+                {businessInfo.tagline}
+              </span>
+            </span>
           </Link>
 
-          <p className="mt-3 text-[10px] uppercase tracking-[0.35em] text-[#d5b99b]">
-            The art of celebration
+          <p className="mt-6 max-w-sm text-sm leading-7 text-ivory/85">
+            {businessInfo.description}
           </p>
 
-          <p className="mt-6 max-w-md text-sm leading-8 text-white/65">
-            Celebrating traditions through beautiful mehendi art. Discover
-            elegant designs and create unforgettable memories with MehendiHouse.
-          </p>
-
-          <div className="mt-7 flex gap-3">
-            <a
-              href="#"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Instagram"
-              className="grid size-10 place-items-center rounded-full border border-white/20 transition hover:border-[#c49b70] hover:bg-[#c49b70]"
-            >
-              <Instagram size={17} />
-            </a>
-
-            <a
-              href="https://www.instagram.com/the_mehendihouse01?knvt=MXJ0eHZnZGZiZWx1cQ=="
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Facebook"
-              className="grid size-10 place-items-center rounded-full border border-white/20 transition hover:border-[#c49b70] hover:bg-[#c49b70]"
-            >
-              <Facebook size={17} />
-            </a>
-          </div>
+          <a
+            href={businessInfo.instagramUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit The Mehendi House on Instagram"
+            className="mt-6 inline-flex size-10 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-burgundy-900"
+          >
+            <Instagram size={17} />
+          </a>
         </div>
 
-        {/* QUICK LINKS */}
-        <div>
-          <h3 className="font-serif text-xl text-[#e7c7a5]">Explore</h3>
+        <nav aria-label="Footer navigation">
+          <h2 className="font-serif text-xl text-gold-light">Explore</h2>
+          <ul className="mt-5 space-y-3 text-sm text-ivory/85">
+            {footerLinks.map((link) => (
+              <li key={link.label}>
+                <Link
+                  to={link.to}
+                  className="transition-colors hover:text-gold-light"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-          <div className="mt-6 flex flex-col gap-4 text-sm text-white/65">
-            <Link to="/" className="transition hover:text-white">
-              Home
-            </Link>
-            <Link to="/about" className="transition hover:text-white">
-              Our Story
-            </Link>
-            <Link to="/services" className="transition hover:text-white">
-              Our Services
-            </Link>
-            <Link to="/gallery" className="transition hover:text-white">
-              Gallery
-            </Link>
-            <Link to="/booking" className="transition hover:text-white">
-              Book Your Date
-            </Link>
-          </div>
-        </div>
+        <nav aria-label="Mehendi services">
+          <h2 className="font-serif text-xl text-gold-light">Services</h2>
+          <ul className="mt-5 space-y-3 text-sm text-ivory/85">
+            {services.map((service) => (
+              <li key={service.id}>
+                <Link
+                  to={`/services/${service.id}`}
+                  className="transition-colors hover:text-gold-light"
+                >
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
-        {/* CONTACT */}
-        <div>
-          <h3 className="font-serif text-xl text-[#e7c7a5]">Get in Touch</h3>
-
-          <div className="mt-6 flex flex-col gap-5 text-sm text-white/65">
-            <div className="flex items-start gap-3">
-              <MapPin size={17} className="mt-1 shrink-0 text-[#c49b70]" />
-              <span>Patna, Bihar, India</span>
-            </div>
-
-            <a
-              href="tel:+917654012993"
-              className="flex items-center gap-3 transition hover:text-white"
-            >
-              <Phone size={17} className="text-[#c49b70]" />
-              +91 7654012993
-            </a>
-
-            <a
-              href="mailto:rajrishabh629@gmail.com"
-              className="flex items-center gap-3 transition hover:text-white"
-            >
-              <Mail size={17} className="text-[#c49b70]" />
-              rajrishabh629@gmail.com
-            </a>
-          </div>
-        </div>
+        <address className="not-italic">
+          <h2 className="font-serif text-xl text-gold-light">Get in touch</h2>
+          <ul className="mt-5 space-y-4 text-sm text-ivory/85">
+            <li className="flex items-start gap-3">
+              <MapPin
+                aria-hidden="true"
+                size={17}
+                className="mt-0.5 shrink-0 text-gold-light"
+              />
+              <span>{businessInfo.address}</span>
+            </li>
+            <li>
+              <a
+                href={businessInfo.phoneHref}
+                className="flex items-center gap-3 transition-colors hover:text-gold-light"
+              >
+                <Phone
+                  aria-hidden="true"
+                  size={17}
+                  className="shrink-0 text-gold-light"
+                />
+                {businessInfo.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                href={businessInfo.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3 transition-colors hover:text-gold-light"
+              >
+                <MessageCircle
+                  aria-hidden="true"
+                  size={17}
+                  className="shrink-0 text-gold-light"
+                />
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${businessInfo.email}`}
+                className="flex items-start gap-3 break-all transition-colors hover:text-gold-light"
+              >
+                <Mail
+                  aria-hidden="true"
+                  size={17}
+                  className="mt-0.5 shrink-0 text-gold-light"
+                />
+                {businessInfo.email}
+              </a>
+            </li>
+          </ul>
+        </address>
       </div>
 
-      {/* COPYRIGHT */}
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-6 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
-          <p>© {new Date().getFullYear()} MehendiHouse. All rights reserved.</p>
+      <div className="border-t border-ivory/20">
+        <div className="container-wide flex flex-col gap-3 py-5 text-xs text-ivory/75 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {businessInfo.name}. All rights
+            reserved.
+          </p>
 
           <p className="flex items-center gap-2">
-            Crafted with{" "}
-            <Heart size={13} className="text-[#c49b70]" fill="currentColor" />
+            Crafted with
+            <Heart
+              aria-label="love"
+              size={13}
+              className="text-gold-light"
+              fill="currentColor"
+            />
             for beautiful celebrations
-            <ArrowUpRight size={13} />
+            <ArrowUpRight aria-hidden="true" size={13} />
           </p>
         </div>
       </div>

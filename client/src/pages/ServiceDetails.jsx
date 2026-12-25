@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import {
-  ArrowRight,
   ArrowLeft,
+  ArrowRight,
   Check,
   Clock3,
   Heart,
@@ -10,51 +10,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import { getService, services } from "../data/services";
+import { packages } from "../data/packages";
+import GalleryCredit from "../components/gallery/GalleryCredit";
 
 const money = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
   maximumFractionDigits: 0,
 });
-
-const packages = [
-  {
-    id: "classic",
-    name: "Classic",
-    multiplier: 1,
-    description: "Beautiful and elegant designs for your celebration.",
-    features: [
-      "Traditional design selection",
-      "Personalized design discussion",
-      "Quality mehendi application",
-    ],
-  },
-  {
-    id: "signature",
-    name: "Signature",
-    multiplier: 1.65,
-    description: "More detailed designs with a personalized touch.",
-    features: [
-      "Detailed design selection",
-      "Customized design consultation",
-      "Reference design support",
-      "Extended design detailing",
-    ],
-    featured: true,
-  },
-  {
-    id: "royal",
-    name: "Royal",
-    multiplier: 2.3,
-    description: "An elaborate mehendi experience for special occasions.",
-    features: [
-      "Premium design selection",
-      "Personalized design consultation",
-      "Intricate detailing",
-      "Extended service experience",
-    ],
-  },
-];
 
 const benefits = [
   {
@@ -88,123 +51,113 @@ export default function ServiceDetails() {
 
   if (!service) {
     return (
-      <main className="min-h-[60vh] bg-[#fffdf9] px-6 py-24 text-center">
-        <h1 className="font-serif text-5xl text-[#39251e]">
-          Service not found
-        </h1>
-
-        <p className="mt-4 text-sm text-[#81736b]">
-          The service you are looking for may no longer be available.
-        </p>
-
-        <Link
-          to="/services"
-          className="mt-8 inline-flex items-center gap-2 bg-[#743d31] px-7 py-4 text-sm font-semibold text-white"
-        >
-          <ArrowLeft size={16} />
-          Back to services
-        </Link>
-      </main>
+      <div className="section section-ivory grid min-h-[60vh] place-items-center">
+        <div className="container-wide text-center">
+          <p className="eyebrow eyebrow-gold">Service details</p>
+          <h1 className="section-heading section-heading-center">
+            Service not found
+          </h1>
+          <p className="section-copy mx-auto mt-4">
+            The service you are looking for may no longer be available.
+          </p>
+          <Link to="/services" className="btn btn-primary mt-8">
+            <ArrowLeft size={16} />
+            Back to services
+          </Link>
+        </div>
+      </div>
     );
   }
 
   const related = services.filter((item) => item.id !== service.id).slice(0, 3);
 
   return (
-    <main className="bg-[#fffdf9]">
-      {/* BREADCRUMB */}
-      <div className="mx-auto max-w-[1280px] px-6 pt-7">
+    <div className="bg-ivory">
+      <div className="container-wide pt-6">
         <Link
           to="/services"
-          className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#89634e] transition hover:text-[#60382e]"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-burgundy-700 transition-colors hover:text-gold-dark"
         >
           <ArrowLeft size={15} />
-          All Services
+          All services
         </Link>
       </div>
 
-      {/* SERVICE HERO */}
-      <section className="mx-auto max-w-[1280px] px-6 pb-20 pt-8 sm:pb-28 sm:pt-12">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className="relative">
-            <div className="aspect-[4/5] overflow-hidden bg-[#f5e9dc]">
+      <section className="section section-ivory">
+        <div className="container-wide grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <figure className="relative mx-auto w-full max-w-xl">
+            <div className="absolute -inset-3 rounded-[2rem] border border-gold/45 sm:-inset-4" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-beige">
               <img
                 src={service.image}
-                alt={service.title}
+                alt={service.imageCredit.alt}
+                width={service.imageCredit.width}
+                height={service.imageCredit.height}
                 className="h-full w-full object-cover"
+                fetchPriority="high"
               />
             </div>
-
-            <div className="absolute -bottom-5 right-5 bg-[#fffdf9] px-6 py-5 shadow-xl sm:right-8">
-              <p className="font-serif text-xl text-[#60382e]">MehendiHouse</p>
-              <p className="mt-1 text-[9px] uppercase tracking-[0.25em] text-[#a17b59]">
-                The art of celebration
+            <figcaption className="absolute bottom-4 left-4 rounded-xl border border-gold/30 bg-ivory/95 px-4 py-3 shadow-md">
+              <p className="font-serif text-lg font-semibold text-burgundy-900">
+                The Mehendi House
               </p>
-            </div>
-          </div>
+              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-gold-dark">
+                {service.category} collection
+              </p>
+            </figcaption>
+            <GalleryCredit item={service.imageCredit} className="mt-5" />
+          </figure>
 
-          <div className="py-5 lg:pl-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a17b59]">
-              {service.category} Collection
-            </p>
+          <div className="lg:py-8">
+            <p className="eyebrow eyebrow-gold">{service.category} collection</p>
+            <h1 className="section-heading mt-4">{service.title}</h1>
+            <p className="section-copy mt-6">{service.description}</p>
 
-            <h1 className="mt-6 font-serif text-5xl leading-tight text-[#39251e] sm:text-6xl">
-              {service.title}
-            </h1>
-
-            <p className="mt-7 text-base leading-8 text-[#786a62]">
-              {service.description}
-            </p>
-
-            <div className="mt-7 flex flex-wrap gap-2">
+            <div className="mt-6 flex flex-wrap gap-2">
               {service.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="border border-[#e8dcd0] bg-[#faf5ef] px-4 py-2 text-xs text-[#765b49]"
+                  className="rounded-full border border-gold/30 bg-cream px-4 py-2 text-xs font-medium text-burgundy-800"
                 >
                   {tag}
                 </span>
               ))}
             </div>
 
-            <div className="mt-9 grid grid-cols-2 gap-4">
-              <div className="border border-[#eadfd4] p-5">
-                <Clock3 size={20} className="text-[#9b7656]" />
-                <p className="mt-4 text-[10px] font-semibold uppercase tracking-wider text-[#907b6d]">
+            <div className="mt-8 grid grid-cols-2 gap-4">
+              <div className="card-luxury p-5">
+                <Clock3 size={20} className="text-gold-dark" />
+                <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
                   Approximate duration
                 </p>
-                <p className="mt-2 font-serif text-xl text-[#493127]">
+                <p className="mt-2 font-serif text-xl font-semibold text-burgundy-900">
                   {service.duration}
                 </p>
               </div>
-
-              <div className="border border-[#eadfd4] p-5">
-                <Sparkles size={20} className="text-[#9b7656]" />
-                <p className="mt-4 text-[10px] font-semibold uppercase tracking-wider text-[#907b6d]">
+              <div className="card-luxury p-5">
+                <Sparkles size={20} className="text-gold-dark" />
+                <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
                   Starting price
                 </p>
-                <p className="mt-2 font-serif text-xl text-[#493127]">
+                <p className="mt-2 font-serif text-xl font-semibold text-burgundy-900">
                   {money.format(service.price)}
                 </p>
               </div>
             </div>
 
-            <div className="mt-9 border-t border-[#e9dfd4] pt-7">
-              <p className="text-xs text-[#907b6d]">{service.unit}</p>
-
-              <p className="mt-1 font-serif text-4xl text-[#60382e]">
+            <div className="mt-8 border-t border-beige/80 pt-6">
+              <p className="text-xs text-muted">{service.unit}</p>
+              <p className="mt-1 font-serif text-4xl font-semibold text-burgundy-800">
                 {money.format(service.price)}
               </p>
-
               <Link
                 to={`/booking?service=${service.id}`}
-                className="mt-7 inline-flex w-full items-center justify-center gap-3 bg-[#743d31] px-7 py-5 text-sm font-semibold text-white transition hover:bg-[#522b23] sm:w-auto"
+                className="btn btn-primary btn-lg mt-6 w-full sm:w-auto"
               >
-                Book This Service
+                Book this service
                 <ArrowRight size={17} />
               </Link>
-
-              <p className="mt-4 text-xs leading-6 text-[#95847a]">
+              <p className="mt-4 max-w-lg text-xs leading-6 text-muted">
                 Final pricing may vary depending on your design, coverage and
                 event requirements.
               </p>
@@ -213,103 +166,81 @@ export default function ServiceDetails() {
         </div>
       </section>
 
-      {/* INTRODUCTION */}
-      <section className="bg-[#f8f0e8] px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a17b59]">
-            The experience
-          </p>
-
-          <h2 className="mt-5 font-serif text-4xl leading-tight text-[#39251e] sm:text-5xl">
+      <section className="section section-cream">
+        <div className="container-narrow text-center">
+          <p className="eyebrow eyebrow-gold">The experience</p>
+          <h2 className="section-heading section-heading-center">
             Every detail makes your celebration special.
           </h2>
-
-          <p className="mt-6 text-sm leading-8 text-[#786a62] sm:text-base">
-            At MehendiHouse, we believe every occasion deserves beautiful mehendi
-            art. Choose your preferred design, share your inspiration and let us
-            help you create something memorable.
+          <p className="section-copy mx-auto mt-5">
+            At MehendiHouse, we believe every occasion deserves beautiful
+            mehendi art. Choose your preferred design, share your inspiration
+            and let us help you create something memorable.
           </p>
         </div>
       </section>
 
-      {/* PACKAGES */}
-      <section className="px-6 py-20 sm:py-28">
-        <div className="mx-auto max-w-[1180px]">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a17b59]">
-              Our Packages
-            </p>
-
-            <h2 className="mt-5 font-serif text-4xl text-[#39251e] sm:text-5xl">
-              Choose your experience
+      <section className="section section-ivory">
+        <div className="container-wide">
+          <header className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow eyebrow-gold">Our packages</p>
+            <h2 className="section-heading section-heading-center">
+              Choose your experience.
             </h2>
-
-            <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#786a62]">
-              Explore our package options and select the experience that suits
-              your celebration.
+            <p className="section-copy mx-auto mt-4">
+              Explore package options and select the experience that suits your
+              celebration.
             </p>
-          </div>
+          </header>
 
-          <div className="mt-14 grid gap-7 md:grid-cols-3">
+          <div className="mt-10 grid items-stretch gap-5 md:grid-cols-3">
             {packages.map((item) => {
-              const price = Math.round(service.price * item.multiplier);
+              const price = Math.round(service.price * item.factor);
 
               return (
                 <article
                   key={item.id}
-                  className={`relative border p-7 sm:p-8 ${
-                    item.featured
-                      ? "border-[#a17b59] bg-[#faf3eb]"
-                      : "border-[#e9dfd4] bg-white"
+                  className={`card-luxury relative flex h-full flex-col p-6 sm:p-7 ${
+                    item.popular ? "border-gold/70 ring-1 ring-gold/40" : ""
                   }`}
                 >
-                  {item.featured && (
-                    <span className="absolute right-5 top-5 bg-[#743d31] px-3 py-2 text-[9px] font-semibold uppercase tracking-widest text-white">
-                      Popular Choice
+                  {item.popular && (
+                    <span className="absolute right-4 top-4 rounded-full bg-burgundy-800 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-ivory">
+                      Popular choice
                     </span>
                   )}
-
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a17b59]">
-                    MehendiHouse
-                  </p>
-
-                  <h3 className="mt-5 font-serif text-3xl text-[#493127]">
+                  <h3 className="font-serif text-3xl font-semibold text-burgundy-900">
                     {item.name}
                   </h3>
-
-                  <p className="mt-3 min-h-[52px] text-sm leading-6 text-[#81736b]">
+                  <p className="mt-3 min-h-12 max-w-sm text-sm leading-6 text-muted">
                     {item.description}
                   </p>
-
-                  <div className="mt-7 border-b border-[#e9dfd4] pb-7">
-                    <p className="text-xs text-[#907b6d]">Starting from</p>
-
-                    <p className="mt-2 font-serif text-4xl text-[#60382e]">
+                  <div className="mt-6 border-y border-beige/80 py-5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted">
+                      Starting from
+                    </p>
+                    <p className="mt-1 font-serif text-3xl font-semibold text-burgundy-800">
                       {money.format(price)}
                     </p>
                   </div>
-
-                  <div className="mt-7 space-y-4">
+                  <ul className="mt-6 flex-1 space-y-3">
                     {item.features.map((feature) => (
-                      <div
+                      <li
                         key={feature}
-                        className="flex items-start gap-3 text-sm text-[#65564e]"
+                        className="flex items-start gap-3 text-sm leading-5 text-ink"
                       >
                         <Check
                           size={17}
-                          className="mt-0.5 shrink-0 text-[#98704f]"
+                          className="mt-0.5 shrink-0 text-gold-dark"
                         />
                         {feature}
-                      </div>
+                      </li>
                     ))}
-                  </div>
-
+                  </ul>
                   <Link
                     to={`/booking?service=${service.id}&package=${item.id}`}
-                    className={`mt-9 flex items-center justify-center gap-2 px-5 py-4 text-sm font-semibold transition ${
-                      item.featured
-                        ? "bg-[#743d31] text-white hover:bg-[#522b23]"
-                        : "border border-[#80513b] text-[#80513b] hover:bg-[#80513b] hover:text-white"
+                    className={`btn mt-7 w-full ${
+                      item.popular ? "btn-primary" : "btn-outline"
                     }`}
                   >
                     Choose {item.name}
@@ -320,128 +251,126 @@ export default function ServiceDetails() {
             })}
           </div>
 
-          <p className="mx-auto mt-7 max-w-2xl text-center text-xs leading-6 text-[#95847a]">
+          <p className="mx-auto mt-7 max-w-2xl text-center text-xs leading-6 text-muted">
             Package prices shown are indicative calculations based on the
-            service starting price. Confirm final package pricing and inclusions
-            before accepting bookings.
+            service starting price. Confirm final package pricing and
+            inclusions before accepting bookings.
           </p>
         </div>
       </section>
 
-      {/* BENEFITS */}
-      <section className="bg-[#f8f3ed] px-6 py-20 sm:py-24">
-        <div className="mx-auto max-w-[1180px]">
-          <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a17b59]">
-              The MehendiHouse Difference
-            </p>
-
-            <h2 className="mt-5 font-serif text-4xl text-[#39251e] sm:text-5xl">
-              An experience made with care
+      <section className="section section-cream">
+        <div className="container-wide">
+          <header className="mx-auto max-w-3xl text-center">
+            <p className="eyebrow eyebrow-gold">The Mehendi House difference</p>
+            <h2 className="section-heading section-heading-center">
+              An experience made with care.
             </h2>
-          </div>
-
-          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          </header>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {benefits.map((benefit) => (
-              <div key={benefit.title} className="text-center">
-                <div className="mx-auto grid size-16 place-items-center rounded-full bg-[#efe1d3] text-[#95694d]">
+              <article
+                key={benefit.title}
+                className="card-luxury flex h-full flex-col items-center p-6 text-center"
+              >
+                <div className="grid size-14 place-items-center rounded-full border border-gold/35 bg-ivory text-burgundy-700">
                   {benefit.icon}
                 </div>
-
-                <h3 className="mt-5 font-serif text-2xl text-[#493127]">
+                <h3 className="mt-5 font-serif text-xl font-semibold text-burgundy-900">
                   {benefit.title}
                 </h3>
-
-                <p className="mt-3 text-sm leading-7 text-[#81736b]">
+                <p className="mt-2 text-sm leading-6 text-muted">
                   {benefit.description}
                 </p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* RELATED SERVICES */}
       {related.length > 0 && (
-        <section className="mx-auto max-w-[1180px] px-6 py-20 sm:py-24">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a17b59]">
-                Explore More
-              </p>
-
-              <h2 className="mt-4 font-serif text-4xl text-[#39251e]">
-                You may also love
-              </h2>
-            </div>
-
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#80513b]"
-            >
-              All Services
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((item) => (
-              <Link key={item.id} to={`/services/${item.id}`} className="group">
-                <div className="aspect-[4/5] overflow-hidden bg-[#f5e9dc]">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="flex items-center justify-between gap-3 py-5">
-                  <div>
-                    <h3 className="font-serif text-2xl text-[#493127]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2 text-xs text-[#907b6d]">
-                      Starting from {money.format(item.price)}
-                    </p>
-                  </div>
-
-                  <ArrowRight
-                    size={20}
-                    className="shrink-0 text-[#95694d] transition group-hover:translate-x-1"
-                  />
-                </div>
+        <section className="section section-ivory">
+          <div className="container-wide">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <p className="eyebrow eyebrow-gold">Explore more</p>
+                <h2 className="section-heading">You may also love.</h2>
+              </div>
+              <Link
+                to="/services"
+                className="btn btn-outline shrink-0"
+              >
+                All services
+                <ArrowRight size={16} />
               </Link>
-            ))}
+            </div>
+            <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => (
+                <article
+                  key={item.id}
+                  className="card-luxury overflow-hidden"
+                >
+                  <Link
+                    to={`/services/${item.id}`}
+                    aria-label={`View ${item.title} details`}
+                    className="group block aspect-[4/3] overflow-hidden bg-beige"
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.imageCredit.alt}
+                      width={item.imageCredit.width}
+                      height={item.imageCredit.height}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </Link>
+                  <GalleryCredit
+                    item={item.imageCredit}
+                    className="px-5 pt-3"
+                  />
+                  <div className="flex items-center justify-between gap-3 p-5">
+                    <Link
+                      to={`/services/${item.id}`}
+                      className="group min-w-0"
+                    >
+                      <h3 className="font-serif text-xl font-semibold text-burgundy-900">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1 text-xs text-muted">
+                        Starting from {money.format(item.price)}
+                      </p>
+                    </Link>
+                    <ArrowRight
+                      size={18}
+                      aria-hidden="true"
+                      className="shrink-0 text-burgundy-700 transition-transform group-hover:translate-x-1"
+                    />
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      {/* FINAL CTA */}
-      <section className="bg-[#60382e] px-6 py-20 text-center text-white sm:py-24">
-        <div className="mx-auto max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e8c9a7]">
-            Make it memorable
-          </p>
-
-          <h2 className="mt-5 font-serif text-4xl leading-tight sm:text-5xl">
+      <section className="section section-burgundy">
+        <div className="container-wide max-w-3xl text-center">
+          <p className="eyebrow eyebrow-gold">Make it memorable</p>
+          <h2 className="section-heading section-heading-center">
             Ready to plan your special occasion?
           </h2>
-
-          <p className="mt-5 text-sm leading-7 text-white/75">
-            Choose your preferred service and book your date with MehendiHouse.
+          <p className="section-copy mx-auto mt-5">
+            Choose your preferred service and request a booking for your date.
           </p>
-
           <Link
             to={`/booking?service=${service.id}`}
-            className="mt-8 inline-flex items-center gap-3 bg-[#f5e9dc] px-8 py-4 text-sm font-semibold text-[#60382e] transition hover:bg-white"
+            className="btn btn-primary btn-lg mt-8"
           >
-            Book This Service
+            Book this service
             <ArrowRight size={17} />
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

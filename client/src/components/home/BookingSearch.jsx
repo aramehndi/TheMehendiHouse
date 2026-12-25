@@ -14,7 +14,7 @@ export default function BookingSearch() {
               <option>Bridal Mehendi</option>
               <option>Engagement Mehendi</option>
               <option>Guest Mehendi</option>
-              <option>Arabic Mehendi</option>
+              <option>Festival Mehendi</option>
             </select>
           </span>
         </label>

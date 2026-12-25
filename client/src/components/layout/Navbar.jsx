@@ -1,32 +1,78 @@
-import { useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
-  Menu,
-  X,
-  UserRound,
-  LogOut,
-  LayoutDashboard,
   ChevronDown,
+  Flower2,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  UserRound,
+  X,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 
 const links = [
   { label: "Home", to: "/" },
-  { label: "Our Story", to: "/about" },
+  { label: "About", to: "/about" },
   { label: "Services", to: "/services", dropdown: true },
   { label: "Gallery", to: "/gallery" },
+  { label: "Packages", to: "/#packages" },
   { label: "Contact", to: "/contact" },
+];
+
+const serviceLinks = [
+  ["All Services", "/services"],
+  ["Bridal Mehendi", "/services/bridal-mehendi"],
+  ["Engagement", "/services/engagement-mehendi"],
+  ["Festival Mehendi", "/services/festival-mehendi"],
 ];
 
 export default function Navbar() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const { user, isAuthenticated, logout } = useAuth();
 
-  const navClass = ({ isActive }) =>
-    `text-[13px] font-medium tracking-wide transition-colors ${
-      isActive ? "text-[#8b5140]" : "text-[#55443b] hover:text-[#8b5140]"
+  useEffect(() => {
+    setOpen(false);
+    setMobileServicesOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        setMobileServicesOpen(false);
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
+
+  useEffect(() => {
+    if (location.pathname !== "/" || !location.hash) return;
+
+    document
+      .getElementById(location.hash.slice(1))
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [location.pathname, location.hash]);
+
+  const navClass = (isActive) =>
+    `group relative inline-flex items-center gap-1 py-2 text-[11px] font-bold uppercase tracking-[0.16em] transition-colors duration-200 xl:text-xs ${
+      isActive ? "text-burgundy-700" : "text-ink/75 hover:text-burgundy-700"
     }`;
+
+  const navLinkClass = (link, isActive) => {
+    const active =
+      link.to === "/#packages"
+        ? location.pathname === "/" && location.hash === "#packages"
+        : isActive;
+    return navClass(active);
+  };
 
   const handleLogout = () => {
     logout();
@@ -35,42 +81,72 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#e9dfd4] bg-[#fffdf9]/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[82px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-        {/* LOGO */}
-        <Link to="/" className="shrink-0" onClick={() => setOpen(false)}>
-          <div className="font-serif text-[27px] font-semibold tracking-tight text-[#60382e]">
-            MehendiHouse<span className="text-[#b18a5f]">.</span>
-          </div>
-          <div className="mt-[-3px] text-[8px] font-medium uppercase tracking-[0.34em] text-[#9b7b64]">
-            The art of celebration
-          </div>
+    <header className="sticky top-0 z-50 border-b border-gold/25 bg-ivory/95 shadow-[0_4px_24px_rgba(57,16,25,0.05)] backdrop-blur-xl">
+      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between gap-4 px-4 sm:h-[82px] sm:px-7 lg:px-10 xl:px-12">
+        <Link
+          to="/"
+          className="group flex shrink-0 items-center gap-2.5 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+          aria-label="The Mehendi House home"
+          onClick={() => setOpen(false)}
+        >
+          <span className="grid size-10 place-items-center rounded-full border border-gold/45 bg-cream text-burgundy-700 transition duration-300 group-hover:border-gold group-hover:bg-sand">
+            <Flower2 size={21} strokeWidth={1.5} />
+          </span>
+          <span className="leading-none">
+            <span className="block font-serif text-[19px] font-semibold tracking-[-0.035em] text-burgundy-800 sm:text-[22px]">
+              The Mehendi House
+            </span>
+            <span className="mt-1.5 block text-[8px] font-semibold uppercase tracking-[0.25em] text-gold-dark sm:text-[9px]">
+              The art of celebration
+            </span>
+          </span>
         </Link>
 
-        {/* DESKTOP NAVIGATION */}
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav
+          className="hidden items-center gap-3 lg:flex xl:gap-7"
+          aria-label="Main navigation"
+        >
           {links.map((link) => (
             <div key={link.to} className="group relative">
-              <NavLink to={link.to} className={navClass}>
-                <span className="inline-flex items-center gap-1">
-                  {link.label}
-                  {link.dropdown && <ChevronDown size={13} />}
-                </span>
+              <NavLink
+                to={link.to}
+                end={link.to === "/" || link.to === "/#packages"}
+                className={({ isActive }) => navLinkClass(link, isActive)}
+              >
+                {({ isActive }) => {
+                  const active =
+                    link.to === "/#packages"
+                      ? location.pathname === "/" &&
+                        location.hash === "#packages"
+                      : isActive;
+
+                  return (
+                    <>
+                      <span>{link.label}</span>
+                      {link.dropdown && (
+                        <ChevronDown
+                          size={14}
+                          className="transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
+                        />
+                      )}
+                      <span
+                        className={`absolute inset-x-0 -bottom-1 h-px origin-left bg-gold transition-transform duration-200 ${
+                          active ? "scale-x-100" : "scale-x-0"
+                        }`}
+                      />
+                    </>
+                  );
+                }}
               </NavLink>
 
               {link.dropdown && (
-                <div className="invisible absolute left-0 top-full z-50 w-52 translate-y-2 pt-5 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
-                  <div className="border border-[#eee2d6] bg-[#fffdf9] p-3 shadow-xl">
-                    {[
-                      ["All Services", "/services"],
-                      ["Bridal Mehendi", "/services/bridal-mehendi"],
-                      ["Engagement", "/services/engagement-mehendi"],
-                      ["Arabic Mehendi", "/services/arabic-mehendi"],
-                    ].map(([label, to]) => (
+                <div className="invisible absolute left-0 top-full z-50 w-60 translate-y-2 pt-4 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                  <div className="rounded-lg border border-gold/25 bg-ivory p-2 shadow-[0_18px_45px_rgba(57,16,25,0.14)]">
+                    {serviceLinks.map(([label, to]) => (
                       <Link
-                        key={label}
+                        key={to}
                         to={to}
-                        className="block px-3 py-3 text-sm text-[#665247] transition hover:bg-[#f8f0e8] hover:text-[#8b5140]"
+                        className="block rounded-md px-4 py-3 text-sm font-medium text-ink/75 transition-colors duration-200 hover:bg-cream hover:text-burgundy-700 focus-visible:bg-cream focus-visible:text-burgundy-700 focus-visible:outline-none"
                       >
                         {label}
                       </Link>
@@ -82,113 +158,195 @@ export default function Navbar() {
           ))}
         </nav>
 
-        {/* DESKTOP ACTIONS */}
-        <div className="hidden items-center gap-5 sm:flex">
-          {isAuthenticated ? (
-            <>
-              <Link
-                to="/dashboard"
-                title={`Account: ${user?.name || "Customer"}`}
-                className="text-[#654a3d] transition hover:text-[#a16b4d]"
-                aria-label="Customer dashboard"
-              >
-                <LayoutDashboard size={20} />
-              </Link>
-
-              <button
-                onClick={handleLogout}
-                title="Sign out"
-                className="text-[#654a3d] transition hover:text-[#a16b4d]"
-                aria-label="Sign out"
-              >
-                <LogOut size={20} />
-              </button>
-            </>
-          ) : (
-            <Link
-              to="/login"
-              className="text-[#654a3d] transition hover:text-[#a16b4d]"
-              aria-label="Sign in"
-            >
-              <UserRound size={20} />
-            </Link>
-          )}
-
+        <div className="hidden shrink-0 items-center gap-4 lg:flex">
+          <AccountActions
+            isAuthenticated={isAuthenticated}
+            user={user}
+            onLogout={handleLogout}
+          />
           <Link
             to="/booking"
-            className="bg-[#743d31] px-7 py-3 text-[12px] font-semibold uppercase tracking-wider text-white transition hover:bg-[#522b23]"
+            className="inline-flex min-h-11 items-center justify-center rounded-full bg-burgundy-700 px-5 text-[10px] font-extrabold uppercase tracking-[0.16em] text-ivory shadow-[0_8px_22px_rgba(80,25,37,0.18)] transition duration-200 hover:-translate-y-0.5 hover:bg-burgundy-800 hover:shadow-[0_12px_28px_rgba(57,16,25,0.24)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold sm:px-6 xl:text-[11px]"
           >
-            Book Your Date
+            Book Now
           </Link>
         </div>
 
-        {/* MOBILE MENU BUTTON */}
         <button
-          className="grid size-10 place-items-center text-[#60382e] lg:hidden"
+          type="button"
+          className="grid size-10 shrink-0 place-items-center rounded-full border border-gold/35 bg-cream text-burgundy-800 transition-colors duration-200 hover:border-gold hover:bg-sand focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold lg:hidden"
           onClick={() => setOpen((value) => !value)}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
-          {open ? <X size={24} /> : <Menu size={24} />}
+          {open ? <X size={21} /> : <Menu size={21} />}
         </button>
       </div>
 
-      {/* MOBILE NAVIGATION */}
-      {open && (
-        <div className="border-t border-[#e9dfd4] bg-[#fffdf9] lg:hidden">
-          <nav className="mx-auto flex max-w-[1440px] flex-col px-5 py-4 sm:px-8">
+      <div
+        id="mobile-navigation"
+        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out lg:hidden ${
+          open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+        }`}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <div className="min-h-0 overflow-hidden">
+          <nav
+            className="mx-auto max-h-[calc(100dvh-4.75rem)] max-w-[1440px] overflow-y-auto border-t border-gold/20 bg-ivory px-5 pb-6 pt-3 shadow-[0_18px_35px_rgba(57,16,25,0.12)] sm:px-8"
+            aria-label="Mobile navigation"
+          >
             {links.map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) =>
-                  `border-b border-[#eee5dc] px-3 py-4 text-sm font-medium ${
-                    isActive ? "text-[#8b5140]" : "text-[#55443b]"
-                  }`
-                }
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </NavLink>
+              <div key={link.to} className="border-b border-beige/80">
+                <div className="flex items-center">
+                  <NavLink
+                    to={link.to}
+                    end={link.to === "/" || link.to === "/#packages"}
+                    className={({ isActive }) => {
+                      const active =
+                        link.to === "/#packages"
+                          ? location.pathname === "/" &&
+                            location.hash === "#packages"
+                          : isActive;
+                      return `flex min-h-12 flex-1 items-center px-2 text-sm font-semibold tracking-wide transition-colors ${
+                        active
+                          ? "text-burgundy-700"
+                          : "text-ink/80 hover:text-burgundy-700"
+                      }`;
+                    }}
+                    onClick={() => setOpen(false)}
+                  >
+                    {link.label}
+                  </NavLink>
+
+                  {link.dropdown && (
+                    <button
+                      type="button"
+                      className="grid size-10 place-items-center rounded-full text-burgundy-700 transition-colors hover:bg-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold"
+                      onClick={() =>
+                        setMobileServicesOpen((value) => !value)
+                      }
+                      aria-label={
+                        mobileServicesOpen
+                          ? "Hide service links"
+                          : "Show service links"
+                      }
+                      aria-expanded={mobileServicesOpen}
+                    >
+                      <ChevronDown
+                        size={17}
+                        className={`transition-transform duration-200 ${
+                          mobileServicesOpen ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                  )}
+                </div>
+
+                {link.dropdown && (
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-200 ${
+                      mobileServicesOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
+                    }`}
+                    aria-hidden={!mobileServicesOpen}
+                    inert={!mobileServicesOpen}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="mb-3 ml-3 border-l border-gold/45 pl-4">
+                        {serviceLinks.map(([label, to]) => (
+                          <Link
+                            key={to}
+                            to={to}
+                            onClick={() => setOpen(false)}
+                            className="block py-2.5 text-sm text-muted transition-colors hover:text-burgundy-700 focus-visible:text-burgundy-700 focus-visible:outline-none"
+                          >
+                            {label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
             ))}
 
-            {isAuthenticated ? (
-              <>
+            <div className="flex items-center justify-between gap-4 border-b border-beige/80 px-2 py-4">
+              {isAuthenticated ? (
+                <>
+                  <Link
+                    to="/dashboard"
+                    onClick={() => setOpen(false)}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-burgundy-700"
+                  >
+                    <LayoutDashboard size={17} />
+                    My Dashboard
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-muted"
+                  >
+                    <LogOut size={16} />
+                    Sign Out
+                  </button>
+                </>
+              ) : (
                 <Link
-                  to="/dashboard"
+                  to="/login"
                   onClick={() => setOpen(false)}
-                  className="border-b border-[#eee5dc] px-3 py-4 text-sm font-medium text-[#654a3d]"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-burgundy-700"
                 >
-                  My Dashboard
+                  <UserRound size={17} />
+                  Sign In / Register
                 </Link>
-
-                <button
-                  onClick={handleLogout}
-                  className="px-3 py-4 text-left text-sm font-medium text-[#654a3d]"
-                >
-                  Sign Out
-                </button>
-              </>
-            ) : (
-              <Link
-                to="/login"
-                onClick={() => setOpen(false)}
-                className="border-b border-[#eee5dc] px-3 py-4 text-sm font-medium text-[#654a3d]"
-              >
-                Sign In / Register
-              </Link>
-            )}
+              )}
+            </div>
 
             <Link
               to="/booking"
               onClick={() => setOpen(false)}
-              className="mt-4 bg-[#743d31] px-5 py-4 text-center text-sm font-semibold text-white"
+              className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-burgundy-700 px-6 text-xs font-extrabold uppercase tracking-[0.16em] text-ivory shadow-[0_8px_22px_rgba(80,25,37,0.18)] transition-colors hover:bg-burgundy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              Book Your Date
+              Book Now
             </Link>
           </nav>
         </div>
-      )}
+      </div>
     </header>
+  );
+}
+
+function AccountActions({ isAuthenticated, user, onLogout }) {
+  return isAuthenticated ? (
+    <>
+      <Link
+        to="/dashboard"
+        title={`Account: ${user?.name || "Customer"}`}
+        className="grid size-9 place-items-center rounded-full text-burgundy-700 transition-colors hover:bg-cream hover:text-burgundy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        aria-label="Customer dashboard"
+      >
+        <LayoutDashboard size={18} />
+      </Link>
+      <button
+        type="button"
+        onClick={onLogout}
+        title="Sign out"
+        className="grid size-9 place-items-center rounded-full text-burgundy-700 transition-colors hover:bg-cream hover:text-burgundy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        aria-label="Sign out"
+      >
+        <LogOut size={18} />
+      </button>
+    </>
+  ) : (
+    <Link
+      to="/login"
+      className="grid size-9 place-items-center rounded-full text-burgundy-700 transition-colors hover:bg-cream hover:text-burgundy-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+      aria-label="Sign in"
+    >
+      <UserRound size={19} />
+    </Link>
   );
 }

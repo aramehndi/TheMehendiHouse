@@ -73,7 +73,7 @@ export default function Dashboard() {
     setBookingError("");
 
     try {
-      const response = await apiRequest("/bookings/my-bookings");
+      const response = await apiRequest("/api/bookings/my-bookings");
       setBookings(Array.isArray(response.bookings) ? response.bookings : []);
     } catch (error) {
       setBookingError(
@@ -101,20 +101,20 @@ export default function Dashboard() {
 
   if (!authReady) {
     return (
-      <div className="container-page py-10">
+      <div className="container-wide py-10">
         <p className="text-muted">Loading your account...</p>
       </div>
     );
   }
 
   return (
-    <div className="container-page py-10 sm:py-14">
-      <div className="rounded-3xl bg-brand-900 p-7 text-white sm:p-10">
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-200">
+    <div className="container-wide py-10 sm:py-14">
+      <div className="rounded-3xl bg-burgundy-900 p-7 text-ivory shadow-[0_20px_60px_rgba(57,16,25,0.16)] sm:p-10">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light">
           Customer dashboard
         </p>
 
-        <h1 className="display-font mt-3 text-3xl font-bold sm:text-4xl">
+        <h1 className="mt-3 font-serif text-3xl font-semibold sm:text-4xl">
           Welcome back, {user?.name?.split(" ")[0] || "there"}!
         </h1>
 
@@ -124,17 +124,19 @@ export default function Dashboard() {
 
         <Link
           to="/booking"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-brand-800 hover:bg-brand-50"
+          className="btn mt-6 bg-ivory text-burgundy-900 hover:bg-gold-light"
         >
           Plan a new booking <ArrowRight size={16} />
         </Link>
       </div>
 
       {/* Customer account information */}
-      <section className="mt-8 rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
+      <section className="card-luxury mt-8 p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="display-font text-2xl font-bold">Your account</h2>
+            <h2 className="font-serif text-2xl font-semibold text-burgundy-900">
+              Your account
+            </h2>
             <p className="mt-1 text-sm text-muted">
               Your registered customer information.
             </p>
@@ -142,7 +144,7 @@ export default function Dashboard() {
 
           <Link
             to="/dashboard/profile"
-            className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-700 hover:bg-brand-100"
+            className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-cream px-4 py-2 text-sm font-semibold text-burgundy-700 transition-colors hover:bg-sand"
           >
             Edit profile <ArrowRight size={15} />
           </Link>
@@ -151,7 +153,7 @@ export default function Dashboard() {
         {user ? (
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <div className="flex items-start gap-3">
-              <UserRound className="mt-1 text-brand-600" size={20} />
+              <UserRound className="mt-1 text-burgundy-700" size={20} />
               <div>
                 <p className="text-sm text-muted">Full name</p>
                 <p className="mt-1 font-semibold text-ink">
@@ -161,7 +163,7 @@ export default function Dashboard() {
             </div>
 
             <div className="flex items-start gap-3">
-              <Mail className="mt-1 text-brand-600" size={20} />
+              <Mail className="mt-1 text-burgundy-700" size={20} />
               <div className="min-w-0">
                 <p className="text-sm text-muted">Email address</p>
                 <p className="mt-1 break-all font-semibold text-ink">
@@ -171,7 +173,7 @@ export default function Dashboard() {
             </div>
 
             <div className="flex items-start gap-3">
-              <Phone className="mt-1 text-brand-600" size={20} />
+              <Phone className="mt-1 text-burgundy-700" size={20} />
               <div>
                 <p className="text-sm text-muted">Mobile number</p>
                 <p className="mt-1 font-semibold text-ink">
@@ -191,42 +193,48 @@ export default function Dashboard() {
       <div className="mt-8 grid gap-5 md:grid-cols-3">
         <Link
           to="/dashboard/bookings"
-          className="rounded-2xl border border-stone-200 p-6 transition hover:-translate-y-0.5 hover:shadow-md"
+          className="card-luxury group p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(57,16,25,0.12)]"
         >
-          <CalendarDays className="text-brand-600" />
-          <h2 className="mt-4 font-bold">My bookings</h2>
+          <CalendarDays className="text-burgundy-700" />
+          <h2 className="mt-4 font-serif text-xl font-semibold text-burgundy-900">
+            My bookings
+          </h2>
           <p className="mt-1 text-sm text-muted">
             View your booking details and status.
           </p>
-          <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+          <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-burgundy-700">
             View bookings <ArrowRight size={15} />
           </span>
         </Link>
 
         <Link
           to="/dashboard/profile"
-          className="rounded-2xl border border-stone-200 p-6 transition hover:-translate-y-0.5 hover:shadow-md"
+          className="card-luxury group p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(57,16,25,0.12)]"
         >
-          <Sparkles className="text-brand-600" />
-          <h2 className="mt-4 font-bold">Profile details</h2>
+          <Sparkles className="text-burgundy-700" />
+          <h2 className="mt-4 font-serif text-xl font-semibold text-burgundy-900">
+            Profile details
+          </h2>
           <p className="mt-1 text-sm text-muted">
             Keep your name and contact details current.
           </p>
-          <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+          <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-burgundy-700">
             Edit profile <ArrowRight size={15} />
           </span>
         </Link>
 
         <Link
           to="/dashboard/notifications"
-          className="rounded-2xl border border-stone-200 p-6 transition hover:-translate-y-0.5 hover:shadow-md"
+          className="card-luxury group p-6 transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_50px_rgba(57,16,25,0.12)]"
         >
-          <Clock3 className="text-brand-600" />
-          <h2 className="mt-4 font-bold">Notifications</h2>
+          <Clock3 className="text-burgundy-700" />
+          <h2 className="mt-4 font-serif text-xl font-semibold text-burgundy-900">
+            Notifications
+          </h2>
           <p className="mt-1 text-sm text-muted">
             See updates about your booking.
           </p>
-          <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-700">
+          <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-burgundy-700">
             View updates <ArrowRight size={15} />
           </span>
         </Link>
@@ -236,7 +244,9 @@ export default function Dashboard() {
       <section className="mt-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="display-font text-2xl font-bold">Recent booking</h2>
+            <h2 className="font-serif text-2xl font-semibold text-burgundy-900">
+              Recent booking
+            </h2>
             <p className="mt-1 text-sm text-muted">
               Your latest booking saved to your account.
             </p>
@@ -247,7 +257,7 @@ export default function Dashboard() {
               type="button"
               onClick={loadBookings}
               disabled={loadingBookings || !user}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 disabled:opacity-50"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-burgundy-700 disabled:opacity-50"
             >
               <RefreshCw
                 size={15}
@@ -258,7 +268,7 @@ export default function Dashboard() {
 
             <Link
               to="/dashboard/bookings"
-              className="text-sm font-semibold text-brand-700"
+              className="text-sm font-semibold text-burgundy-700"
             >
               See all
             </Link>
@@ -266,7 +276,7 @@ export default function Dashboard() {
         </div>
 
         {loadingBookings ? (
-          <div className="mt-5 rounded-2xl border border-stone-200 p-8 text-center">
+          <div className="card-luxury mt-5 p-8 text-center">
             <p className="text-sm text-muted">Loading your bookings...</p>
           </div>
         ) : bookingError ? (
@@ -275,13 +285,13 @@ export default function Dashboard() {
             <button
               type="button"
               onClick={loadBookings}
-              className="mt-3 rounded-full bg-brand-600 px-4 py-2 text-sm font-semibold text-white"
+              className="btn btn-primary mt-3"
             >
               Try again
             </button>
           </div>
         ) : latestBooking ? (
-          <div className="mt-5 rounded-2xl border border-stone-200 p-5 sm:p-6">
+          <div className="card-luxury mt-5 p-5 sm:p-6">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <StatusBadge status={latestBooking.status} />
@@ -296,7 +306,7 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              <p className="text-xl font-bold text-brand-700">
+              <p className="font-serif text-2xl font-semibold text-burgundy-800">
                 {money(latestBooking.totalPrice)}
               </p>
             </div>
@@ -322,7 +332,7 @@ export default function Dashboard() {
             </p>
           </div>
         ) : draft ? (
-          <div className="mt-5 rounded-2xl border border-amber-200 bg-amber-50/50 p-5 sm:p-6">
+          <div className="mt-5 rounded-2xl border border-gold/35 bg-cream/60 p-5 sm:p-6">
             <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800">
               Browser draft · Not submitted
             </span>
@@ -352,16 +362,18 @@ export default function Dashboard() {
 
             <Link
               to="/booking"
-              className="mt-4 inline-flex rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
+              className="btn btn-primary mt-4"
             >
               Create a booking request
             </Link>
           </div>
         ) : (
-          <div className="mt-5 rounded-2xl border border-dashed border-stone-300 p-8 text-center">
-            <CalendarDays className="mx-auto text-stone-400" size={30} />
+          <div className="mt-5 rounded-2xl border border-dashed border-beige p-8 text-center">
+            <CalendarDays className="mx-auto text-gold-dark" size={30} />
 
-            <h3 className="mt-3 font-bold">No bookings yet</h3>
+            <h3 className="mt-3 font-serif text-xl font-semibold text-burgundy-900">
+              No bookings yet
+            </h3>
 
             <p className="mt-1 text-sm text-muted">
               Your submitted booking requests will appear here.
@@ -369,7 +381,7 @@ export default function Dashboard() {
 
             <Link
               to="/booking"
-              className="mt-4 inline-flex rounded-full bg-brand-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-700"
+              className="btn btn-primary mt-4"
             >
               Start booking
             </Link>

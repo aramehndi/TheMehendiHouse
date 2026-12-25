@@ -1,9 +1,22 @@
+import { galleryItems } from "./gallery";
+
+const serviceArtwork = {
+  bridal: galleryItems.find((item) => item.id === "bridal-mehndi-story"),
+  engagement: galleryItems.find((item) => item.id === "engagement-henna-moment"),
+  guest: galleryItems.find((item) => item.id === "mehndi-in-the-making"),
+  festival: galleryItems.find((item) => item.id === "arabic-floral-trail"),
+  rajasthani: galleryItems.find((item) => item.id === "rajasthani-storytelling"),
+  minimal: galleryItems.find((item) => item.id === "minimal-henna-detail"),
+  babyShower: galleryItems.find((item) => item.id === "bridal-feet"),
+  party: galleryItems.find((item) => item.id === "bridal-palms"),
+};
+
 export const serviceCategories = [
   "All",
   "Bridal",
   "Engagement",
   "Guest",
-  "Arabic",
+  "Festival",
   "Rajasthani",
   "Minimal",
   "Events",
@@ -23,8 +36,8 @@ export const services = [
     popular: true,
     featured: true,
     tags: ["Full Hands", "Custom Design", "Wedding"],
-    image:
-      "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=1000&q=85",
+    image: serviceArtwork.bridal.src,
+    imageCredit: serviceArtwork.bridal,
   },
   {
     id: "engagement-mehendi",
@@ -39,8 +52,8 @@ export const services = [
     popular: false,
     featured: true,
     tags: ["Elegant", "Custom Design", "Engagement"],
-    image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=85",
+    image: serviceArtwork.engagement.src,
+    imageCredit: serviceArtwork.engagement,
   },
   {
     id: "wedding-guest",
@@ -55,24 +68,24 @@ export const services = [
     popular: true,
     featured: true,
     tags: ["Guests", "Quick Designs", "Wedding"],
-    image:
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85",
+    image: serviceArtwork.guest.src,
+    imageCredit: serviceArtwork.guest,
   },
   {
-    id: "arabic-mehendi",
-    category: "Arabic",
-    title: "Arabic Mehendi",
-    shortTitle: "Arabic",
+    id: "festival-mehendi",
+    category: "Festival",
+    title: "Festival Mehendi",
+    shortTitle: "Festival",
     description:
-      "Flowing floral trails and bold negative-space patterns for a contemporary finish.",
+      "Festive mehendi designs for celebrations, family gatherings and special occasions.",
     price: 999,
     unit: "starting from",
-    duration: "1–2 hours",
+    duration: "1–3 hours",
     popular: false,
     featured: true,
-    tags: ["Floral", "Modern", "Arabic"],
-    image:
-      "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1000&q=85",
+    tags: ["Festive", "Celebrations", "Custom"],
+    image: serviceArtwork.festival.src,
+    imageCredit: serviceArtwork.festival,
   },
   {
     id: "rajasthani-mehendi",
@@ -87,8 +100,8 @@ export const services = [
     popular: false,
     featured: false,
     tags: ["Traditional", "Detailed", "Cultural"],
-    image:
-      "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=85",
+    image: serviceArtwork.rajasthani.src,
+    imageCredit: serviceArtwork.rajasthani,
   },
   {
     id: "minimal-mehendi",
@@ -103,8 +116,8 @@ export const services = [
     popular: false,
     featured: false,
     tags: ["Minimal", "Modern", "Delicate"],
-    image:
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1000&q=85",
+    image: serviceArtwork.minimal.src,
+    imageCredit: serviceArtwork.minimal,
   },
   {
     id: "baby-shower",
@@ -119,8 +132,8 @@ export const services = [
     popular: false,
     featured: false,
     tags: ["Baby Shower", "Family", "Custom"],
-    image:
-      "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1000&q=85",
+    image: serviceArtwork.babyShower.src,
+    imageCredit: serviceArtwork.babyShower,
   },
   {
     id: "party-festival",
@@ -135,9 +148,13 @@ export const services = [
     popular: true,
     featured: false,
     tags: ["Party", "Festival", "Groups"],
-    image:
-      "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=1000&q=85",
+    image: serviceArtwork.party.src,
+    imageCredit: serviceArtwork.party,
   },
 ];
 
-export const getService = (id) => services.find((service) => service.id === id);
+export const getService = (id) =>
+  services.find((service) => service.id === id) ||
+  (id === "arabic-mehendi"
+    ? services.find((service) => service.id === "festival-mehendi")
+    : undefined);

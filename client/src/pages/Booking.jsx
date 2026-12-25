@@ -14,47 +14,12 @@ import {
   User,
 } from "lucide-react";
 
-import { services } from "../data/services";
+import { getService, services } from "../data/services";
+import { packages } from "../data/packages";
 import { apiRequest } from "../lib/api";
+import GalleryCredit from "../components/gallery/GalleryCredit";
 
 const steps = ["Service", "Package", "Schedule", "Event details", "Review"];
-
-const packages = [
-  {
-    id: "classic",
-    name: "Classic",
-    factor: 1,
-    description: "Beautiful traditional designs for your special occasion.",
-    features: [
-      "Traditional mehendi designs",
-      "Neat and detailed application",
-      "Personalized design selection",
-    ],
-  },
-  {
-    id: "signature",
-    name: "Signature",
-    factor: 1.65,
-    description: "More intricate detailing for an elegant finish.",
-    features: [
-      "Detailed artistic patterns",
-      "Customized design selection",
-      "Extended detailing",
-    ],
-    popular: true,
-  },
-  {
-    id: "royal",
-    name: "Royal",
-    factor: 2.3,
-    description: "An elaborate mehendi experience for grand celebrations.",
-    features: [
-      "Elaborate bridal-style patterns",
-      "Premium design detailing",
-      "Personalized consultation",
-    ],
-  },
-];
 
 const timeSlots = ["09:00 AM", "11:00 AM", "01:00 PM", "03:00 PM", "05:00 PM"];
 
@@ -104,6 +69,9 @@ function InputField({
   type = "text",
   required = false,
   maxLength,
+  min,
+  max,
+  inputMode,
 }) {
   return (
     <label className="block">
@@ -119,7 +87,10 @@ function InputField({
         placeholder={placeholder}
         required={required}
         maxLength={maxLength}
-        className="w-full rounded-xl border border-[#e8dfd5] bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-brand-500 focus:ring-2 focus:ring-brand-100"
+        min={min}
+        max={max}
+        inputMode={inputMode}
+        className="w-full rounded-xl border border-beige/80 bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-gold focus:ring-2 focus:ring-gold/20"
       />
     </label>
   );
@@ -134,7 +105,7 @@ export default function Booking() {
   const [confirmation, setConfirmation] = useState(null);
 
   const [form, setForm] = useState({
-    serviceId: searchParams.get("service") || "",
+    serviceId: getService(searchParams.get("service"))?.id || "",
     packageId: searchParams.get("package") || "classic",
     date: "",
     time: "",
@@ -153,7 +124,7 @@ export default function Booking() {
   const [errors, setErrors] = useState({});
 
   const selectedService = useMemo(
-    () => services.find((service) => service.id === form.serviceId),
+    () => getService(form.serviceId),
     [form.serviceId],
   );
 
@@ -343,8 +314,8 @@ export default function Booking() {
 
   if (confirmation) {
     return (
-      <main className="min-h-screen bg-sand px-4 py-16">
-        <div className="mx-auto max-w-2xl rounded-3xl border border-[#eee4da] bg-white p-7 text-center shadow-sm sm:p-12">
+      <div className="min-h-screen bg-ivory px-4 py-16">
+        <div className="mx-auto max-w-2xl rounded-3xl border border-beige/80 bg-white p-7 text-center shadow-[0_24px_70px_rgba(57,16,25,0.12)] sm:p-12">
           <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-50 text-green-600">
             <CheckCircle2 size={42} />
           </div>
@@ -353,8 +324,8 @@ export default function Booking() {
             Booking request received
           </p>
 
-          <h1 className="mt-3 font-serif text-3xl text-ink sm:text-4xl">
-            Thank you for choosing MehendiHouse!
+          <h1 className="mt-3 font-serif text-3xl text-burgundy-900 sm:text-4xl">
+            Thank you for choosing The Mehendi House!
           </h1>
 
           <p className="mt-4 text-sm leading-7 text-muted">
@@ -362,8 +333,8 @@ export default function Booking() {
             contact you to discuss and confirm your appointment.
           </p>
 
-          <div className="mt-8 rounded-2xl bg-[#faf7f3] p-6 text-left">
-            <div className="flex items-center justify-between gap-3 border-b border-[#e9dfd5] pb-4">
+          <div className="mt-8 rounded-2xl bg-cream p-6 text-left">
+            <div className="flex items-center justify-between gap-3 border-b border-beige/80 pb-4">
               <span className="text-sm text-muted">Booking reference</span>
               <span className="font-semibold text-ink">
                 {confirmation.reference}
@@ -430,41 +401,41 @@ export default function Booking() {
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link
               to="/dashboard/bookings"
-              className="rounded-full bg-brand-700 px-7 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
+              className="btn btn-primary"
             >
               View my bookings
             </Link>
 
             <Link
               to="/"
-              className="rounded-full border border-[#e8dfd5] px-7 py-3 text-sm font-semibold text-ink transition hover:bg-[#faf7f3]"
+              className="btn btn-outline"
             >
               Back to home
             </Link>
           </div>
         </div>
-      </main>
+      </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-sand pb-20">
-      <section className="bg-[#34231f] px-4 py-14 text-center text-white sm:py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#e6bd9b]">
+    <div className="min-h-screen bg-ivory pb-20">
+      <section className="section-burgundy px-4 py-14 text-center sm:py-20">
+        <p className="eyebrow eyebrow-gold">
           Your special occasion starts here
         </p>
 
-        <h1 className="mt-4 font-serif text-4xl sm:text-5xl">
+        <h1 className="mt-4 font-serif text-4xl font-semibold sm:text-5xl">
           Book Your Mehendi Experience
         </h1>
 
-        <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/70">
+        <p className="section-copy mx-auto mt-4 max-w-xl">
           Tell us about your celebration. We’ll help you create a beautiful
           mehendi experience to remember.
         </p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pt-10">
+      <section className="container-wide pt-10">
         <div className="mb-10 flex items-center justify-between gap-3">
           {steps.map((item, index) => (
             <div
@@ -474,10 +445,10 @@ export default function Booking() {
               <div
                 className={`flex h-9 w-9 items-center justify-center rounded-full text-sm font-semibold ${
                   index < step
-                    ? "bg-brand-700 text-white"
+                    ? "bg-burgundy-700 text-ivory"
                     : index === step
-                      ? "bg-[#34231f] text-white"
-                      : "bg-[#e9dfd5] text-muted"
+                      ? "bg-burgundy-900 text-ivory"
+                      : "bg-beige text-muted"
                 }`}
               >
                 {index < step ? <Check size={17} /> : index + 1}
@@ -485,7 +456,9 @@ export default function Booking() {
 
               <span
                 className={`hidden text-center text-xs sm:block ${
-                  index === step ? "font-semibold text-ink" : "text-muted"
+                  index === step
+                    ? "font-semibold text-burgundy-900"
+                    : "text-muted"
                 }`}
               >
                 {item}
@@ -495,7 +468,7 @@ export default function Booking() {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
-          <div className="rounded-3xl border border-[#eee4da] bg-white p-5 shadow-sm sm:p-8">
+          <div className="rounded-3xl border border-beige/80 bg-white p-5 shadow-[0_12px_36px_rgba(57,16,25,0.06)] sm:p-8">
             {step === 0 && (
               <div>
                 <div className="mb-7">
@@ -512,49 +485,59 @@ export default function Booking() {
 
                 <div className="grid gap-4 sm:grid-cols-2">
                   {services.map((service) => (
-                    <button
-                      type="button"
-                      key={service.id}
-                      onClick={() => updateField("serviceId", service.id)}
-                      className={`overflow-hidden rounded-2xl border text-left transition ${
-                        form.serviceId === service.id
-                          ? "border-brand-700 bg-[#faf5f0] ring-2 ring-brand-100"
-                          : "border-[#eee4da] hover:border-brand-300"
-                      }`}
-                    >
-                      <div className="relative h-44 overflow-hidden bg-[#f3ece5]">
-                        <img
-                          src={service.image}
-                          alt={service.title}
-                          className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                        />
+                    <div key={service.id}>
+                      <button
+                        type="button"
+                        aria-pressed={form.serviceId === service.id}
+                        onClick={() => updateField("serviceId", service.id)}
+                        className={`block w-full overflow-hidden rounded-2xl border text-left transition ${
+                          form.serviceId === service.id
+                            ? "border-brand-700 bg-[#faf5f0] ring-2 ring-brand-100"
+                            : "border-[#eee4da] hover:border-brand-300"
+                        }`}
+                      >
+                        <div className="relative h-44 overflow-hidden bg-[#f3ece5]">
+                          <img
+                            src={service.image}
+                            alt={service.imageCredit.alt}
+                            width={service.imageCredit.width}
+                            height={service.imageCredit.height}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                          />
 
-                        {form.serviceId === service.id && (
-                          <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 text-white">
-                            <Check size={17} />
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="p-4">
-                        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-600">
-                          {service.category}
-                        </p>
-
-                        <h3 className="mt-1 font-serif text-xl text-ink">
-                          {service.title}
-                        </h3>
-
-                        <div className="mt-3 flex items-center justify-between gap-2">
-                          <span className="text-xs text-muted">
-                            {service.duration}
-                          </span>
-                          <span className="text-sm font-semibold text-ink">
-                            From {formatPrice(service.price)}
-                          </span>
+                          {form.serviceId === service.id && (
+                            <span className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 text-white">
+                              <Check size={17} />
+                            </span>
+                          )}
                         </div>
-                      </div>
-                    </button>
+
+                        <div className="p-4">
+                          <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-600">
+                            {service.category}
+                          </p>
+
+                          <h3 className="mt-1 font-serif text-xl text-ink">
+                            {service.title}
+                          </h3>
+
+                          <div className="mt-3 flex items-center justify-between gap-2">
+                            <span className="text-xs text-muted">
+                              {service.duration}
+                            </span>
+                            <span className="text-sm font-semibold text-ink">
+                              From {formatPrice(service.price)}
+                            </span>
+                          </div>
+                        </div>
+                      </button>
+                      <GalleryCredit
+                        item={service.imageCredit}
+                        className="mt-2 px-1"
+                      />
+                    </div>
                   ))}
                 </div>
 
@@ -579,6 +562,11 @@ export default function Booking() {
                 <p className="mt-2 text-sm text-muted">
                   Choose the level of detailing that suits your celebration.
                 </p>
+                {selectedService && (
+                  <p className="mt-2 text-xs font-medium text-burgundy-700">
+                    Package estimates are based on {selectedService.title}.
+                  </p>
+                )}
 
                 <div className="mt-8 space-y-4">
                   {packages.map((item) => {
@@ -591,21 +579,22 @@ export default function Booking() {
                         type="button"
                         key={item.id}
                         onClick={() => updateField("packageId", item.id)}
+                        aria-pressed={form.packageId === item.id}
                         className={`relative w-full rounded-2xl border p-5 text-left transition ${
                           form.packageId === item.id
-                            ? "border-brand-700 bg-[#faf5f0] ring-2 ring-brand-100"
-                            : "border-[#eee4da] hover:border-brand-300"
+                            ? "border-burgundy-700 bg-cream shadow-[0_12px_32px_rgba(57,16,25,0.1)] ring-1 ring-gold/45"
+                            : "border-beige/80 bg-white hover:-translate-y-0.5 hover:border-gold/70 hover:shadow-sm"
                         }`}
                       >
                         {item.popular && (
-                          <span className="absolute right-4 top-4 rounded-full bg-brand-700 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
+                          <span className="absolute right-4 top-4 rounded-full bg-burgundy-800 px-3 py-1 text-[9px] font-bold uppercase tracking-wider text-ivory">
                             Popular
                           </span>
                         )}
 
                         <div className="flex items-start justify-between gap-4">
                           <div>
-                            <h3 className="font-serif text-2xl text-ink">
+                            <h3 className="font-serif text-2xl text-burgundy-900">
                               {item.name}
                             </h3>
                             <p className="mt-2 max-w-md text-sm leading-6 text-muted">
@@ -614,11 +603,14 @@ export default function Booking() {
                           </div>
 
                           <div className="text-right">
-                            <p className="text-lg font-semibold text-ink">
+                            <p className="font-serif text-xl font-semibold text-burgundy-800">
                               {formatPrice(price)}
                             </p>
+                            <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-muted">
+                              Package estimate
+                            </p>
                             {form.packageId === item.id && (
-                              <span className="mt-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-brand-700 text-white">
+                              <span className="mt-2 inline-flex h-7 w-7 items-center justify-center rounded-full bg-burgundy-800 text-ivory">
                                 <Check size={15} />
                               </span>
                             )}
@@ -631,7 +623,7 @@ export default function Booking() {
                               key={feature}
                               className="flex items-center gap-2 text-xs text-muted"
                             >
-                              <Check size={14} className="text-brand-700" />
+                              <Check size={14} className="text-gold-dark" />
                               {feature}
                             </li>
                           ))}
@@ -659,15 +651,20 @@ export default function Booking() {
 
                 <div className="mt-8 space-y-7">
                   <div>
-                    <label className="mb-2 flex items-center gap-2 text-sm font-medium text-ink">
+                    <label
+                      htmlFor="event-date"
+                      className="mb-2 flex items-center gap-2 text-sm font-medium text-ink"
+                    >
                       <CalendarDays size={17} />
-                      Event date
+                      <span>Event date</span>
                     </label>
 
                     <input
+                      id="event-date"
                       type="date"
                       min={getTomorrowDate()}
                       value={form.date}
+                      required
                       onChange={(event) =>
                         updateField("date", event.target.value)
                       }
@@ -690,6 +687,7 @@ export default function Booking() {
                         <button
                           type="button"
                           key={slot}
+                          aria-pressed={form.time === slot}
                           onClick={() => updateField("time", slot)}
                           className={`rounded-xl border px-3 py-3 text-sm font-medium transition ${
                             form.time === slot
@@ -734,6 +732,7 @@ export default function Booking() {
                         type="number"
                         min="1"
                         max="100"
+                        inputMode="numeric"
                         value={form.people}
                         onChange={(event) =>
                           updateField("people", event.target.value)
@@ -796,6 +795,8 @@ export default function Booking() {
                     <div>
                       <InputField
                         label="Mobile number"
+                        type="tel"
+                        inputMode="numeric"
                         value={form.phone}
                         onChange={(event) =>
                           updateField(
@@ -842,10 +843,14 @@ export default function Booking() {
 
                   <div className="space-y-5">
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-ink">
+                      <label
+                        htmlFor="event-address"
+                        className="mb-2 block text-sm font-medium text-ink"
+                      >
                         Complete address
                       </label>
                       <textarea
+                        id="event-address"
                         rows={3}
                         maxLength={500}
                         value={form.address}
@@ -905,11 +910,15 @@ export default function Booking() {
                   </div>
 
                   <div>
-                    <label className="mb-2 block text-sm font-medium text-ink">
+                    <label
+                      htmlFor="special-instructions"
+                      className="mb-2 block text-sm font-medium text-ink"
+                    >
                       Special instructions (optional)
                     </label>
 
                     <textarea
+                      id="special-instructions"
                       rows={4}
                       maxLength={2000}
                       value={form.notes}
@@ -1052,6 +1061,7 @@ export default function Booking() {
                     <div className="grid gap-3 sm:grid-cols-2">
                       <button
                         type="button"
+                        aria-pressed={form.paymentPreference === "advance"}
                         onClick={() =>
                           updateField("paymentPreference", "advance")
                         }
@@ -1071,6 +1081,7 @@ export default function Booking() {
 
                       <button
                         type="button"
+                        aria-pressed={form.paymentPreference === "full"}
                         onClick={() => updateField("paymentPreference", "full")}
                         className={`rounded-xl border p-4 text-left ${
                           form.paymentPreference === "full"
@@ -1167,10 +1178,18 @@ export default function Booking() {
                 <div className="mt-5 overflow-hidden rounded-2xl">
                   <img
                     src={selectedService.image}
-                    alt={selectedService.title}
+                    alt={selectedService.imageCredit.alt}
+                    width={selectedService.imageCredit.width}
+                    height={selectedService.imageCredit.height}
+                    loading="lazy"
+                    decoding="async"
                     className="h-40 w-full object-cover"
                   />
                 </div>
+                <GalleryCredit
+                  item={selectedService.imageCredit}
+                  className="mt-2"
+                />
 
                 <h4 className="mt-4 font-serif text-xl text-ink">
                   {selectedService.title}
@@ -1258,6 +1277,6 @@ export default function Booking() {
           </aside>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
