@@ -76,7 +76,7 @@ export default function Artists() {
               Find your artist
             </p>
             <h1 className="mt-3 font-display text-5xl leading-tight text-ink sm:text-6xl">
-              Meet the artists behind the mehndi.
+              Meet the artists behind the mehendi.
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-muted">
               Browse verified artists, compare styles and prices, explore their
@@ -211,7 +211,7 @@ export default function Artists() {
                 Verified artists
               </h3>
               <p className="mt-2 text-sm leading-6 text-white/65">
-                Profiles are reviewed before artists are listed on MehandiHouse.
+                Profiles are reviewed before artists are listed on MehendiHouse.
               </p>
             </div>
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6">

@@ -8,7 +8,7 @@ async function startServer() {
   try {
     await connectDB();
     app.listen(PORT, "0.0.0.0", () => {
-      console.log(`MehandiHouse API running at http://localhost:${PORT}`);
+      console.log(`MehendiHouse API running at http://localhost:${PORT}`);
       console.log(`Health check: http://localhost:${PORT}/api/health`);
     });
   } catch (error) {

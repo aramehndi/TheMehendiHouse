@@ -10,14 +10,14 @@ const router = express.Router();
 
 // These prices must match frontend/src/data/services.js.
 const servicePrices = {
-  "bridal-mehndi": { name: "Bridal Mehndi", price: 2999 },
-  "engagement-mehndi": { name: "Engagement Mehndi", price: 1999 },
-  "wedding-guest": { name: "Wedding Guest Mehndi", price: 799 },
-  "arabic-mehndi": { name: "Arabic Mehndi", price: 999 },
-  "rajasthani-mehndi": { name: "Rajasthani Mehndi", price: 2499 },
-  "minimal-mehndi": { name: "Minimal Mehndi", price: 599 },
-  "baby-shower": { name: "Baby Shower Mehndi", price: 1499 },
-  "party-festival": { name: "Party & Festival Mehndi", price: 999 },
+  "bridal-mehendi": { name: "Bridal Mehendi", price: 2999 },
+  "engagement-mehendi": { name: "Engagement Mehendi", price: 1999 },
+  "wedding-guest": { name: "Wedding Guest Mehendi", price: 799 },
+  "arabic-mehendi": { name: "Arabic Mehendi", price: 999 },
+  "rajasthani-mehendi": { name: "Rajasthani Mehendi", price: 2499 },
+  "minimal-mehendi": { name: "Minimal Mehendi", price: 599 },
+  "baby-shower": { name: "Baby Shower Mehendi", price: 1499 },
+  "party-festival": { name: "Party & Festival Mehendi", price: 999 },
 };
 
 const packages = {

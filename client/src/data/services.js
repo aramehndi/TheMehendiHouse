@@ -11,12 +11,12 @@ export const serviceCategories = [
 
 export const services = [
   {
-    id: "bridal-mehndi",
+    id: "bridal-mehendi",
     category: "Bridal",
-    title: "Bridal Mehndi",
+    title: "Bridal Mehendi",
     shortTitle: "Bridal",
     description:
-      "Intricate, personalised mehndi designed around your wedding story, outfit and preferred style.",
+      "Intricate, personalised mehendi designed around your wedding story, outfit and preferred style.",
     price: 2999,
     unit: "starting from",
     duration: "3–5 hours",
@@ -27,9 +27,9 @@ export const services = [
       "https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=1000&q=85",
   },
   {
-    id: "engagement-mehndi",
+    id: "engagement-mehendi",
     category: "Engagement",
-    title: "Engagement Mehndi",
+    title: "Engagement Mehendi",
     shortTitle: "Engagement",
     description:
       "Elegant designs for engagement ceremonies, ring ceremonies and intimate celebrations.",
@@ -45,8 +45,8 @@ export const services = [
   {
     id: "wedding-guest",
     category: "Guest",
-    title: "Wedding Guest Mehndi",
-    shortTitle: "Guest Mehndi",
+    title: "Wedding Guest Mehendi",
+    shortTitle: "Guest Mehendi",
     description:
       "Quick and beautiful designs for bridesmaids, family members and wedding guests.",
     price: 799,
@@ -59,9 +59,9 @@ export const services = [
       "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1000&q=85",
   },
   {
-    id: "arabic-mehndi",
+    id: "arabic-mehendi",
     category: "Arabic",
-    title: "Arabic Mehndi",
+    title: "Arabic Mehendi",
     shortTitle: "Arabic",
     description:
       "Flowing floral trails and bold negative-space patterns for a contemporary finish.",
@@ -75,9 +75,9 @@ export const services = [
       "https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1000&q=85",
   },
   {
-    id: "rajasthani-mehndi",
+    id: "rajasthani-mehendi",
     category: "Rajasthani",
-    title: "Rajasthani Mehndi",
+    title: "Rajasthani Mehendi",
     shortTitle: "Rajasthani",
     description:
       "Traditional detailing, peacocks, florals and storytelling motifs inspired by classic Rajasthani art.",
@@ -91,12 +91,12 @@ export const services = [
       "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=85",
   },
   {
-    id: "minimal-mehndi",
+    id: "minimal-mehendi",
     category: "Minimal",
-    title: "Minimal Mehndi",
+    title: "Minimal Mehendi",
     shortTitle: "Minimal",
     description:
-      "Clean, modern and delicate designs for anyone who prefers a subtle mehndi look.",
+      "Clean, modern and delicate designs for anyone who prefers a subtle mehendi look.",
     price: 599,
     unit: "starting from",
     duration: "30–60 min",
@@ -109,7 +109,7 @@ export const services = [
   {
     id: "baby-shower",
     category: "Events",
-    title: "Baby Shower Mehndi",
+    title: "Baby Shower Mehendi",
     shortTitle: "Baby Shower",
     description:
       "Sweet and comfortable designs for baby showers, godh bharai and family celebrations.",
@@ -125,10 +125,10 @@ export const services = [
   {
     id: "party-festival",
     category: "Events",
-    title: "Party & Festival Mehndi",
+    title: "Party & Festival Mehendi",
     shortTitle: "Party",
     description:
-      "Fun, flexible mehndi packages for festivals, birthday parties, college events and celebrations.",
+      "Fun, flexible mehendi packages for festivals, birthday parties, college events and celebrations.",
     price: 999,
     unit: "starting from",
     duration: "1–3 hours",

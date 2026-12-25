@@ -26,7 +26,7 @@ const packages = [
     factor: 1,
     description: "Beautiful traditional designs for your special occasion.",
     features: [
-      "Traditional mehndi designs",
+      "Traditional mehendi designs",
       "Neat and detailed application",
       "Personalized design selection",
     ],
@@ -47,7 +47,7 @@ const packages = [
     id: "royal",
     name: "Royal",
     factor: 2.3,
-    description: "An elaborate mehndi experience for grand celebrations.",
+    description: "An elaborate mehendi experience for grand celebrations.",
     features: [
       "Elaborate bridal-style patterns",
       "Premium design detailing",
@@ -213,7 +213,7 @@ export default function Booking() {
     const nextErrors = {};
 
     if (step === 0 && !form.serviceId) {
-      nextErrors.serviceId = "Please select a mehndi service.";
+      nextErrors.serviceId = "Please select a mehendi service.";
     }
 
     if (step === 1 && !selectedPackage) {
@@ -354,7 +354,7 @@ export default function Booking() {
           </p>
 
           <h1 className="mt-3 font-serif text-3xl text-ink sm:text-4xl">
-            Thank you for choosing MehandiHouse!
+            Thank you for choosing MehendiHouse!
           </h1>
 
           <p className="mt-4 text-sm leading-7 text-muted">
@@ -455,12 +455,12 @@ export default function Booking() {
         </p>
 
         <h1 className="mt-4 font-serif text-4xl sm:text-5xl">
-          Book Your Mehndi Experience
+          Book Your Mehendi Experience
         </h1>
 
         <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-white/70">
           Tell us about your celebration. We’ll help you create a beautiful
-          mehndi experience to remember.
+          mehendi experience to remember.
         </p>
       </section>
 
@@ -503,7 +503,7 @@ export default function Booking() {
                     Step 01
                   </p>
                   <h2 className="mt-2 font-serif text-3xl text-ink">
-                    Choose your mehndi service
+                    Choose your mehendi service
                   </h2>
                   <p className="mt-2 text-sm text-muted">
                     Select the design experience you would like to book.
@@ -1233,7 +1233,7 @@ export default function Booking() {
                   Your selection will appear here.
                 </p>
                 <p className="mt-1 text-xs text-muted">
-                  Start by choosing a mehndi service.
+                  Start by choosing a mehendi service.
                 </p>
               </div>
             )}

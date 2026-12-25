@@ -46,8 +46,8 @@ function createToken(user) {
     process.env.JWT_SECRET,
     {
       expiresIn: process.env.JWT_EXPIRES_IN || "1d",
-      issuer: "mehandihouse-api",
-      audience: "mehandihouse-client",
+      issuer: "mehendihouse-api",
+      audience: "mehendihouse-client",
     },
   );
 }

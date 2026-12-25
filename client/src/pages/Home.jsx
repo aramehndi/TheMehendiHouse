@@ -12,26 +12,26 @@ import { Link } from "react-router-dom";
 
 const services = [
   {
-    title: "Bridal Mehndi",
+    title: "Bridal Mehendi",
     description:
       "Intricate bridal designs created to make your wedding memories unforgettable.",
     image: "/images/services/bridal.jpg",
   },
   {
-    title: "Engagement Mehndi",
+    title: "Engagement Mehendi",
     description:
       "Beautiful and elegant designs for your engagement and special occasions.",
     image: "/images/services/engagement.jpg",
   },
   {
-    title: "Arabic Mehndi",
+    title: "Arabic Mehendi",
     description: "Graceful flowing patterns with beautiful floral details.",
     image: "/images/services/arabic.jpg",
   },
   {
-    title: "Guest Mehndi",
+    title: "Guest Mehendi",
     description:
-      "Lovely mehndi designs for friends, family and wedding guests.",
+      "Lovely mehendi designs for friends, family and wedding guests.",
     image: "/images/services/guest.jpg",
   },
 ];
@@ -42,7 +42,7 @@ const packages = [
     description: "Elegant designs for beautiful celebrations.",
     image: "/images/packages/classic.jpg",
     features: [
-      "Traditional mehndi designs",
+      "Traditional mehendi designs",
       "Front and back hand coverage",
       "Personalized design selection",
     ],
@@ -89,7 +89,7 @@ const benefits = [
   },
   {
     icon: <Leaf size={23} />,
-    title: "Quality mehndi",
+    title: "Quality mehendi",
     description:
       "We focus on quality materials and a comfortable application experience.",
   },
@@ -119,7 +119,7 @@ const testimonials = [
     name: "Wedding Customer",
     location: "Patna",
     review:
-      "The booking experience was smooth, and the mehndi design looked wonderful. Highly recommended.",
+      "The booking experience was smooth, and the mehendi design looked wonderful. Highly recommended.",
     rating: 5,
   },
   {
@@ -148,11 +148,11 @@ export default function Home() {
               <span className="block italic text-[#a16b4d]">
                 a beautiful story
               </span>
-              in mehndi.
+              in mehendi.
             </h1>
 
             <p className="mt-7 max-w-lg text-base leading-8 text-[#76665e]">
-              Celebrate your special moments with timeless mehndi designs. From
+              Celebrate your special moments with timeless mehendi designs. From
               intricate bridal patterns to elegant occasion designs, let us make
               your celebrations more beautiful.
             </p>
@@ -162,7 +162,7 @@ export default function Home() {
                 to="/booking"
                 className="inline-flex items-center gap-3 bg-[#743d31] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#522b23]"
               >
-                Book Your Mehndi
+                Book Your Mehendi
                 <ArrowRight size={17} />
               </Link>
 
@@ -189,7 +189,7 @@ export default function Home() {
           <div className="relative h-[440px] lg:h-full lg:min-h-[650px]">
             <img
               src="/images/hero/bridal-hero.jpg"
-              alt="Beautiful Indian bridal mehndi design"
+              alt="Beautiful Indian bridal mehendi design"
               className="h-full w-full object-cover"
             />
 
@@ -210,7 +210,7 @@ export default function Home() {
       {/* INTRODUCTION */}
       <section className="px-6 py-20 text-center sm:py-24">
         <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a17b59]">
-          Welcome to MehandiHouse
+          Welcome to MehendiHouse
         </p>
 
         <h2 className="mx-auto mt-5 max-w-3xl font-serif text-4xl leading-tight text-[#39251e] sm:text-5xl">
@@ -219,8 +219,8 @@ export default function Home() {
         </h2>
 
         <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-[#786a62]">
-          Mehndi is more than an art. It is a part of our traditions,
-          celebrations and memories. At MehandiHouse, we bring together
+          Mehendi is more than an art. It is a part of our traditions,
+          celebrations and memories. At MehendiHouse, we bring together
           beautiful designs and thoughtful service to make every occasion
           special.
         </p>
@@ -245,7 +245,7 @@ export default function Home() {
               Beautiful designs for every occasion
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#786a62]">
-              Explore our range of mehndi services, thoughtfully created for
+              Explore our range of mehendi services, thoughtfully created for
               your celebrations.
             </p>
           </div>
@@ -306,7 +306,7 @@ export default function Home() {
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#786a62]">
               Choose an experience that matches your celebration and preferred
-              mehndi style.
+              mehendi style.
             </p>
           </div>
 
@@ -329,7 +329,7 @@ export default function Home() {
                 <div className="aspect-[5/3] overflow-hidden">
                   <img
                     src={item.image}
-                    alt={`${item.name} mehndi package`}
+                    alt={`${item.name} mehendi package`}
                     className="h-full w-full object-cover"
                     loading="lazy"
                   />
@@ -386,7 +386,7 @@ export default function Home() {
                 Art worth remembering
               </h2>
               <p className="mt-4 max-w-xl text-sm leading-7 text-[#786a62]">
-                Take a look at beautiful mehndi inspirations for your next
+                Take a look at beautiful mehendi inspirations for your next
                 celebration.
               </p>
             </div>
@@ -411,7 +411,7 @@ export default function Home() {
               >
                 <img
                   src={image}
-                  alt={`Mehndi design inspiration ${index + 1}`}
+                  alt={`Mehendi design inspiration ${index + 1}`}
                   className="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105"
                   loading="lazy"
                 />
@@ -426,10 +426,10 @@ export default function Home() {
         <div className="mx-auto max-w-[1180px]">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a17b59]">
-              The MehandiHouse Experience
+              The MehendiHouse Experience
             </p>
             <h2 className="mt-4 font-serif text-4xl text-[#39251e] sm:text-5xl">
-              Why choose MehandiHouse?
+              Why choose MehendiHouse?
             </h2>
           </div>
 
@@ -508,7 +508,7 @@ export default function Home() {
 
             <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-white/75">
               Tell us about your occasion and let us help you find the perfect
-              mehndi experience.
+              mehendi experience.
             </p>
 
             <Link

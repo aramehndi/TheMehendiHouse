@@ -9,80 +9,80 @@ const money = new Intl.NumberFormat("en-IN", {
 });
 
 const serviceOrder = [
-  "bridal-mehndi",
-  "engagement-mehndi",
-  "arabic-mehndi",
-  "rajasthani-mehndi",
+  "bridal-mehendi",
+  "engagement-mehendi",
+  "arabic-mehendi",
+  "rajasthani-mehendi",
   "wedding-guest",
-  "minimal-mehndi",
+  "minimal-mehendi",
   "baby-shower",
   "party-festival",
 ];
 
 const serviceContent = {
-  "bridal-mehndi": {
+  "bridal-mehendi": {
     eyebrow: "Our signature experience",
-    heading: "Bridal Mehndi",
+    heading: "Bridal Mehendi",
     description:
-      "Your wedding deserves something unforgettable. Discover intricate bridal mehndi designs with beautiful detailing, traditional motifs and personalized elements inspired by your story.",
+      "Your wedding deserves something unforgettable. Discover intricate bridal mehendi designs with beautiful detailing, traditional motifs and personalized elements inspired by your story.",
     imagePosition: "left",
-    button: "Explore Bridal Mehndi",
+    button: "Explore Bridal Mehendi",
   },
-  "engagement-mehndi": {
+  "engagement-mehendi": {
     eyebrow: "Celebrate your beginning",
     heading: "Engagement & Sangeet",
     description:
-      "Make your pre-wedding celebrations even more special with elegant, camera-ready mehndi designs for engagement ceremonies, sangeet nights and other memorable occasions.",
+      "Make your pre-wedding celebrations even more special with elegant, camera-ready mehendi designs for engagement ceremonies, sangeet nights and other memorable occasions.",
     imagePosition: "right",
-    button: "Explore Engagement Mehndi",
+    button: "Explore Engagement Mehendi",
   },
-  "arabic-mehndi": {
+  "arabic-mehendi": {
     eyebrow: "Graceful and contemporary",
-    heading: "Arabic Mehndi",
+    heading: "Arabic Mehendi",
     description:
-      "Beautiful flowing floral trails, bold patterns and elegant negative spaces create a timeless look for those who love modern mehndi styles.",
+      "Beautiful flowing floral trails, bold patterns and elegant negative spaces create a timeless look for those who love modern mehendi styles.",
     imagePosition: "left",
-    button: "Explore Arabic Mehndi",
+    button: "Explore Arabic Mehendi",
   },
-  "rajasthani-mehndi": {
+  "rajasthani-mehendi": {
     eyebrow: "A celebration of tradition",
-    heading: "Rajasthani Mehndi",
+    heading: "Rajasthani Mehendi",
     description:
-      "Discover traditional motifs, peacocks, florals and intricate storytelling patterns inspired by the rich heritage of Indian mehndi art.",
+      "Discover traditional motifs, peacocks, florals and intricate storytelling patterns inspired by the rich heritage of Indian mehendi art.",
     imagePosition: "right",
-    button: "Explore Rajasthani Mehndi",
+    button: "Explore Rajasthani Mehendi",
   },
   "wedding-guest": {
     eyebrow: "For everyone celebrating",
-    heading: "Guest & Party Mehndi",
+    heading: "Guest & Party Mehendi",
     description:
-      "Bring your celebrations together with beautiful and convenient mehndi designs for friends, family, bridesmaids and wedding guests.",
+      "Bring your celebrations together with beautiful and convenient mehendi designs for friends, family, bridesmaids and wedding guests.",
     imagePosition: "left",
-    button: "Explore Guest Mehndi",
+    button: "Explore Guest Mehendi",
   },
-  "minimal-mehndi": {
+  "minimal-mehendi": {
     eyebrow: "Less, but beautiful",
-    heading: "Minimal Mehndi",
+    heading: "Minimal Mehendi",
     description:
-      "Delicate florals, fine lines and graceful patterns for those who prefer a subtle and elegant mehndi look.",
+      "Delicate florals, fine lines and graceful patterns for those who prefer a subtle and elegant mehendi look.",
     imagePosition: "right",
-    button: "Explore Minimal Mehndi",
+    button: "Explore Minimal Mehendi",
   },
   "baby-shower": {
     eyebrow: "A special new beginning",
-    heading: "Baby Shower Mehndi",
+    heading: "Baby Shower Mehendi",
     description:
-      "Celebrate a beautiful new chapter with sweet, thoughtful mehndi designs for baby showers, godh bharai and family gatherings.",
+      "Celebrate a beautiful new chapter with sweet, thoughtful mehendi designs for baby showers, godh bharai and family gatherings.",
     imagePosition: "left",
-    button: "Explore Baby Shower Mehndi",
+    button: "Explore Baby Shower Mehendi",
   },
   "party-festival": {
     eyebrow: "Celebrate every occasion",
-    heading: "Festive & Event Mehndi",
+    heading: "Festive & Event Mehendi",
     description:
-      "From festivals and birthdays to college celebrations and special events, make every gathering more colourful with beautiful mehndi.",
+      "From festivals and birthdays to college celebrations and special events, make every gathering more colourful with beautiful mehendi.",
     imagePosition: "right",
-    button: "Explore Event Mehndi",
+    button: "Explore Event Mehendi",
   },
 };
 
@@ -98,11 +98,11 @@ export default function Services() {
         <div className="mx-auto max-w-3xl">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-[#9b7656]">
             <Sparkles size={15} />
-            Our Mehndi Services
+            Our Mehendi Services
           </div>
 
           <h1 className="mt-6 font-serif text-5xl leading-tight text-[#39251e] sm:text-7xl">
-            Mehndi for every
+            Mehendi for every
             <span className="block italic text-[#a16b4d]">
               moment that matters.
             </span>
@@ -110,7 +110,7 @@ export default function Services() {
 
           <p className="mx-auto mt-7 max-w-2xl text-sm leading-8 text-[#786a62] sm:text-base">
             From the bride's hands to every guest at your celebration, we bring
-            the same love, care and attention to every mehndi design. Discover
+            the same love, care and attention to every mehendi design. Discover
             an experience made for your special moments.
           </p>
 
@@ -118,7 +118,7 @@ export default function Services() {
             to="/booking"
             className="mt-9 inline-flex items-center gap-3 bg-[#743d31] px-8 py-4 text-sm font-semibold text-white transition hover:bg-[#522b23]"
           >
-            Book Your Mehndi
+            Book Your Mehendi
             <ArrowRight size={17} />
           </Link>
         </div>
@@ -154,7 +154,7 @@ export default function Services() {
 
                   <div className="absolute bottom-5 left-5 bg-[#fffdf9]/95 px-5 py-3">
                     <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#95694d]">
-                      MehandiHouse
+                      MehendiHouse
                     </span>
                   </div>
                 </Link>
@@ -217,7 +217,7 @@ export default function Services() {
           </p>
 
           <h2 className="mt-4 font-serif text-4xl leading-tight text-[#39251e] sm:text-5xl">
-            Let's find the perfect mehndi experience.
+            Let's find the perfect mehendi experience.
           </h2>
 
           <p className="mt-5 text-sm leading-7 text-[#786a62]">

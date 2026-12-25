@@ -59,11 +59,11 @@ export default function Auth() {
           </p>
 
           <h1 className="mt-2 text-4xl font-semibold tracking-tight text-[#493126]">
-            MehandiHouse
+            MehendiHouse
           </h1>
 
           <p className="mt-2 text-sm leading-relaxed text-[#8B7769]">
-            Sign in to book beautiful mehndi designs for your special moments.
+            Sign in to book beautiful mehendi designs for your special moments.
           </p>
         </div>
 
@@ -196,7 +196,7 @@ export default function Auth() {
 
         {/* Footer */}
         <p className="mt-7 text-center text-xs leading-relaxed text-[#A18C7C]">
-          By continuing, you agree to MehandiHouse's Terms of Service and
+          By continuing, you agree to MehendiHouse's Terms of Service and
           Privacy Policy.
         </p>
       </div>

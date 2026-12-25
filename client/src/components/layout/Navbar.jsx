@@ -40,7 +40,7 @@ export default function Navbar() {
         {/* LOGO */}
         <Link to="/" className="shrink-0" onClick={() => setOpen(false)}>
           <div className="font-serif text-[27px] font-semibold tracking-tight text-[#60382e]">
-            MehandiHouse<span className="text-[#b18a5f]">.</span>
+            MehendiHouse<span className="text-[#b18a5f]">.</span>
           </div>
           <div className="mt-[-3px] text-[8px] font-medium uppercase tracking-[0.34em] text-[#9b7b64]">
             The art of celebration
@@ -63,9 +63,9 @@ export default function Navbar() {
                   <div className="border border-[#eee2d6] bg-[#fffdf9] p-3 shadow-xl">
                     {[
                       ["All Services", "/services"],
-                      ["Bridal Mehndi", "/services/bridal-mehndi"],
-                      ["Engagement", "/services/engagement-mehndi"],
-                      ["Arabic Mehndi", "/services/arabic-mehndi"],
+                      ["Bridal Mehendi", "/services/bridal-mehendi"],
+                      ["Engagement", "/services/engagement-mehendi"],
+                      ["Arabic Mehendi", "/services/arabic-mehendi"],
                     ].map(([label, to]) => (
                       <Link
                         key={label}

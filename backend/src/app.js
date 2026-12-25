@@ -42,7 +42,7 @@ app.use(
 app.get("/", (_req, res) => {
   res.json({
     success: true,
-    message: "Welcome to the MehandiHouse API",
+    message: "Welcome to the MehendiHouse API",
     health: "/api/health",
   });
 });

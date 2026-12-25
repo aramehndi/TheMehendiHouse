@@ -3,7 +3,7 @@ import { CalendarDays, ChevronLeft, MapPin } from "lucide-react";
 function readDraft() {
   try {
     return JSON.parse(
-      sessionStorage.getItem("mehandihouse_booking_draft") || "null",
+      sessionStorage.getItem("mehendihouse_booking_draft") || "null",
     );
   } catch {
     return null;
@@ -31,7 +31,7 @@ export default function Bookings() {
                 Demo draft
               </span>
               <h2 className="mt-3 text-xl font-bold">
-                {draft.serviceName || draft.service || "Mehandi booking"}
+                {draft.serviceName || draft.service || "Mehendi booking"}
               </h2>
               <p className="mt-1 text-sm text-muted">
                 {draft.reference || "No reference number"}

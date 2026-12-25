@@ -1,4 +1,4 @@
-# MehandiHouse Frontend — Step 4
+# MehendiHouse Frontend — Step 4
 
 Step 4 adds a multi-step frontend booking wizard:
 1. Select service

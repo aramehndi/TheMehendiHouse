@@ -18,8 +18,8 @@ async function authenticate(req, res, next) {
     }
 
     const payload = jwt.verify(token, process.env.JWT_SECRET, {
-      issuer: "mehandihouse-api",
-      audience: "mehandihouse-client",
+      issuer: "mehendihouse-api",
+      audience: "mehendihouse-client",
     });
 
     const user = await User.findById(payload.sub).select(

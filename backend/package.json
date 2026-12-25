@@ -1,8 +1,8 @@
 {
-  "name": "mehandihouse-api",
+  "name": "mehendihouse-api",
   "version": "1.0.0",
   "private": true,
-  "description": "MehandiHouse backend foundation",
+  "description": "MehendiHouse backend foundation",
   "main": "src/server.js",
   "scripts": {
     "dev": "nodemon src/server.js",

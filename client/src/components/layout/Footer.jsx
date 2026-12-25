@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="lg:col-span-2">
           <Link to="/" className="inline-block">
             <h2 className="font-serif text-4xl font-semibold">
-              MehandiHouse<span className="text-[#c49b70]">.</span>
+              MehendiHouse<span className="text-[#c49b70]">.</span>
             </h2>
           </Link>
 
@@ -26,8 +26,8 @@ export default function Footer() {
           </p>
 
           <p className="mt-6 max-w-md text-sm leading-8 text-white/65">
-            Celebrating traditions through beautiful mehndi art. Discover
-            elegant designs and create unforgettable memories with MehandiHouse.
+            Celebrating traditions through beautiful mehendi art. Discover
+            elegant designs and create unforgettable memories with MehendiHouse.
           </p>
 
           <div className="mt-7 flex gap-3">
@@ -108,7 +108,7 @@ export default function Footer() {
       {/* COPYRIGHT */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-6 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
-          <p>© {new Date().getFullYear()} MehandiHouse. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} MehendiHouse. All rights reserved.</p>
 
           <p className="flex items-center gap-2">
             Crafted with{" "}

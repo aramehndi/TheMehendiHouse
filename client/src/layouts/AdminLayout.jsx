@@ -21,7 +21,7 @@ export default function AdminLayout() {
       {/* Sidebar */}
       <aside className="w-full bg-stone-950 text-white md:min-h-screen md:w-64 md:shrink-0">
         <div className="border-b border-white/10 px-6 py-6">
-          <h1 className="text-2xl font-semibold tracking-wide">MehandiHouse</h1>
+          <h1 className="text-2xl font-semibold tracking-wide">MehendiHouse</h1>
           <p className="mt-1 text-xs tracking-widest text-amber-400">
             ADMIN PANEL
           </p>
@@ -79,7 +79,7 @@ export default function AdminLayout() {
               Administration
             </p>
             <h2 className="mt-1 text-lg font-semibold text-stone-800">
-              MehandiHouse Management
+              MehendiHouse Management
             </h2>
           </div>
 

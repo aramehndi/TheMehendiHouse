@@ -132,7 +132,7 @@ export default function AdminDashboard() {
           <div>
             <h2 className="font-semibold text-stone-900">Recent Bookings</h2>
             <p className="mt-1 text-xs text-stone-500">
-              Latest bookings received by MehandiHouse
+              Latest bookings received by MehendiHouse
             </p>
           </div>
 
@@ -171,7 +171,7 @@ export default function AdminDashboard() {
                       {booking.customerName || "Customer"}
                     </td>
                     <td className="px-5 py-4 text-stone-700">
-                      {booking.serviceName || booking.serviceId || "Mehndi"}
+                      {booking.serviceName || booking.serviceId || "Mehendi"}
                     </td>
                     <td className="px-5 py-4 text-stone-600">
                       {booking.date

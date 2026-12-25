@@ -26,7 +26,7 @@ const packages = [
     features: [
       "Traditional design selection",
       "Personalized design discussion",
-      "Quality mehndi application",
+      "Quality mehendi application",
     ],
   },
   {
@@ -46,7 +46,7 @@ const packages = [
     id: "royal",
     name: "Royal",
     multiplier: 2.3,
-    description: "An elaborate mehndi experience for special occasions.",
+    description: "An elaborate mehendi experience for special occasions.",
     features: [
       "Premium design selection",
       "Personalized design consultation",
@@ -66,7 +66,7 @@ const benefits = [
     icon: <Leaf size={23} />,
     title: "Quality materials",
     description:
-      "A comfortable application experience using quality mehndi materials.",
+      "A comfortable application experience using quality mehendi materials.",
   },
   {
     icon: <Heart size={23} />,
@@ -136,7 +136,7 @@ export default function ServiceDetails() {
             </div>
 
             <div className="absolute -bottom-5 right-5 bg-[#fffdf9] px-6 py-5 shadow-xl sm:right-8">
-              <p className="font-serif text-xl text-[#60382e]">MehandiHouse</p>
+              <p className="font-serif text-xl text-[#60382e]">MehendiHouse</p>
               <p className="mt-1 text-[9px] uppercase tracking-[0.25em] text-[#a17b59]">
                 The art of celebration
               </p>
@@ -225,7 +225,7 @@ export default function ServiceDetails() {
           </h2>
 
           <p className="mt-6 text-sm leading-8 text-[#786a62] sm:text-base">
-            At MehandiHouse, we believe every occasion deserves beautiful mehndi
+            At MehendiHouse, we believe every occasion deserves beautiful mehendi
             art. Choose your preferred design, share your inspiration and let us
             help you create something memorable.
           </p>
@@ -270,7 +270,7 @@ export default function ServiceDetails() {
                   )}
 
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#a17b59]">
-                    MehandiHouse
+                    MehendiHouse
                   </p>
 
                   <h3 className="mt-5 font-serif text-3xl text-[#493127]">
@@ -333,7 +333,7 @@ export default function ServiceDetails() {
         <div className="mx-auto max-w-[1180px]">
           <div className="text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#a17b59]">
-              The MehandiHouse Difference
+              The MehendiHouse Difference
             </p>
 
             <h2 className="mt-5 font-serif text-4xl text-[#39251e] sm:text-5xl">
@@ -430,7 +430,7 @@ export default function ServiceDetails() {
           </h2>
 
           <p className="mt-5 text-sm leading-7 text-white/75">
-            Choose your preferred service and book your date with MehandiHouse.
+            Choose your preferred service and book your date with MehendiHouse.
           </p>
 
           <Link

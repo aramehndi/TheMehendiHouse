@@ -1,7 +1,7 @@
 const API_URL =
-  import.meta.env.VITE_API_URL || "https://mehandihouse-api.onrender.com";
+  import.meta.env.VITE_API_URL || "https://mehendihouse-api.onrender.com";
 
-const TOKEN_KEY = "mehandihouse_access_token";
+const TOKEN_KEY = "mehendihouse_access_token";
 
 export function getToken() {
   return localStorage.getItem(TOKEN_KEY);

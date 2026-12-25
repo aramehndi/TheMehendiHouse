@@ -1,4 +1,4 @@
-# MehandiHouse Backend — Step 6
+# MehendiHouse Backend — Step 6
 
 ## Requirements
 - Node.js 20+

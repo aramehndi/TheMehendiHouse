@@ -33,7 +33,7 @@ const prettyDate = (value) => {
 function getDraft() {
   try {
     return JSON.parse(
-      sessionStorage.getItem("mehandihouse_booking_draft") || "null",
+      sessionStorage.getItem("mehendihouse_booking_draft") || "null",
     );
   } catch {
     return null;
@@ -287,7 +287,7 @@ export default function Dashboard() {
                 <StatusBadge status={latestBooking.status} />
 
                 <h3 className="mt-3 text-lg font-bold">
-                  {latestBooking.serviceName || "Mehandi booking"}
+                  {latestBooking.serviceName || "Mehendi booking"}
                 </h3>
 
                 <p className="mt-1 text-sm text-muted">
@@ -318,7 +318,7 @@ export default function Dashboard() {
 
             <p className="mt-4 text-xs leading-5 text-muted">
               This booking is saved on the server. Availability and final
-              confirmation are handled by the MehandiHouse team.
+              confirmation are handled by the MehendiHouse team.
             </p>
           </div>
         ) : draft ? (
@@ -328,7 +328,7 @@ export default function Dashboard() {
             </span>
 
             <h3 className="mt-3 text-lg font-bold">
-              {draft.serviceName || draft.service || "Mehandi booking"}
+              {draft.serviceName || draft.service || "Mehendi booking"}
             </h3>
 
             <p className="mt-1 text-sm text-muted">

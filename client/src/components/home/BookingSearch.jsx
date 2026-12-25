@@ -11,10 +11,10 @@ export default function BookingSearch() {
               Service
             </span>
             <select className="w-full bg-transparent text-sm font-semibold outline-none">
-              <option>Bridal Mehndi</option>
-              <option>Engagement Mehndi</option>
-              <option>Guest Mehndi</option>
-              <option>Arabic Mehndi</option>
+              <option>Bridal Mehendi</option>
+              <option>Engagement Mehendi</option>
+              <option>Guest Mehendi</option>
+              <option>Arabic Mehendi</option>
             </select>
           </span>
         </label>

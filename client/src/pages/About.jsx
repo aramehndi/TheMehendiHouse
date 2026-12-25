@@ -1,8 +1,8 @@
 export default function About() {
   return (
     <Page
-      title="About MehandiHouse"
-      text="A modern platform for discovering and booking mehndi artists."
+      title="About MehendiHouse"
+      text="A modern platform for discovering and booking mehendi artists."
     />
   );
 }

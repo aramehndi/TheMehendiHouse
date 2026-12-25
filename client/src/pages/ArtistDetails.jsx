@@ -245,7 +245,7 @@ export default function ArtistDetails() {
                 Ready to book {artist.name}?
               </h3>
               <p className="mt-3 text-sm leading-7 text-white/65">
-                Select your mehndi service, date, location and package. The
+                Select your mehendi service, date, location and package. The
                 booking wizard will calculate the final price before payment.
               </p>
               <Link
