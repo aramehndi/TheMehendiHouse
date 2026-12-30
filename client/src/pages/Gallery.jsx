@@ -83,18 +83,18 @@ export default function Gallery() {
             {activeCategory === "All" ? "gallery images" : `${activeCategory} images`}
           </p>
 
-          <div className="mt-9 columns-1 gap-5 sm:columns-2 lg:columns-3 xl:columns-4">
+          <div className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredGallery.map((item, index) => (
               <article
                 key={item.id}
-                className="mb-5 break-inside-avoid"
+                className="min-w-0"
               >
                 <figure className="group relative overflow-hidden rounded-2xl border border-gold/15 bg-beige shadow-[0_14px_40px_rgba(57,16,25,0.09)]">
                   <button
                     type="button"
                     onClick={(event) => openLightbox(index, event)}
                     aria-label={`View ${item.title} full screen`}
-                    className="relative block w-full overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                    className="relative block aspect-[4/5] w-full overflow-hidden text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                   >
                     <img
                       src={item.src}
@@ -102,7 +102,7 @@ export default function Gallery() {
                       width={item.width}
                       height={item.height}
                       sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 33vw, 25vw"
-                      className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.04]"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                       loading="lazy"
                       decoding="async"
                     />

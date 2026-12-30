@@ -166,7 +166,7 @@ export default function Home() {
             />
             <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-beige shadow-[0_28px_70px_rgba(38,16,22,0.28)] sm:rounded-[2rem]">
               <img
-                src="/images/hero/bridal-mehndi.jpg"
+                src="/images/hero/hero-sec.jpeg"
                 alt="Bride's hands adorned with intricate traditional mehendi and wedding bangles"
                 className="h-full w-full object-cover object-center"
                 width="1600"
@@ -178,26 +178,6 @@ export default function Home() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-burgundy-900/35 via-transparent to-transparent"
               />
-              <figcaption className="absolute bottom-3 right-3 rounded-lg border border-white/20 bg-burgundy-900/85 px-3 py-2 text-[9px] font-medium tracking-wide text-ivory backdrop-blur sm:bottom-4 sm:right-4 sm:text-[10px]">
-                Photo{" "}
-                <a
-                  href="https://commons.wikimedia.org/wiki/File:Bridal_Mehndi.JPG"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline decoration-gold/70 underline-offset-2 hover:text-gold-light"
-                >
-                  Iramuthusamy
-                </a>{" "}
-                ·{" "}
-                <a
-                  href="https://creativecommons.org/licenses/by-sa/3.0/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline decoration-gold/70 underline-offset-2 hover:text-gold-light"
-                >
-                  CC BY-SA 3.0
-                </a>
-              </figcaption>
             </div>
           </figure>
         </div>
@@ -213,34 +193,14 @@ export default function Home() {
             />
             <div className="relative aspect-[5/4] overflow-hidden rounded-[1.25rem] bg-beige shadow-[0_24px_60px_rgba(57,16,25,0.13)]">
               <img
-                src="/images/home/bridal-mehndi-05.jpg"
+                src="/images/gallery/gallery1.jpeg"
                 alt="Intricate mehendi on a bride's hands with traditional wedding bangles"
                 className="h-full w-full object-cover object-center"
-                width="1600"
-                height="1063"
+                width="843"
+                height="1264"
                 loading="lazy"
                 decoding="async"
               />
-              <figcaption className="absolute bottom-3 right-3 rounded-md bg-burgundy-900/85 px-3 py-2 text-[9px] text-ivory backdrop-blur sm:text-[10px]">
-                Photo{" "}
-                <a
-                  href="https://commons.wikimedia.org/wiki/File:Bridal_mehndi_(henna)_is_a_central_wedding_tradition_05.jpg"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline decoration-gold/70 underline-offset-2 hover:text-gold-light"
-                >
-                  Goutam1962
-                </a>{" "}
-                ·{" "}
-                <a
-                  href="https://creativecommons.org/licenses/by-sa/4.0/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="underline decoration-gold/70 underline-offset-2 hover:text-gold-light"
-                >
-                  CC BY-SA 4.0
-                </a>
-              </figcaption>
             </div>
           </figure>
 

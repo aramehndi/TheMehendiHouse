@@ -68,7 +68,7 @@ export default function Contact() {
             />
             <div className="relative aspect-[5/4] overflow-hidden rounded-[1.5rem] bg-beige shadow-[0_28px_70px_rgba(38,16,22,0.18)]">
               <img
-                src="/images/hero/bridal-mehndi.jpg"
+                src="/images/hero/hero-sec.jpeg"
                 alt="Bride's hands adorned with detailed traditional mehendi"
                 width="1600"
                 height="1063"
@@ -80,26 +80,6 @@ export default function Contact() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-burgundy-900/55 via-transparent to-transparent"
               />
-              <figcaption className="absolute bottom-3 right-3 max-w-[calc(100%-1.5rem)] rounded-lg border border-white/20 bg-burgundy-900/90 px-3 py-2 text-[10px] text-ivory backdrop-blur sm:bottom-4 sm:right-4">
-                Photo{" "}
-                <a
-                  href="https://commons.wikimedia.org/wiki/File:Bridal_Mehndi.JPG"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-gold/70 underline-offset-2 hover:text-gold-light"
-                >
-                  Iramuthusamy
-                </a>{" "}
-                ·{" "}
-                <a
-                  href="https://creativecommons.org/licenses/by-sa/3.0/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-gold/70 underline-offset-2 hover:text-gold-light"
-                >
-                  CC BY-SA 3.0
-                </a>
-              </figcaption>
             </div>
           </figure>
         </div>

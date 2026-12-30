@@ -1,9 +1,24 @@
 import { galleryItems } from "./gallery";
 
 const serviceArtwork = {
-  bridal: galleryItems.find((item) => item.id === "bridal-mehndi-story"),
-  engagement: galleryItems.find((item) => item.id === "engagement-henna-moment"),
-  guest: galleryItems.find((item) => item.id === "mehndi-in-the-making"),
+  bridal: {
+    src: "/images/home/bridal-mehendi.jpeg",
+    width: 747,
+    height: 1012,
+    alt: "Bridal mehendi design",
+  },
+  engagement: {
+    src: "/images/home/engagement-mehendi.jpeg",
+    width: 916,
+    height: 864,
+    alt: "Engagement mehendi design",
+  },
+  guest: {
+    src: "/images/home/wedding-guest-mehendi.jpeg",
+    width: 904,
+    height: 864,
+    alt: "Wedding guest mehendi design",
+  },
   festival: galleryItems.find((item) => item.id === "arabic-floral-trail"),
   rajasthani: galleryItems.find((item) => item.id === "rajasthani-storytelling"),
   minimal: galleryItems.find((item) => item.id === "minimal-henna-detail"),
