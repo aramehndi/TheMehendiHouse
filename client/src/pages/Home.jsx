@@ -321,7 +321,7 @@ export default function Home() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="eyebrow eyebrow-gold">Our Packages</p>
             <h2 className="section-heading section-heading-center">
-              A package for your guest.
+              A package for bridal mehendi.
             </h2>
             <p className="section-copy mx-auto mt-4">
               Choose the level of detailing that feels right for your

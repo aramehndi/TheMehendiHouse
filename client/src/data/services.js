@@ -65,7 +65,7 @@ export const services = [
     shortTitle: "Bridal",
     description:
       "Intricate, personalised mehendi designed around your wedding story, outfit and preferred style.",
-    price: 2999,
+    price: 2699,
     unit: "starting from",
     duration: "3–5 hours",
     popular: true,
@@ -81,7 +81,7 @@ export const services = [
     shortTitle: "Engagement",
     description:
       "Elegant designs for engagement ceremonies, ring ceremonies and intimate celebrations.",
-    price: 1999,
+    price: 14999,
     unit: "starting from",
     duration: "2–3 hours",
     popular: false,
@@ -97,7 +97,7 @@ export const services = [
     shortTitle: "Guest Mehendi",
     description:
       "Quick and beautiful designs for bridesmaids, family members and wedding guests.",
-    price: 799,
+    price: 349,
     unit: "starting from",
     duration: "30–60 min",
     popular: true,
@@ -113,7 +113,7 @@ export const services = [
     shortTitle: "Festival",
     description:
       "Festive mehendi designs for celebrations, family gatherings and special occasions.",
-    price: 999,
+    price: 299,
     unit: "starting from",
     duration: "1–3 hours",
     popular: false,
@@ -129,7 +129,7 @@ export const services = [
     shortTitle: "Rajasthani",
     description:
       "Traditional detailing, peacocks, florals and storytelling motifs inspired by classic Rajasthani art.",
-    price: 2499,
+    price: 599,
     unit: "starting from",
     duration: "3–4 hours",
     popular: false,
@@ -145,7 +145,7 @@ export const services = [
     shortTitle: "Minimal",
     description:
       "Clean, modern and delicate designs for anyone who prefers a subtle mehendi look.",
-    price: 599,
+    price: 149,
     unit: "starting from",
     duration: "30–60 min",
     popular: false,
@@ -161,7 +161,7 @@ export const services = [
     shortTitle: "Baby Shower",
     description:
       "Sweet and comfortable designs for baby showers, godh bharai and family celebrations.",
-    price: 1499,
+    price: 1299,
     unit: "starting from",
     duration: "1–2 hours",
     popular: false,
@@ -173,11 +173,11 @@ export const services = [
   {
     id: "party-festival",
     category: "Events",
-    title: "Party & Festival Mehendi",
-    shortTitle: "Party",
+    title: "Party & Custom Mehendi",
+    shortTitle: "Custom Party",
     description:
-      "Fun, flexible mehendi packages for festivals, birthday parties, college events and celebrations.",
-    price: 999,
+      "Fun, flexible custom mehendi for festivals, birthday parties, college events and celebrations.",
+    price: 499,
     unit: "starting from",
     duration: "1–3 hours",
     popular: true,
