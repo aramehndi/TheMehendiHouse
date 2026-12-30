@@ -89,7 +89,7 @@ const faqItems = [
 const customerReviews = [
   {
     name: "Ananya Sharma",
-    location: "Patna",
+    location: "Buxar",
     review:
       "The bridal mehendi was intricate, elegant and exactly how I had imagined it. The artist was calm, professional and paid attention to every small detail.",
   },
@@ -107,7 +107,7 @@ const customerReviews = [
   },
   {
     name: "Neha Kumari",
-    location: "Patna",
+    location: "Jagdishpur",
     review:
       "I chose a minimal design for Karwa Chauth and it was fresh, neat and modern. It was also completed much quicker than I expected.",
   },
@@ -131,7 +131,7 @@ const customerReviews = [
   },
   {
     name: "Aarohi Raj",
-    location: "Patna",
+    location: "Bihta",
     review:
       "I booked mehendi for a birthday gathering. The designs were simple, pretty and consistent for every guest. Everyone was happy with the result.",
   },
@@ -143,7 +143,7 @@ const customerReviews = [
   },
   {
     name: "Ishita Pandey",
-    location: "Patna",
+    location: "Phulwari",
     review:
       "The team handled my sister's engagement booking very well. The designs looked graceful and the artist kept checking that we were comfortable.",
   },
@@ -543,19 +543,19 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="mt-12 grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <div className="mt-8 grid grid-cols-2 items-stretch gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
             {benefits.map((benefit) => (
               <article
                 key={benefit.title}
-                className="card-luxury flex h-full flex-col items-center px-6 py-8 text-center"
+                className="card-luxury flex h-full flex-col items-center px-3 py-4 text-center sm:px-4 sm:py-6 lg:px-6 lg:py-8"
               >
-                <div className="grid size-14 shrink-0 place-items-center rounded-full border border-gold/35 bg-cream text-burgundy-700">
+                <div className="grid size-10 shrink-0 place-items-center rounded-full border border-gold/35 bg-cream text-burgundy-700 sm:size-12 lg:size-14">
                   {benefit.icon}
                 </div>
-                <h3 className="mt-5 min-h-14 font-serif text-xl font-semibold leading-tight text-burgundy-900">
+                <h3 className="mt-3 min-h-10 font-serif text-base font-semibold leading-tight text-burgundy-900 sm:mt-4 sm:min-h-14 sm:text-lg lg:text-xl">
                   {benefit.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-muted">
+                <p className="mt-2 text-[11px] leading-5 text-muted sm:text-sm sm:leading-6">
                   {benefit.description}
                 </p>
               </article>
