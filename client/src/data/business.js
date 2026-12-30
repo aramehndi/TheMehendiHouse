@@ -6,7 +6,7 @@ export const businessInfo = {
   tagline: "The art of celebration",
   description:
     "Celebrating traditions through beautiful mehendi art. Discover elegant designs and create unforgettable memories with MehendiHouse.",
-  address: "Arra, Bihar, India",
+  address: "Arrah, Bihar, India",
   phone: phoneNumber,
   phoneHref: `tel:${phoneNumber.replace(/\s/g, "")}`,
   whatsappHref: `https://wa.me/${whatsappNumber}`,
