@@ -583,28 +583,28 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-4">
             {customerReviews.map((customer) => (
               <article
                 key={customer.name}
-                className="card-luxury flex h-full flex-col p-4 sm:p-5"
+                className="card-luxury flex h-full flex-col p-3 sm:p-4 lg:p-5"
               >
-                <div className="flex items-center justify-between gap-3">
-                  <div className="grid size-10 shrink-0 place-items-center rounded-full bg-burgundy-800 font-serif text-lg font-semibold text-ivory">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="grid size-8 shrink-0 place-items-center rounded-full bg-burgundy-800 font-serif text-base font-semibold text-ivory sm:size-9">
                     {customer.name.charAt(0)}
                   </div>
                   <p
                     aria-label="5 out of 5 stars"
-                    className="text-sm tracking-[0.08em] text-gold-dark"
+                    className="text-xs tracking-[0.06em] text-gold-dark sm:text-sm"
                   >
                     ★★★★★
                   </p>
                 </div>
-                <blockquote className="mt-4 flex-1 text-xs leading-6 text-muted sm:text-sm">
+                <blockquote className="mt-3 flex-1 text-xs leading-5 text-muted sm:mt-4 sm:text-sm sm:leading-6">
                   “{customer.review}”
                 </blockquote>
-                <div className="mt-4 border-t border-beige/80 pt-4">
-                  <p className="font-serif text-lg font-semibold text-burgundy-900">
+                <div className="mt-3 border-t border-beige/80 pt-3 sm:mt-4 sm:pt-4">
+                  <p className="font-serif text-base font-semibold text-burgundy-900 sm:text-lg">
                     {customer.name}
                   </p>
                   <p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-gold-dark">
