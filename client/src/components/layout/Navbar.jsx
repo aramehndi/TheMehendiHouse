@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
   ChevronDown,
-  Flower2,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -89,8 +88,14 @@ export default function Navbar() {
           aria-label="The Mehendi House home"
           onClick={() => setOpen(false)}
         >
-          <span className="grid size-10 place-items-center rounded-full border border-gold/45 bg-cream text-burgundy-700 transition duration-300 group-hover:border-gold group-hover:bg-sand">
-            <Flower2 size={21} strokeWidth={1.5} />
+          <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-gold/45 bg-cream px-1 transition duration-300 group-hover:border-gold group-hover:bg-sand">
+            <img
+              src="/images/favicon.png"
+              alt=""
+              width="1128"
+              height="592"
+              className="h-full w-full object-contain"
+            />
           </span>
           <span className="leading-none">
             <span className="block font-serif text-[19px] font-semibold tracking-[-0.035em] text-burgundy-800 sm:text-[22px]">

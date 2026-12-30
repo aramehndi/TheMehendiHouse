@@ -70,6 +70,8 @@ export default function ServiceDetails() {
   }
 
   const related = services.filter((item) => item.id !== service.id).slice(0, 3);
+  const showPackages =
+    service.id === "bridal-mehendi" || service.id === "wedding-guest";
 
   return (
     <div className="bg-ivory">
@@ -180,84 +182,91 @@ export default function ServiceDetails() {
         </div>
       </section>
 
-      <section className="section section-ivory">
-        <div className="container-wide">
-          <header className="mx-auto max-w-3xl text-center">
-            <p className="eyebrow eyebrow-gold">Our packages</p>
-            <h2 className="section-heading section-heading-center">
-              Choose your experience.
-            </h2>
-            <p className="section-copy mx-auto mt-4">
-              Explore package options and select the experience that suits your
-              celebration.
-            </p>
-          </header>
+      {showPackages && (
+        <section className="section section-ivory">
+          <div className="container-wide">
+            <header className="mx-auto max-w-3xl text-center">
+              <p className="eyebrow eyebrow-gold">Our packages</p>
+              <h2 className="section-heading section-heading-center">
+                Choose your experience.
+              </h2>
+              <p className="section-copy mx-auto mt-4">
+                Explore package options and select the experience that suits
+                your celebration.
+              </p>
+            </header>
 
-          <div className="mt-10 grid items-stretch gap-5 md:grid-cols-3">
-            {packages.map((item) => {
-              const price = Math.round(service.price * item.factor);
+            <div className="mt-10 grid items-stretch gap-5 md:grid-cols-3">
+              {packages.map((item) => {
+                const price = item.startingPrice;
 
-              return (
-                <article
-                  key={item.id}
-                  className={`card-luxury relative flex h-full flex-col p-6 sm:p-7 ${
-                    item.popular ? "border-gold/70 ring-1 ring-gold/40" : ""
-                  }`}
-                >
-                  {item.popular && (
-                    <span className="absolute right-4 top-4 rounded-full bg-burgundy-800 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-ivory">
-                      Popular choice
-                    </span>
-                  )}
-                  <h3 className="font-serif text-3xl font-semibold text-burgundy-900">
-                    {item.name}
-                  </h3>
-                  <p className="mt-3 min-h-12 max-w-sm text-sm leading-6 text-muted">
-                    {item.description}
-                  </p>
-                  <div className="mt-6 border-y border-beige/80 py-5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted">
-                      Starting from
-                    </p>
-                    <p className="mt-1 font-serif text-3xl font-semibold text-burgundy-800">
-                      {money.format(price)}
-                    </p>
-                  </div>
-                  <ul className="mt-6 flex-1 space-y-3">
-                    {item.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-3 text-sm leading-5 text-ink"
-                      >
-                        <Check
-                          size={17}
-                          className="mt-0.5 shrink-0 text-gold-dark"
-                        />
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
-                  <Link
-                    to={`/booking?service=${service.id}&package=${item.id}`}
-                    className={`btn mt-7 w-full ${
-                      item.popular ? "btn-primary" : "btn-outline"
+                return (
+                  <article
+                    key={item.id}
+                    className={`card-luxury relative flex h-full flex-col p-6 sm:p-7 ${
+                      item.popular ? "border-gold/70 ring-1 ring-gold/40" : ""
                     }`}
                   >
-                    Choose {item.name}
-                    <ArrowRight size={16} />
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
+                    {item.popular && (
+                      <span className="absolute right-4 top-4 rounded-full bg-burgundy-800 px-3 py-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-ivory">
+                        Popular choice
+                      </span>
+                    )}
+                    <h3 className="font-serif text-3xl font-bold text-burgundy-900">
+                      {item.name}
+                    </h3>
+                    <p className="mt-3 min-h-12 max-w-sm text-sm font-medium leading-6 text-muted">
+                      {item.description}
+                    </p>
+                    <div className="mt-6 border-y border-beige/80 py-5">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.15em] text-muted">
+                        Starting from
+                      </p>
+                      <p className="mt-1 font-serif text-3xl font-bold text-burgundy-800">
+                        {money.format(price)}
+                      </p>
+                    </div>
+                    <div className="mt-5 grid grid-cols-2 gap-3 rounded-xl bg-cream p-4 text-xs font-semibold text-ink">
+                      <p><span className="font-bold">Time:</span> {item.time}</p>
+                      <p><span className="font-bold">Team:</span> {item.team}</p>
+                      <p className="col-span-2"><span className="font-bold">Booking:</span> {item.bookingAdvance}</p>
+                    </div>
+                    <ul className="mt-6 flex-1 space-y-3">
+                      {item.features.map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-3 text-sm font-semibold leading-5 text-ink"
+                        >
+                          <Check
+                            size={17}
+                            className="mt-0.5 shrink-0 text-gold-dark"
+                          />
+                          {feature}
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      to={`/booking?service=${service.id}&package=${item.id}`}
+                      className={`btn mt-7 w-full ${
+                        item.popular ? "btn-primary" : "btn-outline"
+                      }`}
+                    >
+                      Choose {item.name}
+                      <ArrowRight size={16} />
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
 
-          <p className="mx-auto mt-7 max-w-2xl text-center text-xs leading-6 text-muted">
-            Package prices shown are indicative calculations based on the
-            service starting price. Confirm final package pricing and
-            inclusions before accepting bookings.
-          </p>
-        </div>
-      </section>
+            <p className="mx-auto mt-7 max-w-2xl text-center text-xs leading-6 text-muted">
+              Package prices shown are indicative calculations based on the
+              service starting price. Confirm final package pricing and
+              inclusions before accepting bookings.
+            </p>
+          </div>
+        </section>
+      )}
 
       <section className="section section-cream">
         <div className="container-wide">

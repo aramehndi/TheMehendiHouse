@@ -137,7 +137,7 @@ export default function Booking() {
 
   const basePrice =
     selectedService && selectedPackage
-      ? Math.round(selectedService.price * selectedPackage.factor)
+      ? selectedPackage.startingPrice
       : 0;
 
   const extrasPrice = Math.max(0, guestCount - 1) * 250;
@@ -571,7 +571,7 @@ export default function Booking() {
                 <div className="mt-8 space-y-4">
                   {packages.map((item) => {
                     const price = selectedService
-                      ? Math.round(selectedService.price * item.factor)
+                      ? item.startingPrice
                       : 0;
 
                     return (
@@ -594,16 +594,19 @@ export default function Booking() {
 
                         <div className="flex items-start justify-between gap-4">
                           <div>
-                            <h3 className="font-serif text-2xl text-burgundy-900">
+                            <h3 className="font-serif text-2xl font-bold text-burgundy-900">
                               {item.name}
                             </h3>
-                            <p className="mt-2 max-w-md text-sm leading-6 text-muted">
+                            <p className="mt-2 max-w-md text-sm font-medium leading-6 text-muted">
                               {item.description}
+                            </p>
+                            <p className="mt-3 text-xs font-semibold text-muted">
+                              Time: {item.time} · Team: {item.team} · Booking: {item.bookingAdvance}
                             </p>
                           </div>
 
                           <div className="text-right">
-                            <p className="font-serif text-xl font-semibold text-burgundy-800">
+                            <p className="font-serif text-xl font-bold text-burgundy-800">
                               {formatPrice(price)}
                             </p>
                             <p className="mt-1 text-[9px] font-semibold uppercase tracking-[0.12em] text-muted">

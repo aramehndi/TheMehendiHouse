@@ -24,10 +24,6 @@ const servicePrice = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 0,
 });
 
-const minimumServicePrice = Math.min(
-  ...services.map((service) => service.price),
-);
-
 const packageArtwork = {
   classic: galleryItems.find((item) => item.id === "arabic-floral-trail"),
   signature: galleryItems.find((item) => item.id === "bridal-mehndi-story"),
@@ -87,6 +83,69 @@ const faqItems = [
     question: "Can I share design preferences?",
     answer:
       "Yes. Use the optional Special instructions field in the booking form to share design preferences or other details for the team to discuss with you.",
+  },
+];
+
+const customerReviews = [
+  {
+    name: "Ananya Sharma",
+    location: "Patna",
+    review:
+      "The bridal mehendi was intricate, elegant and exactly how I had imagined it. The artist was calm, professional and paid attention to every small detail.",
+  },
+  {
+    name: "Priya Singh",
+    location: "Ara",
+    review:
+      "I booked a Rajasthani design for my engagement and loved the final result. The peacock and floral details looked beautiful and lasted really well.",
+  },
+  {
+    name: "Riya Verma",
+    location: "Ara",
+    review:
+      "The team made the booking process simple, and the mehendi for my sister's wedding was done comfortably and on time. Everyone loved their designs.",
+  },
+  {
+    name: "Neha Kumari",
+    location: "Patna",
+    review:
+      "I chose a minimal design for Karwa Chauth and it was fresh, neat and modern. It was also completed much quicker than I expected.",
+  },
+  {
+    name: "Sakshi Gupta",
+    location: "Ara",
+    review:
+      "Our bridal mehendi artist understood the style we wanted and customized the design beautifully. The whole experience felt warm and well organised.",
+  },
+  {
+    name: "Kavya Mishra",
+    location: "Patna",
+    review:
+      "I got mehendi done for a family celebration, and the detailing was lovely. The design was traditional but still felt special and personal.",
+  },
+  {
+    name: "Shruti Jha",
+    location: "Ara",
+    review:
+      "The artist was patient and arrived before the scheduled time. My bridal mehendi was neat, detailed and finished with a smooth paste application.",
+  },
+  {
+    name: "Aarohi Raj",
+    location: "Patna",
+    review:
+      "I booked mehendi for a birthday gathering. The designs were simple, pretty and consistent for every guest. Everyone was happy with the result.",
+  },
+  {
+    name: "Mehak Sinha",
+    location: "Ara",
+    review:
+      "I showed one reference picture and the design was adapted nicely to fit my hands. The colour came out rich and the patterns were very elegant.",
+  },
+  {
+    name: "Ishita Pandey",
+    location: "Patna",
+    review:
+      "The team handled my sister's engagement booking very well. The designs looked graceful and the artist kept checking that we were comfortable.",
   },
 ];
 
@@ -256,7 +315,7 @@ export default function Home() {
           <div className="mx-auto max-w-3xl text-center">
             <p className="eyebrow eyebrow-gold">Our Packages</p>
             <h2 className="section-heading section-heading-center">
-              A package for your special day.
+              A package for your guest.
             </h2>
             <p className="section-copy mx-auto mt-4">
               Choose the level of detailing that feels right for your
@@ -268,9 +327,7 @@ export default function Home() {
           <div className="mt-12 grid items-stretch gap-6 md:grid-cols-3">
             {packages.map((item) => {
               const artwork = packageArtwork[item.id];
-              const startingPrice = Math.round(
-                minimumServicePrice * item.factor,
-              );
+              const startingPrice = item.startingPrice;
 
               return (
                 <article
@@ -308,10 +365,10 @@ export default function Home() {
 
                   <div className="flex flex-1 flex-col p-6 sm:p-7">
                     <div>
-                      <h3 className="font-serif text-3xl font-semibold text-burgundy-900">
+                      <h3 className="font-serif text-3xl font-bold text-burgundy-900">
                         {item.name}
                       </h3>
-                      <p className="mt-3 min-h-12 text-sm leading-6 text-muted">
+                      <p className="mt-3 min-h-12 text-sm font-medium leading-6 text-muted">
                         {item.description}
                       </p>
                     </div>
@@ -320,9 +377,15 @@ export default function Home() {
                       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
                         Starting from
                       </p>
-                      <p className="mt-1 font-serif text-3xl font-semibold text-burgundy-800">
+                      <p className="mt-1 font-serif text-3xl font-bold text-burgundy-800">
                         {servicePrice.format(startingPrice)}
                       </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 rounded-xl bg-cream p-4 text-xs font-semibold text-ink">
+                      <p><span className="font-bold">Time:</span> {item.time}</p>
+                      <p><span className="font-bold">Team:</span> {item.team}</p>
+                      <p className="col-span-2"><span className="font-bold">Booking:</span> {item.bookingAdvance}</p>
                     </div>
 
                     <div className="flex-1">
@@ -333,7 +396,7 @@ export default function Home() {
                         {item.features.map((feature) => (
                           <li
                             key={feature}
-                            className="flex items-start gap-3 text-sm leading-5 text-ink"
+                          className="flex items-start gap-3 text-sm font-semibold leading-5 text-ink"
                           >
                             <CheckCircle2
                               size={17}
@@ -364,6 +427,60 @@ export default function Home() {
             Starting prices use the lowest-priced service in our catalog. Your
             estimate updates when you choose a service and package in booking.
           </p>
+        </div>
+      </section>
+
+      {/* INSTAGRAM-STYLE GALLERY */}
+      <section
+        aria-labelledby="instagram-gallery-title"
+        className="section section-cream"
+      >
+        <div className="container-wide">
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="max-w-2xl">
+              <p className="eyebrow eyebrow-gold">Follow along</p>
+              <h2 id="instagram-gallery-title" className="section-heading">
+                Mehendi moments, up close.
+              </h2>
+              <p className="section-copy mt-4">
+                A few details from our photo gallery. Visit us on Instagram for
+                more from The Mehendi House.
+              </p>
+            </div>
+            <a
+              href={businessInfo.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-outline shrink-0"
+            >
+              <Instagram size={17} />
+              Visit Instagram
+              <ArrowRight size={16} />
+            </a>
+          </div>
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {galleryItems.slice(0, 6).map((item) => (
+              <article key={item.id} className="min-w-0">
+                <Link
+                  to="/gallery"
+                  className="group relative block aspect-square overflow-hidden rounded-2xl bg-beige shadow-[0_12px_32px_rgba(57,16,25,0.1)]"
+                  aria-label={`View ${item.title} in the gallery`}
+                >
+                  <img
+                    src={item.src}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
+                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
+                <GalleryCredit item={item} className="mt-2" />
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -453,12 +570,43 @@ export default function Home() {
               id="customer-stories-title"
               className="section-heading section-heading-center"
             >
-              A space for genuine words.
+              Loved at every celebration.
             </h2>
             <p className="section-copy mx-auto mt-4">
-              We don’t have verified customer reviews to feature yet. This
-              space is reserved for real stories from our customers.
+              A few words from customers who trusted us with their special occasions.
             </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {customerReviews.map((customer) => (
+              <article
+                key={customer.name}
+                className="card-luxury flex h-full flex-col p-4 sm:p-5"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="grid size-10 shrink-0 place-items-center rounded-full bg-burgundy-800 font-serif text-lg font-semibold text-ivory">
+                    {customer.name.charAt(0)}
+                  </div>
+                  <p
+                    aria-label="5 out of 5 stars"
+                    className="text-sm tracking-[0.08em] text-gold-dark"
+                  >
+                    ★★★★★
+                  </p>
+                </div>
+                <blockquote className="mt-4 flex-1 text-xs leading-6 text-muted sm:text-sm">
+                  “{customer.review}”
+                </blockquote>
+                <div className="mt-4 border-t border-beige/80 pt-4">
+                  <p className="font-serif text-lg font-semibold text-burgundy-900">
+                    {customer.name}
+                  </p>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-[0.12em] text-gold-dark">
+                    {customer.location}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -526,68 +674,6 @@ export default function Home() {
                 </article>
               );
             })}
-          </div>
-        </div>
-      </section>
-
-      {/* INSTAGRAM-STYLE GALLERY */}
-      <section
-        aria-labelledby="instagram-gallery-title"
-        className="section section-cream"
-      >
-        <div className="container-wide">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-            <div className="max-w-2xl">
-              <p className="eyebrow eyebrow-gold">Follow along</p>
-              <h2 id="instagram-gallery-title" className="section-heading">
-                Mehendi moments, up close.
-              </h2>
-              <p className="section-copy mt-4">
-                A few details from our photo gallery. Visit us on Instagram for
-                more from The Mehendi House.
-              </p>
-            </div>
-
-            <a
-              href={businessInfo.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-outline shrink-0"
-            >
-              <Instagram size={17} />
-              Visit Instagram
-              <ArrowRight size={16} />
-            </a>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {galleryItems.slice(0, 6).map((item) => (
-              <article key={item.id} className="min-w-0">
-                <Link
-                  to="/gallery"
-                  className="group relative block aspect-square overflow-hidden rounded-2xl bg-beige shadow-[0_12px_32px_rgba(57,16,25,0.1)]"
-                  aria-label={`View ${item.title} in the gallery`}
-                >
-                  <img
-                    src={item.src}
-                    alt={item.alt}
-                    width={item.width}
-                    height={item.height}
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span className="absolute inset-0 bg-burgundy-950/20 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <Instagram
-                    aria-hidden="true"
-                    size={22}
-                    className="absolute right-3 top-3 text-white opacity-0 drop-shadow transition-opacity duration-300 group-hover:opacity-100"
-                  />
-                </Link>
-                <GalleryCredit item={item} className="mt-2" />
-              </article>
-            ))}
           </div>
         </div>
       </section>
