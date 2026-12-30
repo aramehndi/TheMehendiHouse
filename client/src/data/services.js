@@ -19,11 +19,31 @@ const serviceArtwork = {
     height: 864,
     alt: "Wedding guest mehendi design",
   },
-  festival: galleryItems.find((item) => item.id === "arabic-floral-trail"),
-  rajasthani: galleryItems.find((item) => item.id === "rajasthani-storytelling"),
-  minimal: galleryItems.find((item) => item.id === "minimal-henna-detail"),
-  babyShower: galleryItems.find((item) => item.id === "bridal-feet"),
-  party: galleryItems.find((item) => item.id === "bridal-palms"),
+  festival: {
+    src: "/images/home/festival-mehendi.jpeg",
+    width: 792,
+    height: 1009,
+    alt: "Festival mehendi design",
+  },
+  rajasthani: galleryItems.find((item) => item.id === "rajasthani-home-cover"),
+  minimal: {
+    src: "/images/home/minimal-mehendi.jpeg",
+    width: 864,
+    height: 1152,
+    alt: "Minimal mehendi design",
+  },
+  babyShower: {
+    src: "/images/home/baby-shower-mehendi.jpeg",
+    width: 864,
+    height: 1152,
+    alt: "Baby shower mehendi design",
+  },
+  party: {
+    src: "/images/home/party&festival-mehendi.jpeg",
+    width: 864,
+    height: 1152,
+    alt: "Party and festival mehendi design",
+  },
 };
 
 export const serviceCategories = [
