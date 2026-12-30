@@ -90,11 +90,11 @@ export default function Navbar() {
         >
           <span className="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full border border-gold/45 bg-cream px-1 transition duration-300 group-hover:border-gold group-hover:bg-sand">
             <img
-              src="/images/favicon.png"
+              src="/images/home/nav-logo.jpeg"
               alt=""
-              width="1128"
-              height="592"
-              className="h-full w-full object-contain"
+              width="1024"
+              height="1024"
+              className="h-full w-full object-cover"
             />
           </span>
           <span className="leading-none">
