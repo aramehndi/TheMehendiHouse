@@ -98,88 +98,63 @@ export default function Home() {
       {/* HERO SECTION */}
       <section
         aria-labelledby="home-hero-title"
-        className="relative isolate overflow-hidden bg-ivory"
+        className="relative isolate overflow-hidden bg-burgundy-900 bg-cover bg-center"
+        style={{ backgroundImage: "url('/images/hero/hero-sec.jpeg')" }}
       >
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 right-0 hidden w-[43%] bg-burgundy-800 lg:block"
+          className="absolute inset-0 bg-gradient-to-r from-burgundy-950/95 via-burgundy-950/75 to-burgundy-950/20"
         />
         <div
           aria-hidden="true"
-          className="absolute -left-28 -top-28 size-80 rounded-full border border-gold/20"
+          className="absolute -left-28 -top-28 size-80 rounded-full border border-gold/30"
         />
 
-        <div className="relative mx-auto grid max-w-[1440px] items-center gap-12 px-5 pb-12 pt-14 sm:px-8 sm:py-16 lg:min-h-[calc(100svh-82px)] lg:grid-cols-[0.94fr_1.06fr] lg:gap-14 lg:px-12 lg:py-16">
-          <div className="relative z-10 mx-auto w-full max-w-xl lg:mx-0">
-            <p className="hero-reveal mb-6 inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.24em] text-gold-dark sm:text-xs">
+        <div className="relative mx-auto flex max-w-[1440px] items-center px-5 pb-12 pt-14 sm:px-8 sm:py-16 lg:min-h-[calc(100svh-82px)] lg:px-12 lg:py-16">
+          <div className="relative z-10 w-full max-w-2xl">
+            <p className="hero-reveal mb-6 inline-flex items-center gap-3 text-[10px] font-extrabold uppercase tracking-[0.24em] text-gold-light sm:text-xs">
               <span className="h-px w-8 bg-gold" />
               Bespoke bridal mehendi
             </p>
 
             <h1
               id="home-hero-title"
-              className="hero-reveal hero-reveal-delay-1 max-w-xl font-serif text-5xl font-semibold leading-[0.98] tracking-[-0.035em] text-burgundy-900 sm:text-6xl lg:text-7xl xl:text-8xl"
+              className="hero-reveal hero-reveal-delay-1 max-w-2xl font-serif text-5xl font-semibold leading-[0.98] tracking-[-0.035em] text-ivory sm:text-6xl lg:text-7xl xl:text-8xl"
             >
               <span className="block">A bridal story,</span>
-              <span className="mt-2 block italic font-medium text-burgundy-600">
+              <span className="mt-2 block italic font-medium text-gold-light">
                 drawn in mehendi.
               </span>
             </h1>
 
-            <p className="hero-reveal hero-reveal-delay-2 mt-6 max-w-lg text-sm leading-7 text-muted sm:mt-8 sm:text-base sm:leading-8">
+            <p className="hero-reveal hero-reveal-delay-2 mt-6 max-w-lg text-sm leading-7 text-ivory/85 sm:mt-8 sm:text-base sm:leading-8">
               Bespoke bridal mehendi, thoughtfully designed around your story,
               your style and the details that make your celebration yours.
             </p>
 
             <div className="hero-reveal hero-reveal-delay-3 mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:gap-4">
-              <Link to="/booking" className="btn btn-primary btn-lg">
+              <Link to="/booking" className="btn btn-gold btn-lg">
                 Book Your Appointment
                 <ArrowRight size={17} />
               </Link>
 
-              <Link to="/gallery" className="btn btn-outline btn-lg">
+              <Link to="/gallery" className="btn btn-outline-light btn-lg">
                 Explore Our Designs
               </Link>
             </div>
 
-            <div className="hero-reveal hero-reveal-delay-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-muted sm:mt-10">
+            <div className="hero-reveal hero-reveal-delay-3 mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs font-medium text-ivory/85 sm:mt-10">
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-gold-dark" />
+                <CheckCircle2 size={15} className="text-gold-light" />
                 Personalized designs
               </span>
-              <span className="hidden h-4 w-px bg-beige sm:block" />
+              <span className="hidden h-4 w-px bg-ivory/30 sm:block" />
               <span className="flex items-center gap-2">
-                <CheckCircle2 size={15} className="text-gold-dark" />
+                <CheckCircle2 size={15} className="text-gold-light" />
                 Thoughtful booking
               </span>
             </div>
           </div>
-
-          <figure className="hero-reveal hero-reveal-delay-2 relative mx-auto w-full max-w-[680px] lg:mr-0">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-3 rounded-[2rem] border border-gold/50 sm:-inset-4"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute -right-7 -top-7 size-24 rounded-full border border-gold/45 sm:-right-10 sm:-top-10 sm:size-32"
-            />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-beige shadow-[0_28px_70px_rgba(38,16,22,0.28)] sm:rounded-[2rem]">
-              <img
-                src="/images/hero/hero-sec.jpeg"
-                alt="Bride's hands adorned with intricate traditional mehendi and wedding bangles"
-                className="h-full w-full object-cover object-center"
-                width="1600"
-                height="1063"
-                fetchPriority="high"
-                decoding="async"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-burgundy-900/35 via-transparent to-transparent"
-              />
-            </div>
-          </figure>
         </div>
       </section>
 
