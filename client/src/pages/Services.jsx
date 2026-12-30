@@ -128,6 +128,7 @@ export default function Services() {
                   <div>
                     <Link
                       to={`/services/${service.id}`}
+                      onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}
                       className="group relative block overflow-hidden rounded-3xl bg-beige shadow-[0_16px_40px_rgba(57,16,25,0.1)]"
                       aria-label={`View ${service.title} details`}
                     >

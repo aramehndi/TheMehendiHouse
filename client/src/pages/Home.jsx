@@ -241,6 +241,11 @@ export default function Home() {
                   <figure className="relative aspect-[4/3] overflow-hidden bg-beige">
                     <Link
                       to={`/services/${service.id}`}
+                      onClick={() => {
+                        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                        document.documentElement.scrollTop = 0;
+                        document.body.scrollTop = 0;
+                      }}
                       className="block h-full"
                       aria-label={`Explore ${service.title}`}
                     >
@@ -300,6 +305,7 @@ export default function Home() {
           <div className="mt-12 text-center">
             <Link
               to="/services"
+              onClick={() => window.scrollTo({ top: 0, left: 0, behavior: "instant" })}
               className="btn btn-outline"
             >
               View All Services

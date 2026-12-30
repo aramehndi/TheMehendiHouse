@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
@@ -87,7 +87,47 @@ function getPageMetadata(pathname) {
 }
 
 export default function MainLayout() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+
+  useLayoutEffect(() => {
+    if (hash) {
+      const frame = window.requestAnimationFrame(() => {
+        document
+          .getElementById(hash.slice(1))
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      return () => window.cancelAnimationFrame(frame);
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [pathname, hash]);
+
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+
+    if (hash) return undefined;
+
+    const resetScroll = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+
+    resetScroll();
+    const timeoutOne = window.setTimeout(resetScroll, 0);
+    const timeoutTwo = window.setTimeout(resetScroll, 100);
+    const timeoutThree = window.setTimeout(resetScroll, 300);
+
+    return () => {
+      window.clearTimeout(timeoutOne);
+      window.clearTimeout(timeoutTwo);
+      window.clearTimeout(timeoutThree);
+    };
+  }, [pathname, hash]);
 
   useEffect(() => {
     const metadata = getPageMetadata(pathname);
