@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
+  Facebook,
   Flower2,
   Heart,
   Instagram,
@@ -48,15 +49,42 @@ export default function Footer() {
             {businessInfo.description}
           </p>
 
-          <a
-            href={businessInfo.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Visit The Mehendi House on Instagram"
-            className="mt-6 inline-flex size-10 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-burgundy-900"
-          >
-            <Instagram size={17} />
-          </a>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={businessInfo.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Chat with The Mehendi House on WhatsApp"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-burgundy-900"
+            >
+              <MessageCircle size={17} />
+            </a>
+            <a
+              href={`mailto:${businessInfo.email}`}
+              aria-label="Email The Mehendi House"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-burgundy-900"
+            >
+              <Mail size={17} />
+            </a>
+            <a
+              href={businessInfo.facebookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit The Mehendi House on Facebook"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-burgundy-900"
+            >
+              <Facebook size={17} />
+            </a>
+            <a
+              href={businessInfo.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit The Mehendi House on Instagram"
+              className="inline-flex size-10 items-center justify-center rounded-full border border-ivory/30 text-ivory transition-colors hover:border-gold hover:bg-gold hover:text-burgundy-900"
+            >
+              <Instagram size={17} />
+            </a>
+          </div>
         </div>
 
         <nav aria-label="Footer navigation">
