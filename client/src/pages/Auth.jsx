@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   ArrowRight,
+  Eye,
+  EyeOff,
   Flower2,
   LockKeyhole,
   Mail,
@@ -21,10 +23,10 @@ export default function Auth({ mode = "login" }) {
   const location = useLocation();
   const { login, register } = useAuth();
 
-  const [accountType, setAccountType] = useState("customer");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [phone, setPhone] = useState("");
   const [phoneLoginOpen, setPhoneLoginOpen] = useState(false);
   const [error, setError] = useState("");
@@ -48,13 +50,11 @@ export default function Auth({ mode = "login" }) {
             password,
           });
 
-      const destination =
-        location.state?.from ||
-        (isRegister
-          ? "/dashboard"
-          : response.user?.role === "admin"
-            ? "/admin"
-            : "/dashboard");
+      const destination = isRegister
+        ? "/dashboard"
+        : response.user?.role === "admin"
+          ? "/admin"
+          : location.state?.from || "/dashboard";
 
       navigate(destination, { replace: true });
     } catch (authError) {
@@ -139,36 +139,9 @@ export default function Auth({ mode = "login" }) {
               <p className="mt-3 text-sm leading-7 text-muted">
                 {isRegister
                   ? "Create a customer account to manage your bookings and details."
-                  : "Access your bookings and customer account."}
+                  : "Sign in to access your account."}
               </p>
             </div>
-
-            {!isRegister && (
-              <div
-                className="mt-7 grid grid-cols-2 rounded-xl border border-beige/80 bg-cream/70 p-1"
-                role="group"
-                aria-label="Choose account type"
-              >
-                {["customer", "admin"].map((type) => (
-                  <button
-                    key={type}
-                    type="button"
-                    aria-pressed={accountType === type}
-                    onClick={() => {
-                      setAccountType(type);
-                      setError("");
-                    }}
-                    className={`rounded-lg px-3 py-2.5 text-xs font-bold transition-colors ${
-                      accountType === type
-                        ? "bg-burgundy-800 text-ivory shadow-sm"
-                        : "text-muted hover:text-burgundy-800"
-                    }`}
-                  >
-                    {type === "customer" ? "Customer" : "Admin login"}
-                  </button>
-                ))}
-              </div>
-            )}
 
             <form onSubmit={handleEmailAuth} className="mt-7 space-y-4">
               {isRegister && (
@@ -241,21 +214,38 @@ export default function Auth({ mode = "login" }) {
                   <LockKeyhole size={15} className="text-gold-dark" />
                   Password
                 </span>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
-                  autoComplete={isRegister ? "new-password" : "current-password"}
-                  minLength={isRegister ? 8 : undefined}
-                  maxLength={72}
-                  required
-                  className="w-full rounded-xl border border-beige bg-white px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-gold focus:ring-2 focus:ring-gold/20"
-                  placeholder={
-                    isRegister
-                      ? "Create a password (8 characters minimum)"
-                      : "Enter your password"
-                  }
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
+                    autoComplete={
+                      isRegister ? "new-password" : "current-password"
+                    }
+                    minLength={isRegister ? 8 : undefined}
+                    maxLength={72}
+                    required
+                    className="w-full rounded-xl border border-beige bg-white px-4 py-3 pr-12 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-gold focus:ring-2 focus:ring-gold/20"
+                    placeholder={
+                      isRegister
+                        ? "Create a password (8 characters minimum)"
+                        : "Enter your password"
+                    }
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                    className="absolute inset-y-0 right-0 inline-flex w-12 items-center justify-center rounded-r-xl text-muted transition-colors hover:text-burgundy-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold"
+                  >
+                    {showPassword ? (
+                      <EyeOff size={18} aria-hidden="true" />
+                    ) : (
+                      <Eye size={18} aria-hidden="true" />
+                    )}
+                  </button>
+                </div>
               </label>
 
               {error && (
@@ -276,9 +266,7 @@ export default function Auth({ mode = "login" }) {
                   ? "Please wait..."
                   : isRegister
                     ? "Create customer account"
-                    : accountType === "admin"
-                      ? "Sign in to admin"
-                      : "Sign in"}
+                    : "Sign in"}
                 {!submitting && <ArrowRight size={17} />}
               </button>
             </form>
