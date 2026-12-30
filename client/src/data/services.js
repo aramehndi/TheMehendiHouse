@@ -81,7 +81,7 @@ export const services = [
     shortTitle: "Engagement",
     description:
       "Elegant designs for engagement ceremonies, ring ceremonies and intimate celebrations.",
-    price: 14999,
+    price: 1499,
     unit: "starting from",
     duration: "2–3 hours",
     popular: false,
