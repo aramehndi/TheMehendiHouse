@@ -20,10 +20,14 @@ const links = [
 ];
 
 const serviceLinks = [
-  ["All Services", "/services"],
   ["Bridal Mehendi", "/services/bridal-mehendi"],
-  ["Engagement", "/services/engagement-mehendi"],
+  ["Engagement Mehendi", "/services/engagement-mehendi"],
   ["Festival Mehendi", "/services/festival-mehendi"],
+  ["Guest Mehendi", "/services/wedding-guest"],
+  ["Rajasthani Mehendi", "/services/rajasthani-mehendi"],
+  ["Minimal Mehendi", "/services/minimal-mehendi"],
+  ["Baby Shower Mehendi", "/services/baby-shower"],
+  ["Party & Custom Mehendi", "/services/party-festival"],
 ];
 
 export default function Navbar() {
@@ -146,7 +150,7 @@ export default function Navbar() {
 
               {link.dropdown && (
                 <div className="invisible absolute left-0 top-full z-50 w-60 translate-y-2 pt-4 opacity-0 transition-all duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                  <div className="rounded-lg border border-gold/25 bg-ivory p-2 shadow-[0_18px_45px_rgba(57,16,25,0.14)]">
+                  <div className="max-h-[340px] overflow-y-auto overscroll-contain rounded-lg border border-gold/25 bg-ivory p-2 shadow-[0_18px_45px_rgba(57,16,25,0.14)]">
                     {serviceLinks.map(([label, to]) => (
                       <Link
                         key={to}
