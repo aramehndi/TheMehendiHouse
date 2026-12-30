@@ -158,52 +158,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ABOUT */}
-      <section className="section section-ivory">
-        <div className="container-wide grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <figure className="relative mx-auto w-full max-w-[620px]">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-3 rounded-[1.5rem] border border-gold/45"
-            />
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[1.25rem] bg-beige shadow-[0_24px_60px_rgba(57,16,25,0.13)]">
-              <img
-                src="/images/gallery/gallery1.jpeg"
-                alt="Intricate mehendi on a bride's hands with traditional wedding bangles"
-                className="h-full w-full object-cover object-center"
-                width="843"
-                height="1264"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </figure>
-
-          <div className="max-w-xl lg:py-8">
-            <p className="eyebrow eyebrow-gold">About The Mehendi House</p>
-            <h2 className="section-heading">
-              An art rooted in tradition, made personal.
-            </h2>
-            <p className="section-copy mt-6">
-              Mehendi is part of our traditions, celebrations and memories. Each
-              occasion brings its own story, and the designs we choose become
-              part of how we remember it.
-            </p>
-            <p className="section-copy mt-4">
-              Explore bridal, engagement and occasion services, then choose a
-              style that feels right for your celebration.
-            </p>
-            <Link
-              to="/about"
-              className="btn btn-outline mt-8"
-            >
-              Learn More
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
       {/* SERVICES */}
       <section className="section section-cream">
         <div className="container-wide">
@@ -410,6 +364,49 @@ export default function Home() {
             Starting prices use the lowest-priced service in our catalog. Your
             estimate updates when you choose a service and package in booking.
           </p>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section className="section section-ivory">
+        <div className="container-wide grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+          <figure className="relative mx-auto w-full max-w-[620px]">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-3 rounded-[1.5rem] border border-gold/45"
+            />
+            <div className="relative aspect-[5/4] overflow-hidden rounded-[1.25rem] bg-beige shadow-[0_24px_60px_rgba(57,16,25,0.13)]">
+              <img
+                src="/images/gallery/gallery1.jpeg"
+                alt="Intricate mehendi on a bride's hands with traditional wedding bangles"
+                className="h-full w-full object-cover object-center"
+                width="843"
+                height="1264"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </figure>
+
+          <div className="max-w-xl lg:py-8">
+            <p className="eyebrow eyebrow-gold">About The Mehendi House</p>
+            <h2 className="section-heading">
+              An art rooted in tradition, made personal.
+            </h2>
+            <p className="section-copy mt-6">
+              Mehendi is part of our traditions, celebrations and memories. Each
+              occasion brings its own story, and the designs we choose become
+              part of how we remember it.
+            </p>
+            <p className="section-copy mt-4">
+              Explore bridal, engagement and occasion services, then choose a
+              style that feels right for your celebration.
+            </p>
+            <Link to="/about" className="btn btn-outline mt-8">
+              Learn More
+              <ArrowRight size={16} />
+            </Link>
+          </div>
         </div>
       </section>
 
